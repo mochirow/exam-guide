@@ -154,6 +154,12 @@
       color: var(--primary-fg);
       border-color: var(--primary);
     }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .search-box {
       padding: 6px 11px;
       font-size: 12.5px;
@@ -162,6 +168,18 @@
       background: var(--card);
       color: var(--text);
       min-width: 220px;
+    }
+    .search-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
     }
 
     /* セクション見出し */
@@ -418,7 +436,15 @@
         <button type="button" role="tab" aria-selected="false" data-tab="sec8" class="tab-btn">8章 電波伝搬</button>
         <button type="button" role="tab" aria-selected="false" data-tab="sec9" class="tab-btn">9章 無線・総合設計</button>
       </nav>
-      <input type="search" id="quickSearch" class="search-box" placeholder="キーワード検索（例：表皮、dBd、プラズマ、NF）" />
+      <div class="search-wrap">
+        <input type="search" id="quickSearch" class="search-box" placeholder="キーワード検索（例：表皮、dBd、プラズマ、NF）" />
+        <span id="searchStatus" class="search-status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="noResultsMsg" class="card no-results no-print" role="status">
+      <p id="noResultsText" style="margin-bottom: 10px;">該当する項目は見つかりませんでした（0件）。</p>
+      <button type="button" id="clearSearchBtn" class="btn">検索をクリア</button>
     </div>
 
     <!-- ===================================================== -->
@@ -427,7 +453,7 @@
     <section id="sec0" class="card ref-section stack">
       <div class="sec-head">
         <div class="sec-title">
-          <span class="sec-num">0</span>
+          <span class="sec-num">早見</span>
           <h2>本番最優先：必携定数・換算早見表・失点防止アラート</h2>
         </div>
         <span class="badge badge-danger">試験開始直前＆検算用</span>
@@ -746,7 +772,7 @@
               </thead>
               <tbody>
                 <tr><td><strong>自己補対アンテナ</strong></td><td>平衡(点対称)/不平衡(軸対称)<br><span class="math">&zeta;<sub>in</sub> = 60&pi; &approx; 188.5 &Omega;</span>（虫明の式）</td><td>周波数に無関係な定インピーダンス特性（超広帯域）。</td></tr>
-                <tr><td><strong>八木宇田アンテナ</strong></td><td>反射器(&gt;&lambda;/2)・放射器(&lambda;/2)・導波器(&lt;&lambda;/2)<br>反射器-放射器間隔 <span class="math">&approx; &lambda;<sub>0</sub>/4</span></td><td>相対利得 &approx; 14 dBd。高指向性・TV放送波受信。</td></tr>
+                <tr><td><strong>八木宇田アンテナ</strong></td><td>反射器(&gt;&lambda;/2)・放射器(&lambda;/2)・導波器(&lt;&lambda;/2)<br>反射器-放射器間隔 <span class="math">&approx; &lambda;<sub>0</sub>/4</span></td><td>多素子構成の例で相対利得 &approx; 14 dBd程度（導波器数・ブーム長により変動）。高指向性・TV放送波受信。</td></tr>
                 <tr><td><strong>マイクロストリップ<br>（パッチ）</strong></td><td>素子長 <span class="math">&approx; &lambda;<sub>g</sub>/2</span>（誘電体基板＋GND）<br>円偏波条件：<span class="math">|E<sub>x</sub>|=|E<sub>y</sub>|</span> かつ <span class="math">&ang;E<sub>x</sub>&minus;&ang;E<sub>y</sub>=&plusmn;&pi;/2</span></td><td>薄型・平面・アレイ化容易。2点給電(<span class="math">&lambda;<sub>g</sub>/4</span>差)や縮退分離で円偏波化。</td></tr>
                 <tr><td><strong>パラボラ／<br>オフセットパラボラ</strong></td><td>放物面 <span class="math">y<sup>2</sup> = 4px</span>（焦点 <span class="math">(p,0)</span>）<br>球面波 &rarr; 平面波変換</td><td>高利得。オフセット型は一次放射器の<strong>ブロッキング回避</strong>（衛星放送受信）。</td></tr>
                 <tr><td><strong>レンズアンテナ</strong></td><td><span class="math">k<sub>0</sub>r = k<sub>0</sub>&ell; + &radic;&varepsilon;<sub>r</sub> k<sub>0</sub>(r cos&theta; &minus; &ell;)</span></td><td>誘電体レンズで平面波変換。ブロッキングなし。</td></tr>
@@ -1009,19 +1035,52 @@
       compactBtn.textContent = isCompact ? '通常表示に戻す' : '高密度プレビュー切替';
     });
 
-    // クイック検索（該当セクションを絞り込み）
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
+    // クイック検索（該当セクションを絞り込み・件数＆0件表示）
+    const searchStatus = document.getElementById('searchStatus');
+    const noResultsMsg = document.getElementById('noResultsMsg');
+    const noResultsText = document.getElementById('noResultsText');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function applySearch() {
+      const raw = searchInput.value.trim();
+      const q = raw.toLowerCase();
       if (!q) {
         const activeTab = document.querySelector('.tab-btn[aria-selected="true"]')?.dataset.tab || 'all';
         sections.forEach(sec => {
           sec.style.display = (activeTab === 'all' || sec.id === activeTab) ? '' : 'none';
         });
+        searchStatus.textContent = '';
+        noResultsMsg.style.display = 'none';
         return;
       }
+      let hitCount = 0;
       sections.forEach(sec => {
-        const text = sec.textContent.toLowerCase();
-        sec.style.display = text.includes(q) ? '' : 'none';
+        const matched = sec.textContent.toLowerCase().includes(q);
+        sec.style.display = matched ? '' : 'none';
+        if (matched) hitCount++;
+      });
+      searchStatus.textContent = `${hitCount} / ${sections.length} セクション一致`;
+      if (hitCount === 0) {
+        noResultsText.textContent = `「${raw}」に一致する項目は見つかりませんでした（0件）。`;
+        noResultsMsg.style.display = 'block';
+      } else {
+        noResultsMsg.style.display = 'none';
+      }
+    }
+
+    searchInput.addEventListener('input', applySearch);
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applySearch();
+      searchInput.focus();
+    });
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (searchInput.value.trim()) {
+          searchInput.value = '';
+          searchStatus.textContent = '';
+          noResultsMsg.style.display = 'none';
+        }
       });
     });
   </script>
