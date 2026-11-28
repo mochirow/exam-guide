@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>応用電子回路 試験対策ガイド</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #d8e0ea;
+      --divider: #e6ecf2;
+      --text: #1e293b;
+      --muted: #526071;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ヘッダー */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .badge-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .badge-success {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .badge-teal {
+      border-color: var(--chart-2);
+      color: var(--chart-2);
+      background: transparent;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* ボタン・タブ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { opacity: 0.82; }
+
+    .back-link {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* セクション見出し */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* レイアウト補助 */
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .panel {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .label-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+
+    ul, ol { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+
+    /* 数式組版 */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Yu Mincho", serif;
+      font-size: 1.08em;
+    }
+
+    .math-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+
+    .sqrt { display: inline-flex; align-items: baseline; }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0;
+      margin-left: 1px;
+    }
+
+    /* SVGコンテナ */
+    .svg-box {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+
+    /* テーブル */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .nowrap { white-space: nowrap; }
+
+    /* シミュレータ */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sim-field input {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+    }
+    .sim-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .answer-box.hidden-answer { display: none; }
+
+    /* 赤シート風マスク（大問3 暗記モード） */
+    .cloze {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .cloze.masked {
+      background: #dc2626;
+      color: transparent;
+    }
+    .cloze.masked * {
+      color: transparent !important;
+    }
+    .cloze:hover {
+      opacity: 0.88;
+    }
+    .cloze:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* ミニドリル */
+    .drill-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .drill-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .tabs, .btn, .sim-panel { display: none !important; }
+      .study-section { display: block !important; box-shadow: none; }
+      .panel, .table-wrap, .svg-box, .drill-box { break-inside: avoid; }
+      .answer-box.hidden-answer { display: block !important; }
+      .cloze, .cloze.masked {
+        background: transparent !important;
+        color: #b91c1c !important;
+        padding: 0;
+      }
+      .cloze.masked * {
+        color: #b91c1c !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header class="card header">
+      <div>
+        <div class="badge-row">
+          <a href="index.html" class="btn back-link">← 科目一覧に戻る</a>
+          <span class="badge">試験対策</span>
+        </div>
+        <h1>応用電子回路 試験対策ガイド</h1>
+        <p class="muted" style="margin-top: 4px;">
+          出題範囲4項目を、想定問題・解答・解説・SVG回路図付きで整理しました。
+        </p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="toggleAllAnswersBtn" type="button" class="btn">解答・解説をすべて隠す</button>
+        <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+      </div>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tabs" role="tablist" aria-label="出題範囲タブ">
+      <button type="button" role="tab" aria-selected="true" data-tab="all" class="tab-btn">すべて表示</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec1" class="tab-btn">1. 電気回路</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec2" class="tab-btn">2. オペアンプ</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec3" class="tab-btn">3. ADコンバータ</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec4" class="tab-btn">4. LC発振回路</button>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- 大問1: 電気回路の問題 -->
+    <!-- ===================================================== -->
+    <section id="sec1" class="card study-section">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">1</span>
+          <h2>電気回路の問題</h2>
+        </div>
+        <span class="badge badge-warn">詳細未記載・基礎確認</span>
+      </div>
+
+      <p class="muted" style="margin-bottom: 14px;">
+        ホワイトボードには「1. 電気回路の問題」とのみ記載されています。応用電子回路の導入・基礎確認として、以下の定番単元を押さえておきましょう。
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>直流回路の基本法則</h3>
+          <ul class="muted">
+            <li>オームの法則・キルヒホッフの法則（KCL / KVL）</li>
+            <li>重ね合わせの理（複数電源の回路解析）</li>
+            <li>テブナンの定理・ノートンの定理（等価回路化）</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>交流回路・フィルタ基礎</h3>
+          <ul class="muted">
+            <li>複素インピーダンス：<span class="math">Z<sub>L</sub> = j&omega;L</span>、<span class="math">Z<sub>C</sub> = 1 / (j&omega;C)</span></li>
+            <li>RCローパス／ハイパスフィルタの伝達関数と周波数特性</li>
+            <li>カットオフ周波数 <span class="math">f<sub>c</sub> = 1 / (2&pi;RC)</span>（利得 <span class="math">&minus;3 dB</span>）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 大問2: オペアンプ -->
+    <!-- ===================================================== -->
+    <section id="sec2" class="card study-section stack">
+      <div class="sec-head" style="margin-bottom: 0;">
+        <div class="sec-title">
+          <span class="sec-num">2</span>
+          <h2>オペアンプ（差動増幅回路・スルーレート・CMRR）</h2>
+        </div>
+        <span class="badge">最重要・回路図あり</span>
+      </div>
+
+      <!-- 2-1. 差動増幅回路 -->
+      <div class="stack">
+        <div class="sub-head" style="margin-bottom: 0;">
+          <h3>2-1. 差動増幅回路（減算回路）</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-2-1">解答を隠す</button>
+        </div>
+
+        <!-- SVG 回路図 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 560 220" width="540" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="オペアンプ差動増幅回路図">
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="52" cy="82" r="4" fill="var(--subtle)"/>
+              <line x1="56" y1="82" x2="95" y2="82"/>
+              <polyline points="95,82 101,72 111,92 121,72 131,92 141,72 147,82"/>
+              <line x1="147" y1="82" x2="240" y2="82"/>
+
+              <circle cx="195" cy="82" r="3" fill="currentColor"/>
+              <polyline points="195,82 195,34 255,34"/>
+              <polyline points="255,34 261,24 271,44 281,24 291,44 301,24 307,34"/>
+              <polyline points="307,34 395,34 395,108"/>
+              <circle cx="395" cy="108" r="3" fill="currentColor"/>
+
+              <circle cx="52" cy="134" r="4" fill="var(--subtle)"/>
+              <line x1="56" y1="134" x2="95" y2="134"/>
+              <polyline points="95,134 101,124 111,144 121,124 131,144 141,124 147,134"/>
+              <line x1="147" y1="134" x2="240" y2="134"/>
+
+              <circle cx="195" cy="134" r="3" fill="currentColor"/>
+              <line x1="195" y1="134" x2="195" y2="152"/>
+              <polyline points="195,152 204,157 186,165 204,173 186,181 204,189 195,194"/>
+              <line x1="195" y1="194" x2="195" y2="204"/>
+              <line x1="181" y1="204" x2="209" y2="204"/>
+              <line x1="186" y1="209" x2="204" y2="209"/>
+              <line x1="191" y1="214" x2="199" y2="214"/>
+
+              <polygon points="240,62 240,154 345,108" fill="var(--card)"/>
+              <line x1="345" y1="108" x2="465" y2="108"/>
+              <circle cx="469" cy="108" r="4" fill="var(--subtle)"/>
+            </g>
+            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+              <text x="20" y="87">V<tspan dy="3" font-size="10">1</tspan></text>
+              <text x="20" y="139">V<tspan dy="3" font-size="10">2</tspan></text>
+              <text x="112" y="64">R<tspan dy="3" font-size="10">1</tspan></text>
+              <text x="272" y="18">R<tspan dy="3" font-size="10">2</tspan></text>
+              <text x="112" y="118">R<tspan dy="3" font-size="10">3</tspan></text>
+              <text x="212" y="177">R<tspan dy="3" font-size="10">4</tspan></text>
+              <text x="250" y="88" font-size="17">−</text>
+              <text x="250" y="140" font-size="16">+</text>
+              <text x="480" y="113">V<tspan dy="3" font-size="10">out</tspan></text>
+            </g>
+            <g fill="var(--primary)" font-family="system-ui, sans-serif" font-size="12" font-weight="600">
+              <text x="203" y="75">V<tspan dy="3" font-size="9">−</tspan></text>
+              <text x="203" y="128">V<tspan dy="3" font-size="9">+</tspan></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【想定問題】</strong>
+          理想オペアンプとして、出力電圧 <span class="math">V<sub>out</sub></span> を <span class="math">V<sub>1</sub>, V<sub>2</sub>, R<sub>1</sub>〜R<sub>4</sub></span> で表せ。また、<span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> のときの <span class="math">V<sub>out</sub></span> を求めよ。
+        </div>
+
+        <div id="ans-2-1" class="answer-box panel">
+          <div class="label-tag text-success">解答</div>
+          <div class="math-block math">
+            <span>V<sub>out</sub> =</span>
+            <span>(1 + <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>)</span>
+            <span class="frac"><span>R<sub>4</sub></span><span>R<sub>3</sub> + R<sub>4</sub></span></span>
+            <span>V<sub>2</sub> &minus;</span>
+            <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>
+            <span>V<sub>1</sub></span>
+          </div>
+          <div class="math-block math">
+            <span class="muted" style="font-family: inherit; margin-right: 4px;">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub> のとき：</span>
+            <span>V<sub>out</sub> =</span>
+            <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>
+            <span>(V<sub>2</sub> &minus; V<sub>1</sub>)</span>
+          </div>
+
+          <div class="label-tag text-primary" style="margin-top: 12px;">導出ステップ</div>
+          <ol>
+            <li>
+              <strong>非反転入力端子の電位 <span class="math">V<sub>+</sub></span></strong>：入力電流 <span class="math">I<sub>+</sub> = 0</span> より <span class="math">R<sub>3</sub>, R<sub>4</sub></span> の分圧。
+              <div class="math" style="margin: 4px 0 4px 8px;">V<sub>+</sub> = <span class="frac"><span>R<sub>4</sub></span><span>R<sub>3</sub> + R<sub>4</sub></span></span> V<sub>2</sub></div>
+            </li>
+            <li>
+              <strong>反転入力端子での電流の式（KCL）</strong>：<span class="math">I<sub>&minus;</sub> = 0</span> より <span class="math">R<sub>1</sub></span> と <span class="math">R<sub>2</sub></span> の電流が等しい。
+              <div class="math" style="margin: 4px 0 4px 8px;"><span class="frac"><span>V<sub>1</sub> &minus; V<sub>&minus;</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>V<sub>&minus;</sub> &minus; V<sub>out</sub></span><span>R<sub>2</sub></span></span> &rArr; V<sub>out</sub> = (1 + <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>)V<sub>&minus;</sub> &minus; <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>V<sub>1</sub></div>
+            </li>
+            <li>
+              <strong>仮想短絡（イマジナリーショート）</strong>：<span class="math">V<sub>&minus;</sub> = V<sub>+</sub></span> を代入して一般式を得る。
+            </li>
+            <li>
+              <strong>平衡条件の代入</strong>：<span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> のとき <span class="math">1 + R<sub>2</sub>/R<sub>1</sub> = (R<sub>3</sub> + R<sub>4</sub>)/R<sub>3</sub></span> となり、<span class="math">V<sub>2</sub></span> の係数も <span class="math">R<sub>4</sub>/R<sub>3</sub> = R<sub>2</sub>/R<sub>1</sub></span> に揃う。
+            </li>
+          </ol>
+        </div>
+
+        <!-- インタラクティブ検算シミュレータ -->
+        <div class="panel sim-panel">
+          <div class="sub-head" style="margin-bottom: 4px;">
+            <span class="label-tag text-primary" style="margin-bottom: 0;">ミニ検算シミュレータ（差動増幅回路）</span>
+            <button id="resetSimBtn" type="button" class="btn" style="padding: 4px 10px;">平衡条件にリセット</button>
+          </div>
+          <div class="sim-grid">
+            <label class="sim-field">V1 [V]<input id="simV1" type="number" step="0.5" value="1.0" /></label>
+            <label class="sim-field">V2 [V]<input id="simV2" type="number" step="0.5" value="2.5" /></label>
+            <label class="sim-field">R1 [k&Omega;]<input id="simR1" type="number" step="1" min="0.1" value="10" /></label>
+            <label class="sim-field">R2 [k&Omega;]<input id="simR2" type="number" step="1" min="0.1" value="20" /></label>
+            <label class="sim-field">R3 [k&Omega;]<input id="simR3" type="number" step="1" min="0.1" value="10" /></label>
+            <label class="sim-field">R4 [k&Omega;]<input id="simR4" type="number" step="1" min="0.1" value="20" /></label>
+          </div>
+          <div class="sim-result">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+              <span>V+ = V− = <strong id="outVp" class="text-primary">1.67 V</strong></span>
+              <span>Vout = <strong id="outVout" class="text-success">3.00 V</strong></span>
+            </div>
+            <span id="outBalance" class="badge badge-success">平衡条件成立（R2/R1 = R4/R3 = 2.00）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2. スルーレート & 2-3. CMRR -->
+      <div class="grid-2">
+        <div class="panel">
+          <div class="sub-head">
+            <h3>2-2. スルーレート（SR）</h3>
+            <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="ans-2-2">解答を隠す</button>
+          </div>
+          <p class="muted" style="margin-bottom: 10px;">
+            【想定問題】スルーレートとは何か。また振幅 <span class="math">V<sub>p</sub></span> の正弦波を歪みなく出力できる最大周波数 <span class="math">f<sub>max</sub></span> を求めよ。
+          </p>
+          <div id="ans-2-2" class="answer-box">
+            <p><strong>定義：</strong>出力電圧が<strong>単位時間あたりに変化できる最大速度</strong>（単位：<code>V/&mu;s</code> など）。</p>
+            <div class="math-block math">
+              <span>SR = <span class="frac"><span>dV<sub>out</sub></span><span>dt</span></span>|<sub>max</sub></span>
+              <span style="margin: 0 6px;">&rArr;</span>
+              <span>f<sub>max</sub> = <span class="frac"><span>SR</span><span>2&pi;V<sub>p</sub></span></span></span>
+            </div>
+            <p class="muted">
+              ※ <span class="math">V<sub>out</sub>(t) = V<sub>p</sub> sin(2&pi;ft)</span> の最大傾きは <span class="math">2&pi;fV<sub>p</sub></span>。これを超えると正弦波が<strong>三角波状に歪む</strong>。
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="sub-head">
+            <h3>2-3. CMRR（同相信号除去比）</h3>
+            <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="ans-2-3">解答を隠す</button>
+          </div>
+          <p class="muted" style="margin-bottom: 10px;">
+            【想定問題】CMRR（Common-Mode Rejection Ratio）の定義式と意味、および差動増幅回路での注意点を述べよ。
+          </p>
+          <div id="ans-2-3" class="answer-box">
+            <p><strong>定義：</strong>差動利得 <span class="math">A<sub>d</sub></span> と同相利得 <span class="math">A<sub>c</sub></span> の比。値が<strong>大きいほどノイズに強く優秀</strong>（理想は &infin;）。</p>
+            <div class="math-block math">
+              <span>CMRR [dB] = 20 log<sub>10</sub> |<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>|</span>
+            </div>
+            <p class="muted">
+              ※ 差動増幅回路で抵抗比 <span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> がズレると同相信号が漏れ出し、回路全体の CMRR が低下する。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-4. 数値計算ミニドリル -->
+      <div class="stack">
+        <h3>2-4. 数値計算ミニドリル（スルーレート・CMRR）</h3>
+        <div class="grid-2">
+          <!-- スルーレート計算問題 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-A（スルーレート）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-a">解答を見る</button>
+            </div>
+            <p>
+              スルーレートが <span class="math">SR = 10 V/&mu;s</span> のオペアンプを用いて、振幅 <span class="math">V<sub>p</sub> = 5 V</span> の正弦波を歪みなく出力できる最大周波数 <span class="math">f<sub>max</sub></span> を求めよ（<span class="math">&pi; &approx; 3.14</span> とする）。
+            </p>
+            <div id="drill-2-a" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">単位を <span class="math">V/&mu;s &rarr; V/s</span> に揃える：<span class="math">SR = 10 &times; 10<sup>6</sup> V/s</span></p>
+              <div class="math-block math">
+                <span>f<sub>max</sub> = <span class="frac"><span>SR</span><span>2&pi;V<sub>p</sub></span></span> = <span class="frac"><span>10 &times; 10<sup>6</sup></span><span>2 &times; 3.14 &times; 5</span></span> = <span class="frac"><span>10 &times; 10<sup>6</sup></span><span>31.4</span></span> &approx; <strong>318 kHz</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMRR計算問題 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-B（CMRR）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-b">解答を見る</button>
+            </div>
+            <p>
+              差動利得 <span class="math">A<sub>d</sub> = 1000</span>、同相利得 <span class="math">A<sub>c</sub> = 0.01</span> の差動増幅回路について、<span class="math">CMRR [dB]</span> を求めよ。
+            </p>
+            <div id="drill-2-b" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">まず利得の比を求め、<span class="math">20 log<sub>10</sub></span> に代入する。</p>
+              <div class="math-block math">
+                <span>|<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>| = <span class="frac"><span>1000</span><span>0.01</span></span> = 10<sup>5</sup></span>
+                <span style="margin: 0 6px;">&rArr;</span>
+                <span>CMRR = 20 log<sub>10</sub>(10<sup>5</sup>) = 20 &times; 5 = <strong>100 dB</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 大問3: ADコンバータ -->
+    <!-- ===================================================== -->
+    <section id="sec3" class="card study-section">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">3</span>
+          <h2>ADコンバータ（各種比較・サンプリングレート）</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="muted" style="font-size: 12px;">赤枠クリックで個別表示</span>
+          <button type="button" id="toggleSec3ClozeBtn" class="btn">赤シートON（重要語句を隠す）</button>
+        </div>
+      </div>
+
+      <div id="ans-3" class="stack">
+        <div>
+          <h3 style="margin-bottom: 10px;">3-1. 主なADコンバータ方式の比較</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>方式</th>
+                  <th>変換速度</th>
+                  <th>分解能</th>
+                  <th>回路規模</th>
+                  <th>原理・特徴・主な用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><strong>フラッシュ型</strong><br><span class="muted">（並列比較型）</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">超高速</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">低い</span><br><span class="muted">(〜8 bit)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">非常に大</span></td>
+                  <td><span class="math">n</span> bit に <span class="cloze" tabindex="0"><span class="math">2<sup>n</sup> &minus; 1</span> 個のコンパレータ</span> を使い <span class="cloze" tabindex="0">1クロック</span> で変換。高分解能化すると規模・消費電力が急増。</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>逐次比較型</strong><br><span class="muted">（SAR型）</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高速</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高</span><br><span class="muted">(8〜16 bit)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">小〜中</span></td>
+                  <td>内部DACとコンパレータで上位ビット（MSB）から <span class="cloze" tabindex="0">二分探索</span> で1 bitずつ決定。バランスが良く <span class="cloze" tabindex="0">マイコン内蔵ADC</span> の主流。</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>二重積分型</strong><br><span class="muted">（デュアルスロープ）</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">遅い</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">高い</span><br><span class="muted">(16 bit〜)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">小</span></td>
+                  <td>入力を一定時間積分し、基準電圧で逆積分して0に戻る時間を計測。<span class="cloze" tabindex="0">電源ノイズ（50/60 Hz）に強い</span>。<span class="cloze" tabindex="0">デジタルマルチメータ</span> 等。</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>&Delta;&Sigma;型</strong><br><span class="muted">（デルタシグマ型）</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">低〜中速</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">非常に高い</span><br><span class="muted">(16〜24 bit)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中</span></td>
+                  <td><span class="cloze" tabindex="0">オーバーサンプリング</span> ＋ <span class="cloze" tabindex="0">ノイズシェーピング</span> で量子化雑音を高域へ追い出しデジタルフィルタで除去。<span class="cloze" tabindex="0">オーディオ・精密計測</span> 用。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom: 10px;">3-2. サンプリングレートと標本化定理</h3>
+          <div class="grid-3">
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-primary">標本化定理（シャノン＝ナイキスト）</div>
+              <div class="math" style="font-size: 16px; font-weight: 700; margin: 4px 0;"><span class="cloze" tabindex="0">f<sub>s</sub> &gt; 2 f<sub>max</sub></span></div>
+              <p class="muted">
+                元の信号の最高周波数 <span class="math">f<sub>max</sub></span> の<strong>2倍より高い</strong>サンプリング周波数 <span class="math">f<sub>s</sub></span> が必要。<span class="math">f<sub>s</sub> / 2</span> を <span class="cloze" tabindex="0">ナイキスト周波数</span> と呼ぶ。
+              </p>
+            </div>
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-error"><span class="cloze" tabindex="0">エイリアシング（折り返し雑音）</span></div>
+              <div class="math" style="font-size: 16px; font-weight: 700; margin: 4px 0;">f<sub>s</sub> &le; 2 f<sub>max</sub> で発生</div>
+              <p class="muted">
+                ナイキスト周波数を超える高い周波数成分が、低い周波数に折り返されて偽の信号として再現されてしまう現象。
+              </p>
+            </div>
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-success">対策（アンチエイリアシング）</div>
+              <div style="font-size: 14px; font-weight: 700; margin: 4px 0;">前段に <span class="cloze" tabindex="0">ローパスフィルタ</span></div>
+              <p class="muted">
+                AD変換の前にアナログの <span class="cloze" tabindex="0">アンチエイリアシングフィルタ</span> を挿入し、<span class="math">f<sub>s</sub> / 2</span> 以上の成分を除去する。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 大問4: ハートレー・コルピッツ発振回路 -->
+    <!-- ===================================================== -->
+    <section id="sec4" class="card study-section stack">
+      <div class="sec-head" style="margin-bottom: 0;">
+        <div class="sec-title">
+          <span class="sec-num">4</span>
+          <h2>ハートレー・コルピッツの発振回路</h2>
+        </div>
+        <button type="button" class="btn toggle-btn" data-target="ans-4">解答を隠す</button>
+      </div>
+
+      <div class="panel">
+        <strong>共通の発振条件（バルクハウゼンの条件）：</strong>
+        ループ利得 <span class="math">A&beta; = 1</span>（振幅条件 <span class="math">|A&beta;| &ge; 1</span>、位相条件 <span class="math">&ang;A&beta; = 0&deg;</span> または <span class="math">360&deg;</span> の整数倍）。どちらも高周波向けの <strong>LC3点接続形正弦波発振回路</strong>。
+      </div>
+
+      <div id="ans-4" class="answer-box grid-2">
+        <!-- ハートレー -->
+        <div class="panel stack">
+          <div class="sub-head" style="margin-bottom: 0;">
+            <h3>ハートレー発振回路（Hartley）</h3>
+            <span class="badge">L分割型（Lが2個）</span>
+          </div>
+
+          <div class="svg-box" style="background: var(--card);">
+            <svg viewBox="0 0 280 140" width="260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ハートレー発振回路のLC共振部">
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="70" y1="25" x2="70" y2="62"/>
+                <line x1="54" y1="62" x2="86" y2="62"/>
+                <line x1="54" y1="74" x2="86" y2="74"/>
+                <line x1="70" y1="74" x2="70" y2="115"/>
+                <line x1="70" y1="25" x2="185" y2="25"/>
+                <line x1="70" y1="115" x2="185" y2="115"/>
+                <path d="M185,25 C197,25 197,37 185,37 C197,37 197,49 185,49 C197,49 197,61 185,61"/>
+                <line x1="185" y1="61" x2="185" y2="79"/>
+                <circle cx="185" cy="70" r="3" fill="var(--primary)" stroke="var(--primary)"/>
+                <line x1="185" y1="70" x2="225" y2="70" stroke="var(--primary)"/>
+                <line x1="225" y1="70" x2="225" y2="95" stroke="var(--primary)"/>
+                <line x1="215" y1="95" x2="235" y2="95" stroke="var(--primary)"/>
+                <line x1="219" y1="100" x2="231" y2="100" stroke="var(--primary)"/>
+                <path d="M185,79 C197,79 197,91 185,91 C197,91 197,103 185,103 C197,103 197,115 185,115"/>
+              </g>
+              <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" font-weight="600">
+                <text x="34" y="73">C</text>
+                <text x="203" y="48">L<tspan dy="3" font-size="9">1</tspan></text>
+                <text x="203" y="102">L<tspan dy="3" font-size="9">2</tspan></text>
+              </g>
+              <text x="233" y="74" fill="var(--primary)" font-family="system-ui, sans-serif" font-size="11" font-weight="600">タップ</text>
+            </svg>
+          </div>
+
+          <div class="math-block math">
+            <span>f<sub>0</sub> =</span>
+            <span class="frac">
+              <span>1</span>
+              <span>2&pi;<span class="sqrt">&radic;<span class="sqrt-body">(L<sub>1</sub> + L<sub>2</sub>)C</span></span></span>
+            </span>
+          </div>
+          <p class="muted">※ 相互インダクタンス <span class="math">M</span> を考慮する場合は <span class="math">L<sub>1</sub> + L<sub>2</sub> + 2M</span>。</p>
+          <ul>
+            <li><strong>構成：</strong>コイル2個（またはタップ付きコイル）＋ コンデンサ1個</li>
+            <li><strong>帰還率・最小増幅率：</strong><span class="math">&beta; = L<sub>2</sub> / L<sub>1</sub></span>（帰還側 / 出力側）、発振条件より最小増幅率は <span class="math">|A| &ge; L<sub>1</sub> / L<sub>2</sub></span></li>
+            <li><strong>覚え方（見分け方）：</strong>Hart<strong>l</strong>ey（ハート<strong>レ</strong>ー）の <strong>L</strong> ＝ コイル <strong>L が2個（L分割型）</strong>。コイルにタップがある方。</li>
+            <li><strong>長所：</strong>コンデンサ（バリコン）1個で発振周波数を容易に可変できる</li>
+            <li><strong>短所：</strong>コイルのタップや相互インダクタンスの影響で高周波安定度にやや難</li>
+          </ul>
+        </div>
+
+        <!-- コルピッツ -->
+        <div class="panel stack">
+          <div class="sub-head" style="margin-bottom: 0;">
+            <h3>コルピッツ発振回路（Colpitts）</h3>
+            <span class="badge badge-teal">C分割型（Cが2個）</span>
+          </div>
+
+          <div class="svg-box" style="background: var(--card);">
+            <svg viewBox="0 0 280 140" width="260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コルピッツ発振回路のLC共振部">
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="70" y1="25" x2="70" y2="43"/>
+                <path d="M70,43 C58,43 58,56 70,56 C58,56 58,69 70,69 C58,69 58,82 70,82 C58,82 58,95 70,95"/>
+                <line x1="70" y1="95" x2="70" y2="115"/>
+                <line x1="70" y1="25" x2="185" y2="25"/>
+                <line x1="70" y1="115" x2="185" y2="115"/>
+                <line x1="185" y1="25" x2="185" y2="42"/>
+                <line x1="170" y1="42" x2="200" y2="42"/>
+                <line x1="170" y1="52" x2="200" y2="52"/>
+                <line x1="185" y1="52" x2="185" y2="88"/>
+                <circle cx="185" cy="70" r="3" fill="var(--primary)" stroke="var(--primary)"/>
+                <line x1="185" y1="70" x2="225" y2="70" stroke="var(--primary)"/>
+                <line x1="225" y1="70" x2="225" y2="95" stroke="var(--primary)"/>
+                <line x1="215" y1="95" x2="235" y2="95" stroke="var(--primary)"/>
+                <line x1="219" y1="100" x2="231" y2="100" stroke="var(--primary)"/>
+                <line x1="170" y1="88" x2="200" y2="88"/>
+                <line x1="170" y1="98" x2="200" y2="98"/>
+                <line x1="185" y1="98" x2="185" y2="115"/>
+              </g>
+              <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" font-weight="600">
+                <text x="38" y="74">L</text>
+                <text x="206" y="51">C<tspan dy="3" font-size="9">1</tspan></text>
+                <text x="206" y="98">C<tspan dy="3" font-size="9">2</tspan></text>
+              </g>
+              <text x="233" y="74" fill="var(--primary)" font-family="system-ui, sans-serif" font-size="11" font-weight="600">分割点</text>
+            </svg>
+          </div>
+
+          <div class="math-block math">
+            <span>f<sub>0</sub> =</span>
+            <span class="frac">
+              <span>1</span>
+              <span>2&pi;<span class="sqrt">&radic;<span class="sqrt-body">L C<sub>合成</sub></span></span></span>
+            </span>
+            <span class="muted" style="font-family: inherit; margin-left: 4px;">
+              (C<sub>合成</sub> = <span class="math"><span class="frac"><span>C<sub>1</sub>C<sub>2</sub></span><span>C<sub>1</sub> + C<sub>2</sub></span></span></span>)
+            </span>
+          </div>
+          <p class="muted">※ <span class="math">C<sub>1</sub></span> と <span class="math">C<sub>2</sub></span> は直列接続なので合成容量は「和分の積」。</p>
+          <ul>
+            <li><strong>構成：</strong>コンデンサ2個 ＋ コイル1個</li>
+            <li><strong>帰還率・最小増幅率：</strong>リアクタンス比より <span class="math">&beta; = X<sub>C2</sub> / X<sub>C1</sub> = C<sub>1</sub> / C<sub>2</sub></span>（容量は逆比）、最小増幅率は <span class="math">|A| &ge; C<sub>2</sub> / C<sub>1</sub></span></li>
+            <li><strong>覚え方（見分け方）：</strong><strong>C</strong>olpitts の頭文字 <strong>C</strong> ＝ コンデンサ <strong>C が2個（C分割型）</strong>！</li>
+            <li><strong>長所：</strong>コイルが1個で製作しやすく、<strong>高周波での周波数安定度が優れる</strong></li>
+            <li><strong>応用：</strong>コイル部を水晶振動子に置き換えた<strong>水晶発振回路</strong>に広く使われる</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4-2. 数値計算ミニドリル -->
+      <div class="stack">
+        <h3>4-2. 数値計算ミニドリル（発振周波数 f<sub>0</sub>）</h3>
+        <div class="grid-2">
+          <!-- ハートレー計算問題 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-A（ハートレー）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-4-a">解答を見る</button>
+            </div>
+            <p>
+              <span class="math">L<sub>1</sub> = 20 &mu;H</span>、<span class="math">L<sub>2</sub> = 80 &mu;H</span>（相互インダクタンス <span class="math">M = 0</span>）、<span class="math">C = 100 pF</span> のハートレー発振回路の発振周波数 <span class="math">f<sub>0</sub></span> を求めよ。
+            </p>
+            <div id="drill-4-a" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">
+                合成インダクタンス：<span class="math">L = L<sub>1</sub> + L<sub>2</sub> = 100 &mu;H = 10<sup>&minus;4</sup> H</span>、<span class="math">C = 100 pF = 10<sup>&minus;10</sup> F</span>
+              </p>
+              <div class="math-block math">
+                <span>f<sub>0</sub> = <span class="frac"><span>1</span><span>2&pi;<span class="sqrt">&radic;<span class="sqrt-body">10<sup>&minus;4</sup> &times; 10<sup>&minus;10</sup></span></span></span></span> = <span class="frac"><span>1</span><span>2&pi; &times; 10<sup>&minus;7</sup></span></span> &approx; <strong>1.59 MHz</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- コルピッツ計算問題 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-B（コルピッツ）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-4-b">解答を見る</button>
+            </div>
+            <p>
+              <span class="math">L = 50 &mu;H</span>、<span class="math">C<sub>1</sub> = 100 pF</span>、<span class="math">C<sub>2</sub> = 100 pF</span> のコルピッツ発振回路の発振周波数 <span class="math">f<sub>0</sub></span> を求めよ。
+            </p>
+            <div id="drill-4-b" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">
+                直列合成容量：<span class="math">C<sub>合成</sub> = (100 &times; 100) / (100 + 100) = 50 pF = 50 &times; 10<sup>&minus;12</sup> F</span>
+              </p>
+              <div class="math-block math">
+                <span><span class="sqrt">&radic;<span class="sqrt-body">L C<sub>合成</sub></span></span> = <span class="sqrt">&radic;<span class="sqrt-body">(50 &times; 10<sup>&minus;6</sup>)(50 &times; 10<sup>&minus;12</sup>)</span></span> = 5 &times; 10<sup>&minus;8</sup> s</span>
+              </div>
+              <div class="math-block math">
+                <span>f<sub>0</sub> = <span class="frac"><span>1</span><span>2&pi; &times; 5 &times; 10<sup>&minus;8</sup></span></span> = <span class="frac"><span>10<sup>7</sup></span><span>&pi;</span></span> &approx; <strong>3.18 MHz</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.study-section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        sections.forEach(sec => {
+          sec.style.display = (target === 'all' || sec.id === target) ? '' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.dataset.target);
+        if (!box) return;
+        const hidden = box.classList.toggle('hidden-answer');
+        btn.textContent = hidden ? '解答を見る' : '解答を隠す';
+      });
+    });
+
+    // 大問3 赤シート（個別クリック＆キーボード操作・一括切替）
+    const clozeItems = document.querySelectorAll('#sec3 .cloze');
+    const toggleSec3ClozeBtn = document.getElementById('toggleSec3ClozeBtn');
+    let sec3AllMasked = false;
+
+    function syncSec3ClozeBtn() {
+      const anyUnmasked = Array.from(clozeItems).some(el => !el.classList.contains('masked'));
+      sec3AllMasked = !anyUnmasked;
+      toggleSec3ClozeBtn.textContent = sec3AllMasked ? '赤シートOFF（すべて表示）' : '赤シートON（重要語句を隠す）';
+    }
+
+    clozeItems.forEach(el => {
+      const toggleItem = () => {
+        el.classList.toggle('masked');
+        syncSec3ClozeBtn();
+      };
+      el.addEventListener('click', toggleItem);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleItem();
+        }
+      });
+    });
+
+    toggleSec3ClozeBtn.addEventListener('click', () => {
+      sec3AllMasked = !sec3AllMasked;
+      clozeItems.forEach(el => el.classList.toggle('masked', sec3AllMasked));
+      syncSec3ClozeBtn();
+    });
+
+    const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
+    let allHidden = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allHidden = !allHidden;
+      document.querySelectorAll('.answer-box').forEach(box => {
+        box.classList.toggle('hidden-answer', allHidden);
+      });
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.textContent = allHidden ? '解答を見る' : '解答を隠す';
+      });
+      clozeItems.forEach(el => el.classList.toggle('masked', allHidden));
+      syncSec3ClozeBtn();
+      toggleAllBtn.textContent = allHidden ? '解答・解説をすべて表示' : '解答・解説をすべて隠す';
+    });
+
+    const inputs = ['simV1', 'simV2', 'simR1', 'simR2', 'simR3', 'simR4'].map(id => document.getElementById(id));
+    const outVp = document.getElementById('outVp');
+    const outVout = document.getElementById('outVout');
+    const outBalance = document.getElementById('outBalance');
+
+    function updateSim() {
+      const v1 = parseFloat(document.getElementById('simV1').value) || 0;
+      const v2 = parseFloat(document.getElementById('simV2').value) || 0;
+      const r1 = Math.max(0.001, parseFloat(document.getElementById('simR1').value) || 1);
+      const r2 = Math.max(0.001, parseFloat(document.getElementById('simR2').value) || 1);
+      const r3 = Math.max(0.001, parseFloat(document.getElementById('simR3').value) || 1);
+      const r4 = Math.max(0.001, parseFloat(document.getElementById('simR4').value) || 1);
+
+      const vp = (r4 / (r3 + r4)) * v2;
+      const vout = (1 + r2 / r1) * vp - (r2 / r1) * v1;
+
+      outVp.textContent = `${vp.toFixed(2)} V`;
+      outVout.textContent = `${vout.toFixed(2)} V`;
+
+      const ratio1 = r2 / r1;
+      const ratio2 = r4 / r3;
+      const balanced = Math.abs(ratio1 - ratio2) < 1e-6;
+
+      if (balanced) {
+        outBalance.textContent = `平衡条件成立（R2/R1 = R4/R3 = ${ratio1.toFixed(2)}）`;
+        outBalance.className = 'badge badge-success';
+      } else {
+        outBalance.textContent = `不平衡（R2/R1=${ratio1.toFixed(2)}, R4/R3=${ratio2.toFixed(2)} → CMRR低下）`;
+        outBalance.className = 'badge badge-warn';
+      }
+    }
+
+    inputs.forEach(el => el.addEventListener('input', updateSim));
+    document.getElementById('resetSimBtn').addEventListener('click', () => {
+      document.getElementById('simV1').value = '1.0';
+      document.getElementById('simV2').value = '2.5';
+      document.getElementById('simR1').value = '10';
+      document.getElementById('simR2').value = '20';
+      document.getElementById('simR3').value = '10';
+      document.getElementById('simR4').value = '20';
+      updateSim();
+    });
+    updateSim();
+  </script>
+</body>
+</html>
