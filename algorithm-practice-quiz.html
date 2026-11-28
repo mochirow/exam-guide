@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>アルゴリズム後期中間 クイズ</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f4f6f9; --card:#ffffff; --text:#1e293b; --muted:#526071;
+    --line:#d8e0ea; --chip:#eef2f7; --chip-on:#dbeafe;
+    --accent:#2563eb; --accent-ink:#ffffff;
+    --ok:#12805c; --ok-bg:#e8f6ef; --ok-line:#12805c;
+    --ng:#b3261e; --ng-bg:#fdecea; --ng-line:#b3261e;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    line-height:1.65; font-size:16px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{ max-width:640px; margin:0 auto; padding:18px 16px calc(28px + env(safe-area-inset-bottom)); }
+  h1{ font-size:21px; line-height:1.4; margin:6px 0 4px; letter-spacing:.01em; }
+  h2{ font-size:18px; line-height:1.6; margin:0 0 10px; font-weight:700; }
+  p{ margin:0 0 10px; }
+  .sub{ color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px; margin:0 0 14px; }
+  .label{ font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin:0 0 8px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    appearance:none; border:1px solid var(--line); background:var(--chip); color:var(--text);
+    border-radius:999px; padding:10px 15px; font-size:14px; font-family:inherit; line-height:1.3;
+    min-height:44px; cursor:pointer;
+  }
+  .chip .n{ color:var(--muted); font-size:12px; margin-left:4px; }
+  .chip[aria-pressed="true"]{ background:var(--chip-on); border-color:var(--accent); font-weight:700; }
+  .btn{
+    appearance:none; display:block; width:100%; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink);
+    border-radius:12px; padding:15px 16px; font-size:17px; font-weight:700; font-family:inherit;
+    min-height:54px; cursor:pointer; text-align:center;
+  }
+  .btn.ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+  .btn.small{ min-height:44px; font-size:15px; padding:11px 14px; }
+  .btn + .btn{ margin-top:10px; }
+  .btn:disabled{ opacity:.5; }
+  .link{
+    appearance:none; border:0; background:none; color:var(--muted); font-size:13px; font-family:inherit;
+    text-decoration:underline; padding:10px 0; cursor:pointer;
+  }
+  .bar{ height:8px; background:var(--chip); border-radius:999px; overflow:hidden; margin:0 0 8px; }
+  .bar > i{ display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .2s ease; }
+  .statusline{ display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); margin:0 0 18px; }
+  .statusline b{ color:var(--text); font-size:15px; }
+  .fieldtag{ display:inline-block; font-size:12px; font-weight:700; color:var(--accent); background:var(--chip); border-radius:8px; padding:3px 9px; margin:0 0 10px; }
+  .choices{ display:flex; flex-direction:column; gap:10px; margin:14px 0 0; }
+  .choice{
+    appearance:none; width:100%; text-align:left; display:flex; gap:11px; align-items:flex-start;
+    background:var(--card); color:var(--text); border:1.5px solid var(--line); border-radius:12px;
+    padding:13px 14px; font-size:16px; line-height:1.55; font-family:inherit; min-height:54px; cursor:pointer;
+  }
+  .choice .k{
+    flex:0 0 24px; height:24px; border-radius:6px; background:var(--chip); color:var(--muted);
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+  .choice .t{ flex:1 1 auto; }
+  .choice .t.mono{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14.5px; word-break:break-word; }
+  .choice.ok{ border-color:var(--ok-line); background:var(--ok-bg); }
+  .choice.ok .k{ background:var(--ok-line); color:var(--bg); }
+  .choice.ng{ border-color:var(--ng-line); background:var(--ng-bg); }
+  .choice.ng .k{ background:var(--ng-line); color:var(--bg); }
+  .choice.dim{ opacity:.55; }
+  .choice:disabled{ cursor:default; }
+  .fb{ border-radius:14px; padding:14px; margin:16px 0 0; border:1px solid var(--line); background:var(--card); }
+  .fb.ok{ border-color:var(--ok-line); background:var(--ok-bg); }
+  .fb.ng{ border-color:var(--ng-line); background:var(--ng-bg); }
+  .fb .head{ font-weight:800; font-size:16px; margin:0 0 6px; }
+  .fb.ok .head{ color:var(--ok); }
+  .fb.ng .head{ color:var(--ng); }
+  .fb .body{ font-size:14.5px; line-height:1.7; }
+  .fb .ans{ font-size:13.5px; color:var(--muted); margin:0 0 6px; }
+  pre.code{
+    background:var(--chip); border:1px solid var(--line); border-radius:10px; padding:12px 13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.55;
+    overflow-x:auto; margin:12px 0 0; white-space:pre;
+  }
+  .nextbar{ margin-top:18px; padding-bottom:calc(4px + env(safe-area-inset-bottom)); }
+  .score{ font-size:44px; font-weight:800; line-height:1.15; margin:4px 0 2px; letter-spacing:-.02em; }
+  .score small{ font-size:18px; font-weight:600; color:var(--muted); }
+  .pct{ color:var(--muted); font-size:15px; margin:0 0 16px; }
+  .frow{ margin:0 0 12px; }
+  .frow .top{ display:flex; justify-content:space-between; font-size:14px; margin:0 0 5px; }
+  .frow .top b{ font-variant-numeric:tabular-nums; }
+  .frow .bar{ height:6px; margin:0; }
+  .note{ color:var(--muted); font-size:12px; line-height:1.6; margin:14px 0 0; }
+  .resume{ border-color:var(--accent); }
+  .modalback{
+    position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center;
+    padding:20px; z-index:20;
+  }
+  .modal{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; max-width:360px; width:100%; }
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom));
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    font-size:13px; box-shadow:0 6px 20px rgba(0,0,0,.18); z-index:30;
+  }
+  .topbar{ max-width:640px; margin:0 auto; padding:14px 16px 0; display:flex; align-items:center; }
+  .btn.back-link{
+    display:inline-flex; align-items:center; gap:4px; width:auto; min-height:auto;
+    padding:7px 14px; font-size:12px; font-weight:600; border-radius:8px;
+    border:1px solid var(--accent); background:#eff6ff; color:var(--accent);
+    text-decoration:none;
+  }
+  .btn.back-link:hover{ opacity:.82; }
+  @media (min-width:520px){ h1{ font-size:24px; } }
+</style>
+</head>
+<body>
+<header class="topbar"><a href="index.html" class="btn back-link">← 科目一覧に戻る</a></header>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+
+/* ============================================================
+   問題データ（lesson1/3/4/5/6/7 の電子教材と後期中間試験範囲に基づく）
+   f: 分野 / q: 問題文 / code: コード表示 / c: 選択肢4つ / a: 正解の位置(0-3) / e: 解説
+   ============================================================ */
+var QUESTIONS = [
+  /* ---------- lesson1 データサイエンス入門（8問） ---------- */
+  { id:"L1-1", f:"L1",
+    q:"「データサイエンティスト」の主な定義として、最もふさわしいものはどれか。",
+    c:["統計学と数学だけを専門的に研究する人物",
+       "既存のツールを使ってITソリューションを実装するだけの人物",
+       "統計学や機械学習（数学）とプログラミング（IT）のスキルを合わせて、ビジネス課題を解決する人物",
+       "データの可視化だけに注力する人物"],
+    a:2,
+    e:"データサイエンティストは、統計・機械学習などの数学的な知識とプログラミングの力を合わせ、ビジネス課題の解決にあたる。どれか1つに偏った説明では不十分。" },
+
+  { id:"L1-2", f:"L1",
+    q:"データ分析のプロセス（ビジネス理解→データ理解→データ加工→モデリング→検証→運用）で、特に重要だと強調されているステップはどれか。",
+    c:["データモデリング","データ加工","ビジネス理解","データ可視化"],
+    a:2,
+    e:"目的を外すと分析そのものの意味がなくなるため、ビジネス理解が最も重要とされる。分析は1回で終わらせず、PDCAサイクルとして回し続けることも大切。" },
+
+  { id:"L1-3", f:"L1",
+    q:"次のPythonコードを実行したとき、画面に表示される値はどれか。",
+    code:"data_list = [10, 20, 30, 40, 50]\nprint(data_list[1])",
+    c:["10","20","30","エラーが発生する"],
+    a:1,
+    e:"Pythonのリストのインデックスは0から始まるので、[1]は2番目の要素20を指す。[0]が10になる。" },
+
+  { id:"L1-4", f:"L1",
+    q:"Pythonで辞書型のデータを表現するときに使う記号はどれか。",
+    c:["[ ]（角括弧）","( )（丸括弧）","{ }（波括弧）","< >（山括弧）"],
+    a:2,
+    e:"辞書は「{キー: 値}」のように波括弧で囲み、キーと値をコロンで対応させる。角括弧はリスト、丸括弧はタプルや関数呼び出しに使う。" },
+
+  { id:"L1-5", f:"L1",
+    q:"次のコードで i が出力する値の並びはどれか。",
+    code:"for i in range(1, 11, 2):\n    print(i)",
+    c:["1, 2, 3, 4, 5, 6, 7, 8, 9, 10","1, 3, 5, 7, 9","2, 4, 6, 8, 10","0, 2, 4, 6, 8, 10"],
+    a:1,
+    e:"range(開始, 終了, 飛ばす数) は「開始から、終了の手前まで」を返す。1から11の手前まで2つ飛ばしなので 1, 3, 5, 7, 9 になる。" },
+
+  { id:"L1-6", f:"L1",
+    q:"Pythonのif文やfor文で、次の行がその制御構文の処理対象であることを示すために使うものはどれか。",
+    c:["セミコロン（;）","丸括弧（( )）","インデント（字下げ）","endキーワード"],
+    a:2,
+    e:"Pythonは字下げ（通常は半角スペース4つ）でブロックを表す。字下げがなくなったところから、その制御構文の外の処理になる。" },
+
+  { id:"L1-7", f:"L1",
+    q:"for文でリストの要素を1つずつ取り出しながら、新しいリストを作るPythonの記法はどれか。",
+    c:["リスト連結","内包表記","マップ処理","フィルタリング"],
+    a:1,
+    e:"「[i * 2 for i in data_list]」のように書く記法を内包表記という。末尾にifを付ければ、条件に合う要素だけを取り出せる。" },
+
+  { id:"L1-8", f:"L1",
+    q:"Pythonで、一連の処理をひとまとめにし、同じ処理を何度も実行したいときに便利な仕組みはどれか。",
+    c:["変数","クラス","関数","モジュール"],
+    a:2,
+    e:"def で定義し、引数を受け取って return で結果を返す。同じ処理を何度も書かずに済み、修正も1か所でできる。" },
+
+  /* ---------- lesson3 numpy（8問） ---------- */
+  { id:"NP-1", f:"NP",
+    q:"NumPyの np.ndarray についての説明として正しいものはどれか。",
+    c:["1次元の数値だけを扱う配列",
+       "ベクトル・行列・それ以上の次元の配列（テンソル）を統一的に扱えるN次元配列",
+       "キーと値のペアを扱う辞書型の一種",
+       "表形式のデータだけを扱う2次元専用の型"],
+    a:1,
+    e:"np.ndarray はN次元配列で、ベクトルも行列もテンソルも同じ型で扱える。Pythonのリストは np.array() で変換できる。" },
+
+  { id:"NP-2", f:"NP",
+    q:"NumPyのブロードキャストについて、正しい説明はどれか。",
+    c:["長さの異なる配列同士の演算は必ずエラーになる",
+       "配列の要素の型を自動的に変換する機能",
+       "長さや次元の異なる2つの配列で、片方を他方に合わせて自動的に揃えて計算する機能",
+       "配列の各要素にランダムな値を割り当てる機能"],
+    a:2,
+    e:"「3 * a」では、スカラー3が長さ5の配列に合わせて自動的に揃えられる。ただし揃える側の長さが1でないと繰り返せないため、長さ5と長さ3の配列同士ではエラーになる。" },
+
+  { id:"NP-3", f:"NP",
+    q:"次のコードの出力はどれか。",
+    code:"import numpy as np\na = np.array([1, 2, 3, 4, 5, 6])\nidx = (a % 2 == 0)\nprint(a[idx])",
+    c:["[ True False True False True False ]","[1 3 5]","[2 4 6]","エラーが発生する"],
+    a:2,
+    e:"a % 2 == 0 は各要素が偶数かを判定したboolの配列。Trueの位置の要素だけを取り出すブールインデックス参照なので、偶数 [2 4 6] が得られる。" },
+
+  { id:"NP-4", f:"NP",
+    q:"1次元配列 x = np.array([1, 2, 3, 4, 5, 6]) を3行2列の2次元配列に整形する正しい方法はどれか。",
+    c:["x.reshape(2, 3)","x.reshape(3, 2)","np.array(x, shape=(3, 2))","x.transpose().reshape(3, 2)"],
+    a:1,
+    e:"reshape(行, 列) の順に指定する。要素数6は3×2でも2×3でも同じだが、3行2列になるのは reshape(3, 2)。reshape(3, -1) のように-1を使うと残りを自動計算できる。" },
+
+  { id:"NP-5", f:"NP",
+    q:"次のコードの出力はどれか。",
+    code:"import numpy as np\na = np.arange(30)\nprint(a[2:15:3])",
+    c:["[ 2  5  8 11 14 ]","[ 2  3  4  5  6  7  8  9 10 11 12 13 14 ]","[ 0  3  6  9 12 ]","[ 3  6  9 12 15 ]"],
+    a:0,
+    e:"start:end:step は「2から15の手前まで3つ飛ばし」。2, 5, 8, 11, 14 となり、終わりの値15は含まれない。" },
+
+  { id:"NP-6", f:"NP",
+    q:"4人の生徒の3回分のテスト点数を格納した shape=(4, 3) の配列 a（axis 0 が生徒、axis 1 がテスト）で、np.max(a, axis=0) が返すものはどれか。",
+    c:["全12個の点数のうちの最大値（1つの値）","各生徒の3回分の最高点（4つの値）","各テストにおける最高点（3つの値）","各生徒の平均点（4つの値）"],
+    a:2,
+    e:"axis=0 を指定すると、axis 0（生徒）をまたいでまとめるので、返るのは各テスト（列）ごとの最高点で3つの値。axis=1 なら各生徒の最高点になる。" },
+
+  { id:"NP-7", f:"NP",
+    q:"NumPyで乱数の再現性を確保するために、最初に設定するものはどれか。",
+    c:["random.rand()","random.normal()","random.seed()","random.randint()"],
+    a:2,
+    e:"random.seed(32) のように種を固定すると、何度実行しても同じ乱数が生成される。rand・normal・randint は乱数を生成する関数。" },
+
+  { id:"NP-8", f:"NP",
+    q:"行列Aとベクトルxの積（行列積）を計算する、最も一般的なNumPyの関数はどれか。",
+    c:["np.multiply(A, x)","np.dot(A, x)","A * x","LA.det(A)"],
+    a:1,
+    e:"np.dot() や np.matmul()、@演算子が行列積。A * x は各要素ごとの積（ユニバーサル）、det は行列式なので積ではない。" },
+
+  /* ---------- lesson4 pandas（8問） ---------- */
+  { id:"PD-1", f:"PD",
+    q:"Pandasで2次元のデータ構造を表すオブジェクトはどれか。",
+    c:["Series","Array","List","DataFrame"],
+    a:3,
+    e:"DataFrameは行と列をもつ2次元のデータ構造。Seriesは1次元で、NumPyの配列にインデックス（ラベル）が付いたもの。" },
+
+  { id:"PD-2", f:"PD",
+    q:"CSVファイルをPandasのDataFrameとして読み込むときに使う関数はどれか。",
+    c:["pd.read_excel()","pd.load_csv()","pd.read_csv()","pd.import_csv()"],
+    a:2,
+    e:"CSVは pd.read_csv() で読む。Excelファイルなら read_excel()。区切り文字が「;」のファイルは sep=';' を指定する。" },
+
+  { id:"PD-3", f:"PD",
+    q:"DataFrameの最初の5行を表示するためのメソッドはどれか。",
+    c:["df.tail()","df.info()","df.describe()","df.head()"],
+    a:3,
+    e:"head() が先頭5行、tail() が末尾5行。info() は列の型や欠損の有無、describe() は要約統計量を返す。" },
+
+  { id:"PD-4", f:"PD",
+    q:"DataFrame df から、行名や列名の「ラベル」を指定して行・列を取り出すメソッドはどれか。",
+    c:["df.iloc[]","df.loc[]","df.query[]","df.get[]"],
+    a:1,
+    e:"loc はラベル指定、iloc は0から始まる整数の位置指定。df.loc[0:3, ['ID','Birth_year']] のように行と列を同時に指定できる。" },
+
+  { id:"PD-5", f:"PD",
+    q:"DataFrame df の欠損値（NaN）を 0 で埋めるために使うメソッドはどれか。",
+    c:["df.drop_na()","df.fill_missing(0)","df.replace_na(0)","df.fillna(0)"],
+    a:3,
+    e:"欠損値を指定した値で埋めるのは fillna()。欠損値かどうかの判定は isnull()、欠損を含む行の削除は dropna()。" },
+
+  { id:"PD-6", f:"PD",
+    q:"DataFrame df から、age 列が20より大きい行だけを抽出する正しい書き方はどれか。",
+    c:["df.filter(df['age'] > 20)","df[df['age'] > 20]","df.select_rows(df['age'] > 20)","df.where('age' > 20)"],
+    a:1,
+    e:"df['age'] > 20 はTrue/FalseのSeriesを返すので、それをdfの[]に渡すとTrueの行だけが残る。条件を複数にするときは各条件を()でくくり、&や|でつなぐ。" },
+
+  { id:"PD-7", f:"PD",
+    q:"2つのDataFrame df1 と df2 を id 列をキーとして内部結合する正しい書き方はどれか。",
+    c:["pd.concat([df1, df2], axis=1)","pd.merge(df1, df2, on='id', how='inner')","df1.append(df2)","pd.combine(df1, df2, key='id')"],
+    a:1,
+    e:"merge はキー列を指定して結合する。how='inner' は両方に存在するキーだけを残す内部結合。concat は縦や横に単純にくっつけるだけで、キーによる結合はしない。" },
+
+  { id:"PD-8", f:"PD",
+    q:"DataFrame df の category 列でグループ化し、value 列の平均を計算する正しいコードはどれか。",
+    c:["df.group_by('category').mean('value')","df.aggregate(by='category', func='mean', column='value')","df.groupby('category')['value'].mean()","df['value'].group_mean_by('category')"],
+    a:2,
+    e:"groupby('category') でグループ化し、取り出した列に mean() を適用する。複数の関数をまとめて適用するときは agg(['mean','max']) を使う。" },
+
+  /* ---------- lesson5 matplotlib（8問） ---------- */
+  { id:"MP-1", f:"MP",
+    q:"2つの変数の関係性を x-y 座標上に点でプロットして示すグラフの種類はどれか。",
+    c:["棒グラフ","円グラフ","ヒストグラム","散布図"],
+    a:3,
+    e:"散布図は plt.plot(x, y, 'o') や plt.scatter(x, y) で描く。2変数の関係性を見るときに使う。" },
+
+  { id:"MP-2", f:"MP",
+    q:"Matplotlibで複数のグラフを並べて表示するために使用する関数はどれか。",
+    c:["plt.multiplot","plt.layout","plt.subplot","plt.grid"],
+    a:2,
+    e:"plt.subplot(2, 1, 1) は「2行1列のうち1番目」を指定する。続けて subplot(2, 1, 2) を呼ぶと2つ目のグラフを描ける。gridは補助線。" },
+
+  { id:"MP-3", f:"MP",
+    q:"ヒストグラムを描く plt.hist 関数において、データの表示範囲（各ビンがとる範囲）を指定するパラメータはどれか。",
+    c:["bins","limit","range","extent"],
+    a:2,
+    e:"bins はビンの数（分割数）、range は表示する値の範囲。plt.hist(data, bins=100, range=(20, 80)) のように指定する。" },
+
+  { id:"MP-4", f:"MP",
+    q:"複数の棒グラフを重ねて積み上げ棒グラフを作るとき、plt.bar で「下に積む棒」を指定するパラメータはどれか。",
+    c:["stack","overlap","bottom","offset"],
+    a:2,
+    e:"上に積む側の bar で bottom=下に積む棒 を指定する。色や凡例を組み合わせて、内訳を示すグラフになる。" },
+
+  { id:"MP-5", f:"MP",
+    q:"円グラフを描く plt.pie 関数で、各要素の割合（％）をグラフ上に表示するためのパラメータはどれか。",
+    c:["percentage","values","autopct","label_percent"],
+    a:2,
+    e:"autopct='%1.1f%%' のように書式を指定すると割合が表示される。explode は特定の要素を切り離すパラメータ。" },
+
+  { id:"MP-6", f:"MP",
+    q:"plt.scatter 関数でバブルチャートを作成する際、バブルの大きさを指定するパラメータはどれか。",
+    c:["size","s","area","radius"],
+    a:1,
+    e:"plt.scatter(x, y, s=area, c=colors, alpha=0.5) のように、s で点の大きさを指定する。c は色、alpha は透明度。" },
+
+  { id:"MP-7", f:"MP",
+    q:"plt.figure(figsize=(20, 6)) の figsize が指定するものはどれか。",
+    c:["グラフ全体の大きさ（横と縦のインチ）","線の太さ","軸ラベルのフォントサイズ","x軸・y軸の表示範囲"],
+    a:0,
+    e:"figsize は図全体の大きさを（横, 縦）で指定する。軸の表示範囲は xlim や ylim で指定する。" },
+
+  { id:"MP-8", f:"MP",
+    q:"plt.plot(x, y, label='東京') のようにラベルを付けたとき、凡例（グラフの説明）を表示する関数はどれか。",
+    c:["plt.grid()","plt.legend()","plt.title()","plt.xlabel()"],
+    a:1,
+    e:"label= で付けた名前は plt.legend() で凡例として表示される。gridは目盛りの補助線、titleはタイトル、xlabelは軸ラベル。" },
+
+  /* ---------- lesson6 確率・統計（9問） ---------- */
+  { id:"ST-1", f:"ST",
+    q:"データの特徴を要約・整理し、図やグラフを用いて表現する統計的手法はどれか。",
+    c:["推測統計","記述統計","多変量解析","ベイズ統計"],
+    a:1,
+    e:"手元のデータそのものを要約するのが記述統計。平均・中央値・分散・標準偏差やヒストグラムなどがこれにあたる。" },
+
+  { id:"ST-2", f:"ST",
+    q:"一部のデータ（標本）から、母集団全体の性質を推論する方法はどれか。",
+    c:["記述統計","要因分析","推測統計","時系列分析"],
+    a:2,
+    e:"標本から母集団を推測するのが推測統計。推定や検定がこれにあたる。" },
+
+  { id:"ST-3", f:"ST",
+    q:"標準偏差についての説明として正しいものはどれか。",
+    c:["分散の2乗で、単位が元のデータと異なる","分散の平方根で、元のデータと同じ単位をもつため、ばらつきの大きさを実感しやすい","データを小さい順に並べたときの真ん中の値","データの平均値そのもの"],
+    a:1,
+    e:"分散は偏差を2乗して足すので単位が2乗になる。その平方根が標準偏差で、元のデータと同じ単位になるため「±8日程度のばらつき」のように読める。" },
+
+  { id:"ST-4", f:"ST",
+    q:"株価（2万円前後で変動）と為替（100円前後で変動）のように、平均や単位が大きく異なるデータ同士のばらつきを比較するときに使う指標はどれか。",
+    c:["分散","標準偏差","変動係数","中央値"],
+    a:2,
+    e:"変動係数は標準偏差を平均で割った値（CV = σ ÷ 平均）。スケールの影響を消せるので、異なる種類のデータのばらつきを比較できる。" },
+
+  { id:"ST-5", f:"ST",
+    q:"相関係数についての説明として正しいものはどれか。",
+    c:["0から1までの値をとり、1に近いほど負の相関が強い","-1から1までの値をとり、1に近いほど正の相関が強い","-1から1までの値をとり、値が大きいほど因果関係が強いことが示される","どんな2変数でも必ず0以上の値をとる"],
+    a:1,
+    e:"相関係数は-1から1の値をとり、1に近いほど正の相関、-1に近いほど負の相関、0に近いと無相関。相関があっても因果関係があるとは言えない点に注意。" },
+
+  { id:"ST-6", f:"ST",
+    q:"事象Aが生じたという条件のもとで事象Bが生じる確率（Aが与えられたもとでのBの条件付き確率）を表す式はどれか。",
+    c:["P(A∩B)","P(A|B)","P(B|A) = P(A∩B) ÷ P(A)","P(A) + P(B)"],
+    a:2,
+    e:"条件付き確率の定義は P(B|A) = P(A∩B) ÷ P(A)。これを変形すると乗法定理 P(A∩B) = P(B|A)P(A) になる。" },
+
+  { id:"ST-7", f:"ST",
+    q:"事象Aという結果が分かっているときに、その原因が事象Bである確率を求める定理と、この定理において「事象Aが起きる前の事象Bの確率」の呼び名の組み合わせはどれか。",
+    c:["中心極限定理、尤度","大数の法則、事後確率","ベイズの定理、事前確率","乗法定理、条件付き確率"],
+    a:2,
+    e:"結果から原因を求めるのがベイズの定理。Aが起きる前のBの確率P(B)が事前確率、Aが起きた後のP(B|A)が事後確率、P(A|B)が尤度。" },
+
+  { id:"ST-8", f:"ST",
+    q:"ガウス分布とも呼ばれ、代表的な連続型の確率分布で、身近な現象にも多くみられる分布はどれか。",
+    c:["一様分布","ポアソン分布","正規分布","二項分布"],
+    a:2,
+    e:"正規分布（ガウス分布）は平均を中心に左右対称の釣鐘型をした連続型の確率分布。標準正規分布は平均0、分散1。" },
+
+  { id:"ST-9", f:"ST",
+    q:"サイコロを繰り返し投げる試行で、試行回数Nを大きくすると、平均値が期待値（3.5）に近づいていく法則はどれか。",
+    c:["中心極限定理","大数の法則","ベイズの定理","乗法定理"],
+    a:1,
+    e:"試行回数を増やすほど平均が期待値に近づくのが大数の法則。中心極限定理は、標本平均の分布が正規分布に近づくという定理。" },
+
+  /* ---------- lesson7 機械学習入門（9問） ---------- */
+  { id:"ML-1", f:"ML",
+    q:"機械学習の主要な3つのカテゴリはどれか。",
+    c:["教師あり学習、深層学習、強化学習","教師あり学習、教師なし学習、強化学習","教師なし学習、半教師あり学習、強化学習","分類、回帰、クラスタリング"],
+    a:1,
+    e:"機械学習は教師あり学習・教師なし学習・強化学習の3つに大別される。深層学習は手法の一種、分類・回帰は教師あり学習のタスクの種類。" },
+
+  { id:"ML-2", f:"ML",
+    q:"教師あり学習において、予測したい変数を指す用語はどれか。",
+    c:["説明変数","特徴量","目的変数","独立変数"],
+    a:2,
+    e:"予測したい変数が目的変数（正解データ、応答変数、ターゲット変数ともいう）。それを説明するための変数が説明変数（特徴量、独立変数）。" },
+
+  { id:"ML-3", f:"ML",
+    q:"教師あり学習で、目的変数が「株価」のような数値をとる場合と、「男性・女性」のようなカテゴリになる場合の手法の呼び名の組み合わせはどれか。",
+    c:["回帰、分類","分類、回帰","クラスタリング、回帰","クラスタリング、分類"],
+    a:0,
+    e:"目的変数が数値なら回帰、カテゴリなら分類。クラスタリングは目的変数のない教師なし学習。" },
+
+  { id:"ML-4", f:"ML",
+    q:"教師なし学習に分類される手法の組み合わせはどれか。",
+    c:["重回帰とロジスティック回帰","クラスタリングと主成分分析","決定木とランダムフォレスト","サポートベクターマシンとk-NN"],
+    a:1,
+    e:"教師なし学習の代表は、類似したデータをグループ化するクラスタリングと、変数の次元を縮約する主成分分析。ほかにマーケットバスケット分析などがある。" },
+
+  { id:"ML-5", f:"ML",
+    q:"訓練データに対する精度は高いのに、テストデータに対する精度が低くなる現象はどれか。",
+    c:["過学習","多重共線性","標準化","正則化"],
+    a:0,
+    e:"訓練データに最適化されすぎて未知のデータに当てはまらなくなるのが過学習（過剰学習）。訓練とテストのスコアを比べて確認する。" },
+
+  { id:"ML-6", f:"ML",
+    q:"train_test_split で random_state を固定する主な目的はどれか。",
+    c:["毎回異なる分割にして、モデルを多様にするため","実行するたびに同じ分割になり、結果を再現できるようにするため","訓練データとテストデータの割合を自動で最適化するため","テストデータを訓練データに混ぜないようにするため"],
+    a:1,
+    e:"random_state を固定すると分割が毎回同じになり、再現性が保てる。分割の割合は test_size で指定する。" },
+
+  { id:"ML-7", f:"ML",
+    q:"決定木で、データの分割基準として用いられる不純度の尺度の1つで、DecisionTreeClassifier の criterion パラメータに指定できるものはどれか。",
+    c:["R2スコア","エントロピー","マージン","オッズ比"],
+    a:1,
+    e:"criterion='entropy'（または'gini'）が分割の基準。木の深さは max_depth で調整し、深くしすぎると過学習の危険が増す。" },
+
+  { id:"ML-8", f:"ML",
+    q:"k-NN（k近傍法）の特徴はどれか。",
+    c:["マージンを最大化して境界線を引く","訓練データをそのまま覚えて学習する（怠惰学習）","回帰係数を推定する際に正則化項を導入する","条件分岐を繰り返してクラス分けする"],
+    a:1,
+    e:"k-NNは訓練データをそのまま覚えておき、新しいデータに近いk個の多数決（回帰なら平均）で答えを出す。怠惰学習・memory-based learningとも呼ばれる。" },
+
+  { id:"ML-9", f:"ML",
+    q:"サポートベクターマシン（SVM）が分類を行う際の基本的な考え方はどれか。",
+    c:["近傍のデータ点の多数決で分類する","訓練データに最も当てはまるように係数を調整する","データの各属性の条件分岐を繰り返す","マージンを最大化する境界線を引く"],
+    a:3,
+    e:"SVMは、各グループで境界線に最も近い点（サポートベクター）との距離（マージン）が最大になるように境界線を引く。" }
+];
+
+/* ============================================================
+   アプリ本体
+   ============================================================ */
+var FIELDS = [
+  ["ALL", "全分野"],
+  ["L1", "データサイエンス入門"],
+  ["NP", "numpy"],
+  ["PD", "pandas"],
+  ["MP", "matplotlib"],
+  ["ST", "確率・統計"],
+  ["ML", "機械学習入門"]
+];
+var FIELD_LABEL = {};
+FIELDS.forEach(function (f) { FIELD_LABEL[f[0]] = f[1]; });
+
+var KEY = "algoQuizR8.v1";
+var BY_ID = {};
+QUESTIONS.forEach(function (q) { BY_ID[q.id] = q; });
+
+var app = document.getElementById("app");
+var state = null;
+var ui = { field: "ALL", count: 20 };
+
+/* ---------- 小さなユーティリティ ---------- */
+function el(tag, cls, txt) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+function isAscii(s) { return /^[\x20-\x7E]+$/.test(s); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fieldCount(f) {
+  if (f === "ALL") return QUESTIONS.length;
+  return QUESTIONS.filter(function (q) { return q.f === f; }).length;
+}
+function loadSaved() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.order) || !s.order.length) return null;
+    if (!s.choiceOrder) s.choiceOrder = {};
+    s.order.forEach(function (id) {
+      if (!s.choiceOrder[id] || s.choiceOrder[id].length !== 4) s.choiceOrder[id] = shuffle([0,1,2,3]);
+    });
+    return s;
+  } catch (e) { return null; }
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 保存できなくても動作は続ける */ }
+}
+function wipe() {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  state = null;
+}
+
+/* ---------- セッション ---------- */
+function newSession(field, count, mode, ids) {
+  var pool;
+  if (mode === "wrong" && ids && ids.length) {
+    pool = shuffle(ids.filter(function (id) { return BY_ID[id]; }));
+  } else {
+    mode = "normal";
+    pool = shuffle(QUESTIONS.filter(function (q) {
+      return field === "ALL" || q.f === field;
+    }).map(function (q) { return q.id; }));
+    if (count > 0) pool = pool.slice(0, Math.min(count, pool.length));
+  }
+  var choiceOrder = {};
+  pool.forEach(function (id) { choiceOrder[id] = shuffle([0,1,2,3]); });
+  state = {
+    v: 1, field: field, count: count, mode: mode,
+    order: pool, choiceOrder: choiceOrder, answered: {},
+    index: 0, finished: false, startedAt: Date.now()
+  };
+  persist();
+  render();
+}
+
+function answeredCount() {
+  if (!state) return 0;
+  return state.order.filter(function (id) { return state.answered[id]; }).length;
+}
+function correctCount() {
+  if (!state) return 0;
+  return state.order.filter(function (id) {
+    var a = state.answered[id]; return a && a.ok;
+  }).length;
+}
+function wrongIds() {
+  if (!state) return [];
+  return state.order.filter(function (id) {
+    var a = state.answered[id]; return a && !a.ok;
+  });
+}
+
+/* ---------- 画面 ---------- */
+function clearScreen() {
+  while (app.firstChild) app.removeChild(app.firstChild);
+}
+
+function render() {
+  clearScreen();
+  if (!state) { renderStart(); return; }
+  if (state.finished || state.index >= state.order.length) { renderResult(); return; }
+  renderQuiz(false);
+}
+
+function startCard(title, body, buildButtons) {
+  var card = el("div", "card");
+  card.appendChild(el("div", "label", title));
+  if (body) card.appendChild(el("p", null, body));
+  buildButtons(card);
+  return card;
+}
+
+function renderStart() {
+  clearScreen();
+  app.appendChild(el("h1", null, "アルゴリズム後期中間 クイズ"));
+  app.appendChild(el("p", "sub", "4択・全50問／lesson1・3・4・5・6・7"));
+
+  var saved = loadSaved();
+  if (saved && saved.order.length) {
+    var total = saved.order.length;
+    var done = saved.order.filter(function (id) { return saved.answered[id]; }).length;
+    var card = el("div", "card resume");
+    card.appendChild(el("div", "label", "前回の記録"));
+    if (!saved.finished && done < total) {
+      card.appendChild(el("p", null, "前回の続きから再開できます（" + (done + 1) + " / " + total + " 問目）"));
+      var b1 = el("button", "btn small", "続きから再開");
+      b1.type = "button";
+      b1.addEventListener("click", function () {
+        try { state = saved; render(); } catch (e) { showToast("再開できませんでした"); }
+      });
+      card.appendChild(b1);
+    } else {
+      var okN = saved.order.filter(function (id) { var a = saved.answered[id]; return a && a.ok; }).length;
+      var wrongN = total - okN;
+      card.appendChild(el("p", null, "前回の結果：" + okN + " / " + total + " 問正解（" + Math.round(okN / total * 100) + "%）"));
+      var b2 = el("button", "btn small", "前回の結果を見る");
+      b2.type = "button";
+      b2.addEventListener("click", function () {
+        state = saved; state.finished = true; render();
+      });
+      card.appendChild(b2);
+      if (wrongN > 0) {
+        var b3 = el("button", "btn small ghost", "間違えた " + wrongN + " 問を復習する");
+        b3.type = "button";
+        b3.addEventListener("click", function () {
+          var ids = saved.order.filter(function (id) { var a = saved.answered[id]; return a && !a.ok; });
+          newSession("ALL", 0, "wrong", ids);
+        });
+        card.appendChild(b3);
+      }
+    }
+    app.appendChild(card);
+
+    var resetLink = el("button", "link", "保存した記録をリセット");
+    resetLink.type = "button";
+    resetLink.addEventListener("click", confirmReset);
+    app.appendChild(resetLink);
+    app.appendChild(el("div", null, ""));
+  }
+
+  /* 分野 */
+  var fcard = el("div", "card");
+  fcard.appendChild(el("div", "label", "分野を選ぶ"));
+  var chips = el("div", "chips");
+  FIELDS.forEach(function (f) {
+    var b = el("button", "chip");
+    b.type = "button";
+    b.setAttribute("aria-pressed", ui.field === f[0] ? "true" : "false");
+    b.appendChild(document.createTextNode(f[1]));
+    var n = el("span", "n", "(" + fieldCount(f[0]) + ")");
+    b.appendChild(n);
+    b.addEventListener("click", function () {
+      ui.field = f[0];
+      if (fieldCount(ui.field) < ui.count) ui.count = fieldCount(ui.field);
+      renderStart();
+    });
+    chips.appendChild(b);
+  });
+  fcard.appendChild(chips);
+  app.appendChild(fcard);
+
+  /* 問題数 */
+  var ccard = el("div", "card");
+  ccard.appendChild(el("div", "label", "問題数"));
+  var cchips = el("div", "chips");
+  var avail = fieldCount(ui.field);
+  [10, 20, 50].forEach(function (n) {
+    var b = el("button", "chip");
+    b.type = "button";
+    var value = Math.min(n, avail);
+    var on = ui.count === value || (ui.count === 0 && value === avail);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.appendChild(document.createTextNode(value + "問"));
+    b.addEventListener("click", function () { ui.count = value; renderStart(); });
+    cchips.appendChild(b);
+  });
+  ccard.appendChild(cchips);
+  app.appendChild(ccard);
+
+  var start = el("button", "btn", "クイズを始める（" + Math.min(ui.count || avail, avail) + "問）");
+  start.type = "button";
+  start.addEventListener("click", function () {
+    var n = ui.count || avail;
+    newSession(ui.field, n, "normal");
+  });
+  app.appendChild(start);
+
+  app.appendChild(el("p", "note", "出題範囲：lesson1（データサイエンス入門）、lesson3（numpy）、lesson4（pandas）、lesson5（matplotlib）、lesson6（確率・統計）、lesson7（機械学習入門）。問題と選択肢の順番は毎回シャッフルされます。解答はこの端末に保存され、続きから再開できます。"));
+}
+
+function confirmReset() {
+  var back = el("div", "modalback");
+  var box = el("div", "modal");
+  box.appendChild(el("p", null, "保存した解答履歴を削除して、最初からやり直しますか？"));
+  var yes = el("button", "btn small", "リセットする");
+  yes.type = "button";
+  yes.addEventListener("click", function () {
+    wipe();
+    document.body.removeChild(back);
+    ui = { field: "ALL", count: 20 };
+    renderStart();
+    showToast("記録をリセットしました");
+  });
+  var no = el("button", "btn small ghost", "やめる");
+  no.type = "button";
+  no.addEventListener("click", function () { document.body.removeChild(back); });
+  box.appendChild(yes);
+  box.appendChild(no);
+  back.appendChild(box);
+  document.body.appendChild(back);
+}
+
+function showToast(msg) {
+  var t = el("div", "toast", msg);
+  document.body.appendChild(t);
+  setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2200);
+}
+
+function errorCard(err) {
+  var card = el("div", "card");
+  card.appendChild(el("div", "label", "エラー"));
+  card.appendChild(el("p", null, "この問題を表示できませんでした。次の問題へ進んでください。"));
+  var b = el("button", "btn small", "次へ");
+  b.type = "button";
+  b.addEventListener("click", nextQuestion);
+  card.appendChild(b);
+  if (window.console && console.error) console.error(err);
+  return card;
+}
+
+function renderQuiz(justAnswered) {
+  try {
+    clearScreen();
+    var total = state.order.length;
+    var id = state.order[state.index];
+    var q = BY_ID[id];
+    if (!q) { nextQuestion(); return; }
+    var ans = state.answered[id];
+
+    /* 進捗 */
+    var done = answeredCount();
+    var bar = el("div", "bar");
+    var fill = el("i");
+    fill.style.width = Math.round(done / total * 100) + "%";
+    bar.appendChild(fill);
+    app.appendChild(bar);
+
+    var line = el("div", "statusline");
+    var num = el("span");
+    num.appendChild(el("b", null, String(state.index + 1)));
+    num.appendChild(document.createTextNode(" / " + total + " 問"));
+    var okSpan = el("span");
+    okSpan.appendChild(document.createTextNode("正解 "));
+    okSpan.appendChild(el("b", null, String(correctCount())));
+    line.appendChild(num);
+    line.appendChild(okSpan);
+    app.appendChild(line);
+
+    app.appendChild(el("span", "fieldtag", FIELD_LABEL[q.f] || q.f));
+
+    var h = el("h2", null, q.q);
+    app.appendChild(h);
+
+    if (q.code) app.appendChild(el("pre", "code", q.code));
+
+    /* 選択肢 */
+    var wrap = el("div", "choices");
+    var perm = state.choiceOrder[id] || [0,1,2,3];
+    var keys = ["A","B","C","D"];
+    perm.forEach(function (orig, pos) {
+      var text = q.c[orig];
+      var b = el("button", "choice");
+      b.type = "button";
+      b.appendChild(el("span", "k", keys[pos]));
+      var t = el("span", "t" + (isAscii(text) ? " mono" : ""), text);
+      b.appendChild(t);
+      if (ans) {
+        b.disabled = true;
+        if (orig === q.a) b.className = "choice ok";
+        else if (orig === ans.s) b.className = "choice ng";
+        else b.className = "choice dim";
+      } else {
+        b.addEventListener("click", function () { choose(orig); });
+      }
+      wrap.appendChild(b);
+    });
+    app.appendChild(wrap);
+
+    /* フィードバック */
+    if (ans) {
+      var fb = el("div", "fb " + (ans.ok ? "ok" : "ng"));
+      fb.appendChild(el("div", "head", ans.ok ? "正解！" : "不正解"));
+      if (!ans.ok) {
+        fb.appendChild(el("div", "ans", "正解は「" + q.c[q.a] + "」"));
+      }
+      fb.appendChild(el("div", "body", q.e));
+      app.appendChild(fb);
+      state._lastFb = true;
+
+      var nb = el("div", "nextbar");
+      var next = el("button", "btn", state.index + 1 >= total ? "結果を見る" : "次の問題へ");
+      next.type = "button";
+      next.addEventListener("click", nextQuestion);
+      nb.appendChild(next);
+      app.appendChild(nb);
+
+      if (justAnswered) {
+        setTimeout(function () {
+          try { fb.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        }, 30);
+      }
+    }
+  } catch (err) {
+    clearScreen();
+    app.appendChild(errorCard(err));
+  }
+}
+
+function choose(orig) {
+  try {
+    var id = state.order[state.index];
+    var q = BY_ID[id];
+    if (!q || state.answered[id]) return;
+    state.answered[id] = { s: orig, ok: orig === q.a, t: Date.now() };
+    persist();
+    renderQuiz(true);
+  } catch (err) {
+    clearScreen();
+    app.appendChild(errorCard(err));
+  }
+}
+
+function nextQuestion() {
+  try {
+    state._lastFb = false;
+    state.index += 1;
+    if (state.index >= state.order.length) state.finished = true;
+    persist();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  } catch (err) {
+    clearScreen();
+    app.appendChild(errorCard(err));
+  }
+}
+
+function fieldStats() {
+  var map = {};
+  state.order.forEach(function (id) {
+    var q = BY_ID[id]; if (!q) return;
+    if (!map[q.f]) map[q.f] = { ok: 0, n: 0 };
+    map[q.f].n += 1;
+    var a = state.answered[id];
+    if (a && a.ok) map[q.f].ok += 1;
+  });
+  return map;
+}
+
+function renderResult() {
+  clearScreen();
+  var total = state.order.length;
+  var ok = correctCount();
+  var pct = total ? Math.round(ok / total * 100) : 0;
+
+  app.appendChild(el("h1", null, "結果"));
+  var card = el("div", "card");
+  var s = el("div", "score");
+  s.appendChild(document.createTextNode(String(ok)));
+  s.appendChild(el("small", null, " / " + total + " 問"));
+  card.appendChild(s);
+  card.appendChild(el("p", "pct", "正答率 " + pct + "%" + (pct >= 80 ? "　よくできています" : pct >= 60 ? "　あと少し" : "　間違いだけ復習しよう")));
+  app.appendChild(card);
+
+  var fcard = el("div", "card");
+  fcard.appendChild(el("div", "label", "分野別の正答率"));
+  var stats = fieldStats();
+  FIELDS.forEach(function (f) {
+    var st = stats[f[0]];
+    if (!st) return;
+    var row = el("div", "frow");
+    var top = el("div", "top");
+    top.appendChild(el("span", null, f[1]));
+    top.appendChild(el("b", null, st.ok + " / " + st.n + "（" + Math.round(st.ok / st.n * 100) + "%）"));
+    row.appendChild(top);
+    var bar = el("div", "bar");
+    var fill = el("i");
+    fill.style.width = Math.round(st.ok / st.n * 100) + "%";
+    bar.appendChild(fill);
+    row.appendChild(bar);
+    fcard.appendChild(row);
+  });
+  app.appendChild(fcard);
+
+  var wrongN = wrongIds().length;
+  var again = el("button", "btn", "もう一度（同じ設定で）");
+  again.type = "button";
+  again.addEventListener("click", function () {
+    if (state.mode === "wrong") newSession("ALL", 0, "wrong", state.order.slice());
+    else newSession(state.field, state.count, "normal");
+  });
+  app.appendChild(again);
+
+  if (wrongN > 0) {
+    var rev = el("button", "btn ghost", "間違えた " + wrongN + " 問を解き直す");
+    rev.type = "button";
+    rev.addEventListener("click", function () {
+      newSession("ALL", 0, "wrong", wrongIds());
+    });
+    app.appendChild(rev);
+  }
+
+  var home = el("button", "btn ghost", "最初の画面に戻る");
+  home.type = "button";
+  home.addEventListener("click", function () {
+    state = null;
+    renderStart();
+  });
+  app.appendChild(home);
+}
+
+/* 起動 */
+try {
+  state = null;
+  renderStart();
+} catch (e) {
+  clearScreen();
+  app.appendChild(el("p", null, "アプリの起動に失敗しました。ページを再読み込みしてください。"));
+}
+</script>
+</body>
+</html>
