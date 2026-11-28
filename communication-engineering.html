@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通信工学 試験持ち込み用まとめ（第6〜9章＆課題応用）</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #d4dce6;
+      --divider: #e5ebf2;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ヘッダー＆操作バー */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .badge-danger { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+    .badge-warn { border-color: var(--warning); color: var(--warning); background: var(--warning-soft); }
+    .badge-teal { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+    .badge-success { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+
+    h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--text); }
+    h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .back-link {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .search-box {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      min-width: 220px;
+    }
+
+    /* セクション見出し */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* グリッド・パネル */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+
+    .box {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .alert-box {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      border-radius: 9px;
+      padding: 11px 14px;
+    }
+    .warn-box {
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warning);
+      border-radius: 9px;
+      padding: 11px 14px;
+    }
+    .app-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .flow-box {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    ul, ol { margin: 4px 0 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    li:last-child { margin-bottom: 0; }
+
+    /* 数式組版（外部CDN不要） */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Yu Mincho", serif;
+      font-size: 1.07em;
+    }
+    .math-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      overflow-x: auto;
+    }
+    .math-left { justify-content: flex-start; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.12;
+      font-size: 0.94em;
+    }
+    .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; }
+    .frac > span:last-child { padding: 1px 3px 0; }
+    .sqrt { display: inline-flex; align-items: baseline; }
+    .sqrt-body { border-top: 1.3px solid currentColor; padding: 1px 3px 0; margin-left: 1px; }
+
+    /* テーブル */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+      text-align: left;
+    }
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+    thead th {
+      background: #eef3f9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .nowrap { white-space: nowrap; }
+
+    /* SVG図 */
+    .svg-box {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+
+    .text-danger { color: var(--danger); font-weight: 700; }
+    .text-primary { color: var(--primary); font-weight: 700; }
+    .text-success { color: var(--success); font-weight: 700; }
+    .text-warn { color: var(--warning); font-weight: 700; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.94em; }
+
+    mark.hl {
+      background: #fef08a;
+      color: #000;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* コンパクト（持ち込み印刷プレビュー）モード */
+    body.compact {
+      font-size: 11.5px;
+      line-height: 1.42;
+    }
+    body.compact .container { max-width: 1220px; padding: 10px 12px 24px; gap: 10px; }
+    body.compact .card { padding: 11px 13px; border-radius: 8px; }
+    body.compact .box, body.compact .alert-box, body.compact .warn-box, body.compact .app-box, body.compact .flow-box { padding: 8px 10px; }
+    body.compact .sec-head { padding-bottom: 6px; margin-bottom: 8px; }
+    body.compact table { font-size: 11px; }
+    body.compact th, body.compact td { padding: 4px 6px; }
+    body.compact .math-block { padding: 5px 8px; margin: 4px 0; }
+
+    /* A4持ち込み用紙 印刷最適化 */
+    @page {
+      size: A4 portrait;
+      margin: 8mm 8mm 9mm 8mm;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 8.6pt !important;
+        line-height: 1.38 !important;
+      }
+      .container {
+        max-width: none !important;
+        padding: 0 !important;
+        gap: 7pt !important;
+      }
+      .toolbar, .controls, .no-print { display: none !important; }
+      .ref-section { display: block !important; }
+      .card {
+        box-shadow: none !important;
+        border: 0.7pt solid #94a3b8 !important;
+        border-radius: 5pt !important;
+        padding: 7pt 9pt !important;
+      }
+      .header { padding: 6pt 9pt !important; }
+      h1 { font-size: 13pt !important; }
+      h2 { font-size: 10.5pt !important; }
+      h3 { font-size: 9.2pt !important; margin-bottom: 3pt !important; }
+      h4 { font-size: 8.6pt !important; }
+      .sec-head { padding-bottom: 4pt !important; margin-bottom: 6pt !important; border-bottom-width: 1.2pt !important; }
+      .stack { gap: 6pt !important; }
+      .grid-2 { grid-template-columns: 1fr 1fr !important; gap: 6pt !important; }
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr !important; gap: 5pt !important; }
+      .box, .alert-box, .warn-box, .app-box, .flow-box {
+        padding: 5.5pt 7pt !important;
+        border-radius: 4pt !important;
+        break-inside: avoid;
+      }
+      .table-wrap, .svg-box, .math-block { break-inside: avoid; }
+      .math-block { padding: 4pt 6pt !important; margin: 3pt 0 !important; }
+      table { font-size: 7.8pt !important; }
+      th, td { padding: 3pt 4.5pt !important; }
+      .badge { font-size: 7.5pt !important; padding: 1pt 5pt !important; }
+      .sec-num { font-size: 8.5pt !important; padding: 1pt 5pt !important; }
+      .muted { font-size: 7.8pt !important; }
+      ul, ol { padding-left: 13pt !important; }
+      li { margin-bottom: 2pt !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header class="card header">
+      <div>
+        <div class="badge-row">
+          <a href="index.html" class="btn back-link no-print">← 科目一覧に戻る</a>
+          <span class="badge">持ち込み用リファレンス</span>
+          <span class="badge badge-teal">第6〜9章 体系整理</span>
+          <span class="badge badge-warn">課題1〜6 応用・難化対策特化</span>
+        </div>
+        <h1>通信工学 試験持ち込み用まとめシート</h1>
+        <p class="muted" style="margin-top: 3px;">
+          有線伝送（6章）・アンテナ（7章）・電波伝搬（8章）・無線伝送＆雑音（9章）の重要概念・公式・計算トラップ・課題発展パターンを凝縮。
+        </p>
+      </div>
+      <div class="controls">
+        <button type="button" id="compactToggleBtn" class="btn">高密度プレビュー切替</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">A4印刷 / PDF保存</button>
+      </div>
+    </header>
+
+    <!-- ナビ＆検索バー -->
+    <div class="toolbar no-print">
+      <nav class="tabs" role="tablist" aria-label="章切替タブ">
+        <button type="button" role="tab" aria-selected="true" data-tab="all" class="tab-btn">すべて表示</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="sec0" class="tab-btn">0. 必携早見＆要注意</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="sec6" class="tab-btn">6章 有線伝送</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="sec7" class="tab-btn">7章 アンテナ</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="sec8" class="tab-btn">8章 電波伝搬</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="sec9" class="tab-btn">9章 無線・総合設計</button>
+      </nav>
+      <input type="search" id="quickSearch" class="search-box" placeholder="キーワード検索（例：表皮、dBd、プラズマ、NF）" />
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 0. 本番最優先：必携定数・dB換算・失点防止チェック -->
+    <!-- ===================================================== -->
+    <section id="sec0" class="card ref-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">0</span>
+          <h2>本番最優先：必携定数・換算早見表・失点防止アラート</h2>
+        </div>
+        <span class="badge badge-danger">試験開始直前＆検算用</span>
+      </div>
+
+      <!-- 課題検算で見つかった超重要アラート＆資料誤植メモ -->
+      <div class="grid-2">
+        <div class="alert-box">
+          <h3 class="text-danger">⚠ 課題・スライド原本の誤植＆本番の失点防止ポイント（必読）</h3>
+          <ul>
+            <li><strong>光中継器数の計算ミス（課題3-2 スライド誤植）</strong>：スライドでは <span class="math">9000/100 = 9</span> となっているが数学的には <strong>90器</strong>（<span class="math">0.2&times;9000 = 1800 dB &divide; 20 dB = 90</span>。最終区間を受信側で吸収する植木算なら <strong>89器</strong>）。本番では必ず正しい割り算で検算すること。</li>
+            <li><strong>撚り線の凡例・法則名（課題3-1 スライド誤植）</strong>：図の凡例は本文と同じ<strong>磁界（磁束）</strong>が正解（「電界」は誤植）。また磁界変化で電流が誘導されるのは厳密には<strong>ファラデーの電磁誘導の法則（レンツの法則）</strong>（スライド表記の「アンペアの周回積分則」は電流&rarr;磁界の法則）。</li>
+            <li><strong>移相器設計の変数定義明記（課題6）</strong>：区間長 <span class="math">l<sub>1</sub>〜l<sub>4</sub></span> か累積長かを<strong>必ず図中または文章で定義</strong>してから立式する。往復（<span class="math">2l</span>）か片道（<span class="math">&Delta;l</span>）かも必ず経路をなぞって確認。</li>
+          </ul>
+        </div>
+        <div class="warn-box">
+          <h3 class="text-warn">📌 配布資料・講義ノートの誤植修正＆最大ひっかけ</h3>
+          <ul>
+            <li><strong>資料誤植3点</strong>：①6章スネルの法則右辺は <span class="math">&radic;&varepsilon;<sub>2</sub> sin&phi;</span>（<span class="math">&varepsilon;<sub>1</sub></span>ではない）／②6章良導体波動は <span class="math">e<sup>&minus;&gamma;<sub>l</sub>z</sup></span>（余分な <span class="math">j</span> なし）／③8章大気屈折角は <span class="math">i<sub>0</sub> &lt; i<sub>1</sub> &lt; i<sub>2</sub> &lt; i<sub>3</sub></span>（高度上昇で角が<strong>大きく</strong>なり上方に凸）。</li>
+            <li><strong>20 log vs 10 log</strong>：電力・電力密度比は <span class="math">10 log<sub>10</sub></span>、<strong>電界強度・電圧比は <span class="math">20 log<sub>10</sub></span></strong>。半値幅も電力は <span class="math">1/2</span>、<strong>電界は <span class="math">1/&radic;2</span></strong>。</li>
+            <li><strong>dBi と dBd</strong>：<span class="math">G[dBi] = G[dBd] + 2.15</span>。フリス公式には<strong>必ず絶対利得 [dBi]</strong> を使用。</li>
+            <li><strong>多段NF公式</strong>：<span class="math">NF<sub>T</sub></span> の式には dB のまま入れず<strong>必ず真数で代入</strong>！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 物理定数＆換算早見表 -->
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>物理定数・よく使う値</th><th>数値・単位</th><th>用途・暗算ショートカット</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>真空中の光速 <span class="math">c<sub>0</sub></span></td><td class="mono">3.0 &times; 10<sup>8</sup> m/s</td><td><span class="math">&lambda;[mm] = 300 / f[GHz]</span>（例：10GHz→30mm, 12GHz→25mm, 60GHz→5mm）</td></tr>
+              <tr><td>真空の透磁率 <span class="math">&mu;<sub>0</sub></span></td><td class="mono">4&pi; &times; 10<sup>&minus;7</sup> H/m</td><td>非磁性体（銅等）は <span class="math">&mu;<sub>r</sub> = 1</span>。強磁性体は <span class="math">&mu; = &mu;<sub>r</sub>&mu;<sub>0</sub></span> を忘れない！</td></tr>
+              <tr><td>真空の誘電率 <span class="math">&varepsilon;<sub>0</sub></span></td><td class="mono">8.854 &times; 10<sup>&minus;12</sup> F/m</td><td>電離層・静電界（資料例題は <span class="math">8.85&times;10<sup>&minus;12</sup></span>）</td></tr>
+              <tr><td>自由空間インピーダンス <span class="math">&zeta;<sub>0</sub></span></td><td class="mono">120&pi; &approx; 377 &Omega;</td><td><span class="math">&radic;(&mu;<sub>0</sub>/&varepsilon;<sub>0</sub>)</span>。自己補対アンテナは半分の <span class="math">60&pi; &approx; 188.5 &Omega;</span></td></tr>
+              <tr><td>銅の導電率 <span class="math">&sigma;<sub>c</sub></span></td><td class="mono">5.8 &times; 10<sup>7</sup> S/m</td><td>銅の表皮深さ速算：<span class="math">d<sub>s</sub> &approx; 0.0661 / &radic;f [m]</span></td></tr>
+              <tr><td>ボルツマン定数 <span class="math">k</span></td><td class="mono">1.38 &times; 10<sup>&minus;23</sup> J/K</td><td>室温 <span class="math">27&deg;C = 300 K</span>：<span class="math">kT = 4.14&times;10<sup>&minus;21</sup> W/Hz</span>（<span class="math">&minus;173.8 dBm/Hz</span>）</td></tr>
+              <tr><td>電子電荷 <span class="math">e</span> / 質量 <span class="math">m</span></td><td class="mono">1.602&times;10<sup>&minus;19</sup> C / 9.109&times;10<sup>&minus;31</sup> kg</td><td>プラズマ周波数速算：<span class="math">f<sub>P</sub> &approx; 8.98 &radic;N [Hz]</span>（<span class="math">N</span> は <span class="math">m<sup>&minus;3</sup></span>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>dB / 単位変換ルール</th><th>換算式・代表値</th><th>検算チェック</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>電力比 &harr; dB</td><td><span class="math">X[dB] = 10 log<sub>10</sub>(P<sub>2</sub>/P<sub>1</sub>)</span></td><td>+3dB&approx;2倍, +6dB&approx;4倍, +10dB=10倍, +20dB=100倍</td></tr>
+              <tr><td>電界・電圧比 &harr; dB</td><td><span class="math">X[dB] = 20 log<sub>10</sub>|E<sub>2</sub>/E<sub>1</sub>|</span></td><td>+6dB&approx;2倍, +20dB=10倍, &minus;3dB&approx;1/&radic;2(&approx;0.707)</td></tr>
+              <tr><td>dBm と dBW の関係</td><td><span class="math">[W]<sub>dBm</sub> = [W]<sub>dBW</sub> + 30</span></td><td>1 mW=0 dBm, 10 mW=+10 dBm, 1 W=+30 dBm, 100 W=+50 dBm</td></tr>
+              <tr><td>絶対利得 / 相対利得</td><td><span class="math">[G]<sub>dBi</sub> = [G]<sub>dBd</sub> + 2.15</span></td><td>半波長ダイポール = 0 dBd = 2.15 dBi（真数 1.64）</td></tr>
+              <tr><td>ネーパ [Np] &harr; [dB]</td><td><span class="math">1 Np = 20 log<sub>10</sub>e &approx; 8.686 dB</span></td><td><span class="math">&alpha;[dB/m] &approx; 8.686 &alpha;[Np/m]</span>（振幅 <span class="math">e<sup>&minus;&alpha;z</sup></span>, 電力 <span class="math">e<sup>&minus;2&alpha;z</sup></span>）</td></tr>
+              <tr><td>自由空間スケーリング</td><td>距離2倍 &rarr; <strong>&minus;6 dB</strong>（1/4倍）</td><td>周波数2倍（波長1/2）でも受信電力 <strong>&minus;6 dB</strong>（アンテナ利得固定時）</td></tr>
+              <tr><td>よく使う対数近似</td><td class="mono">log<sub>10</sub>2&approx;0.301, log<sub>10</sub>3&approx;0.477</td><td class="mono">log<sub>10</sub>5&approx;0.699, log<sub>10</sub>&pi;&approx;0.497, &radic;10&approx;3.162</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 第6章：有線伝送方式 -->
+    <!-- ===================================================== -->
+    <section id="sec6" class="card ref-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">第6章</span>
+          <h2>有線伝送方式（伝送線路損失・表皮効果・ケーブル・導波管・光ファイバ）</h2>
+        </div>
+        <span class="badge">対応：課題1・2・3</span>
+      </div>
+
+      <!-- 6.1 伝送線路の理論＆電磁気学的解釈 -->
+      <div class="grid-2">
+        <div class="box">
+          <h3>6.1 電信方程式・2次定数・高周波近似</h3>
+          <p class="muted">1次定数：直列抵抗 <span class="math">R<sub>0</sub>[&Omega;/m]</span>、インダクタンス <span class="math">L<sub>0</sub>[H/m]</span>、漏れコンダクタンス <span class="math">G<sub>0</sub>[S/m]</span>、容量 <span class="math">C<sub>0</sub>[F/m]</span>。</p>
+          <div class="math-block math">
+            <span><span class="frac"><span>dV</span><span>dz</span></span> = &minus;(R<sub>0</sub>+j&omega;L<sub>0</sub>)I,&nbsp;&nbsp;<span class="frac"><span>dI</span><span>dz</span></span> = &minus;(G<sub>0</sub>+j&omega;C<sub>0</sub>)V</span>
+          </div>
+          <div class="math-block math">
+            <span>&gamma; = <span class="sqrt">&radic;<span class="sqrt-body">(R<sub>0</sub>+j&omega;L<sub>0</sub>)(G<sub>0</sub>+j&omega;C<sub>0</sub>)</span></span> = &alpha; + j&beta;,&nbsp;&nbsp;&zeta;<sub>0</sub> = <span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>R<sub>0</sub>+j&omega;L<sub>0</sub></span><span>G<sub>0</sub>+j&omega;C<sub>0</sub></span></span></span></span></span>
+          </div>
+          <ul>
+            <li><strong>一般解</strong>：<span class="math">V(z)=V<sub>i</sub>e<sup>&minus;&gamma;z</sup>+V<sub>r</sub>e<sup>&gamma;z</sup></span>、<span class="math">I(z)=(V<sub>i</sub>e<sup>&minus;&gamma;z</sup>&minus;V<sub>r</sub>e<sup>&gamma;z</sup>)/&zeta;<sub>0</sub></span>。進行波の実物理表現は <span class="math">V<sub>i</sub>e<sup>&minus;&alpha;z</sup>cos&beta;z</span>。</li>
+            <li><strong>厳密解の導出鍵</strong>：<span class="math">&alpha;<sup>2</sup>&minus;&beta;<sup>2</sup> = R<sub>0</sub>G<sub>0</sub>&minus;&omega;<sup>2</sup>L<sub>0</sub>C<sub>0</sub></span>、<span class="math">2&alpha;&beta; = &omega;(R<sub>0</sub>C<sub>0</sub>+G<sub>0</sub>L<sub>0</sub>)</span> と恒等式 <span class="math">&alpha;<sup>2</sup>+&beta;<sup>2</sup> = &radic;{(R<sub>0</sub><sup>2</sup>+&omega;<sup>2</sup>L<sub>0</sub><sup>2</sup>)(G<sub>0</sub><sup>2</sup>+&omega;<sup>2</sup>C<sub>0</sub><sup>2</sup>)}</span> の和・差をとる。</li>
+            <li><strong>高周波帯近似（<span class="math">R &ll; &omega;L, G &ll; &omega;C</span>）</strong>：無損失特性インピーダンス <span class="math">&zeta;<sub>0</sub> = &radic;(L/C)</span> として
+              <div class="math-block math">
+                <span>&alpha;<sub>h</sub> &approx; <span class="frac"><span>1</span><span>2</span></span>(<span class="frac"><span>R</span><span>&zeta;<sub>0</sub></span></span> + &zeta;<sub>0</sub>G) = &alpha;<sub>c</sub> + &alpha;<sub>d</sub> [Np/m],&nbsp;&nbsp;&beta;<sub>h</sub> &approx; &omega;&radic;(LC) [rad/m]</span>
+              </div>
+            </li>
+            <li><strong>低周波・直流極限（<span class="math">&omega;&rarr;0</span>）</strong>：<span class="math">&alpha;<sub>0</sub> &rarr; &radic;(RG)</span>、<span class="math">&beta;<sub>0</sub> &rarr; 0</span>。</li>
+            <li><strong>電力比による表現</strong>（振幅フェーザ <span class="math">P = &frac12;|V|<sup>2</sup>/Z<sub>C</sub> = &frac12;Z<sub>C</sub>|I|<sup>2</sup></span>）：<span class="math">&alpha; = P<sub>loss</sub> / (2P)</span>（分母の <strong>2</strong> に注意！）。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>6.2 表皮効果・誘電体損と周波数依存性</h3>
+          <p class="muted">損失性媒質の実効誘電率：<span class="math">&varepsilon;<sub>ef</sub> = &varepsilon;<sub>r</sub>&varepsilon;<sub>0</sub> &minus; j(&sigma;/&omega;)</span>（<span class="math">&gamma;<sub>l</sub> = j&omega;&radic;(&varepsilon;<sub>ef</sub>&mu;<sub>0</sub>)</span>、<span class="math">&zeta;<sub>l</sub> = &radic;(&mu;<sub>0</sub>/&varepsilon;<sub>ef</sub>)</span>）。</p>
+          <ul>
+            <li><strong>良導体（<span class="math">&sigma;<sub>c</sub> &gg; &omega;&varepsilon;</span>）</strong>：<span class="math">&radic;(&minus;j) = (1&minus;j)/&radic;2</span> より <span class="math">&gamma;<sub>l</sub> &approx; (1+j)/d<sub>s</sub></span>。
+              <div class="math-block math">
+                <span>d<sub>s</sub> = <span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>2</span><span>&omega;&mu;&sigma;<sub>c</sub></span></span></span></span> = <span class="frac"><span>1</span><span><span class="sqrt">&radic;<span class="sqrt-body">&pi;f&mu;&sigma;<sub>c</sub></span></span></span></span> [m],&nbsp;&nbsp;R<sub>M</sub> = X<sub>M</sub> = <span class="frac"><span>1</span><span>&sigma;<sub>c</sub>d<sub>s</sub></span></span> = <span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>&omega;&mu;</span><span>2&sigma;<sub>c</sub></span></span></span></span> [&Omega;]</span>
+              </div>
+              代表値（銅）：60Hz&rarr;8.5mm、1kHz&rarr;2.1mm、1MHz&rarr;66〜70&mu;m、10GHz&rarr;0.6&mu;m、100GHz&rarr;0.2&mu;m。
+            </li>
+            <li><strong>誘電体（<span class="math">&sigma;<sub>d</sub> &ll; &omega;&varepsilon;</span>）</strong>：<span class="math">&varepsilon;<sub>ef</sub> = &varepsilon;<sub>r</sub>&varepsilon;<sub>0</sub>(1 &minus; j tan&delta;)</span>、誘電正接 <span class="math">tan&delta; = &sigma;<sub>d</sub> / (&omega;&varepsilon;<sub>r</sub>&varepsilon;<sub>0</sub>)</span>。</li>
+            <li><strong>ケーブル全減衰の周波数則（超重要）</strong>：
+              <div class="math-block math">
+                <span>R &prop; &radic;f,&nbsp;&nbsp;G = &omega;&varepsilon;<sub>r</sub>&varepsilon;<sub>0</sub>tan&delta; &prop; f &rArr; <strong>&alpha; = K<sub>R</sub>&radic;f + K<sub>G</sub>f</strong></span>
+              </div>
+              低〜中周波は<strong>導体損（<span class="math">&prop;&radic;f</span>、両対数傾き 1/2）</strong>が支配的、GHz帯の高周波で<strong>誘電体損（<span class="math">&prop;f</span>、傾き 1）</strong>が急増。太線・大口径・PEF（<span class="math">&varepsilon;<sub>r</sub>=1.5</span>）・中空同軸で損失低減。
+            </li>
+            <li><strong>主要誘電体</strong>：PTFE(<span class="math">&varepsilon;<sub>r</sub>=2.1, tan&delta;=10<sup>&minus;4</sup></span>)、PE(<span class="math">2.2〜2.6, 5&times;10<sup>&minus;4</sup></span>)、PEF(<span class="math">1.5</span>)、FR4(<span class="math">4〜5, 5&times;10<sup>&minus;3</sup></span>高損)、PVC(<span class="math">5.1</span>)、アルミナ(<span class="math">9〜10, 10<sup>&minus;4</sup></span>)。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6.3 有線伝送路4種・モード比較表＆導波管・光ファイバ -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>伝送線路</th>
+              <th>伝送モード＆軸方向成分</th>
+              <th>電力・帯域・主な用途</th>
+              <th>電磁干渉・不要放射・損失の要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><strong>平衡対ケーブル</strong><br><span class="muted">対撚り / 星形カッド<br>UTP / STP</span></td>
+              <td><strong>TEM波</strong><br><span class="math">E<sub>z</sub>=0, H<sub>z</sub>=0</span><br><span class="muted">（独立2導体以上）</span></td>
+              <td>低・中電力（&mu;W〜W）<br>300Hz〜1.5MHz<br>加入者電話・構内・短距離</td>
+              <td>開放形のため雑音・漏話を受けやすい &rarr; <strong>撚り線</strong>で磁界誘導を相殺、<strong>STP</strong>で静電遮蔽。高周波の曲がり・不連続部で不要放射大。損失大。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><strong>同軸ケーブル</strong><br><span class="muted">充実PE / PEF<br>中空円板装荷</span></td>
+              <td><strong>TEM波</strong><br><span class="math">E<sub>z</sub>=0, H<sub>z</sub>=0</span><br><span class="muted">（超高周波で高次モード）</span></td>
+              <td>低・中電力（&mu;W〜W）<br>〜400MHz（TV/測定/海底）<br>中・長距離</td>
+              <td>外導体で遮蔽され外来雑音なし。ただし<strong>①網組や薄導体で低周波（<span class="math">d<sub>s</sub></span>大）貫通、②コネクタ・接地不良の不連続部、③高次モード</strong>で不要放射発生。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><strong>導波管</strong><br><span class="muted">中空金属管<br>方形 / 円形</span></td>
+              <td><strong>TE / TM波</strong><br>TE: <span class="math">E<sub>z</sub>=0, H<sub>z</sub>&ne;0</span><br>TM: <span class="math">E<sub>z</sub>&ne;0, H<sub>z</sub>=0</span><br><span class="muted">（単一導体はTEM不可）</span></td>
+              <td><strong>大電力（kW級以上）</strong><br>マイクロ波〜ミリ波<br>送信所・基地局・レーダー給電</td>
+              <td>誘電体損ゼロ＆大面積で高耐電力・低損失。<strong>遮断周波数 <span class="math">f<sub>c</sub></span> あり</strong>（低周波は巨大化）。<br>方形 <span class="math">TE<sub>10</sub></span>：<span class="math">&beta;=&radic;(k<sub>0</sub><sup>2</sup>&minus;(&pi;/a)<sup>2</sup>), &lambda;<sub>c</sub>=2a</span>。円形 <span class="math">TE<sub>11</sub></span>(<span class="math">&lambda;<sub>c</sub>=3.41a</span>)は高周波で損失再増、<span class="math">TE<sub>01</sub></span>(<span class="math">&lambda;<sub>c</sub>=1.64a</span>)は壁面平行電界で<strong>高周波ほど単調低損失</strong>。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><strong>光ファイバ</strong><br><span class="muted">石英コア(&approx;10&mu;m)<br>＋クラッド</span></td>
+              <td><strong>ハイブリッドモード</strong><br><span class="math">E<sub>z</sub>&ne;0, H<sub>z</sub>&ne;0</span><br><span class="muted">（基本: HE<sub>11</sub> / LP<sub>01</sub>）</span></td>
+              <td>光波帯（1.3 / 1.55 &mu;m）<br><strong>長距離・大容量基幹通信</strong></td>
+              <td><strong>超低損失（0.2 dB/km）</strong>・無誘導・細径多回線収容。<strong>全反射条件</strong> <span class="math">sin i &ge; &radic;(&varepsilon;<sub>2</sub>/&varepsilon;<sub>1</sub>)</span>（<span class="math">&varepsilon;<sub>1</sub>&gt;&varepsilon;<sub>2</sub>, &varepsilon;<sub>1</sub>/&varepsilon;<sub>2</sub>&approx;1.04〜1.06</span>）。<strong>急曲げ</strong>で入射角が臨界角未満になり不要放射＆機械的に弱い。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><strong>プリント線路</strong><br><span class="muted">マイクロストリップ等</span></td>
+              <td><strong>準TEM波</strong><br><span class="muted">（空気＋誘電体基板）</span></td>
+              <td>高周波回路・移相器・基板内配線（課題6と接続）</td>
+              <td>実効比誘電率 <span class="math">&varepsilon;<sub>eff</sub></span> により波長短縮：<span class="math">&lambda;<sub>g</sub> = &lambda;<sub>0</sub> / &radic;&varepsilon;<sub>eff</sub></span>、位相速度 <span class="math">v<sub>p</sub> = c<sub>0</sub> / &radic;&varepsilon;<sub>eff</sub></span>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 第6章 課題1〜3の難化・応用パターン -->
+      <div class="app-box">
+        <h4>🚀 課題1〜3・第6章 難化応用パターン＆即答アルゴリズム</h4>
+        <div class="grid-2" style="margin-top: 4px;">
+          <ul>
+            <li><strong>【課題1応用】導波管の遮断・管内波長計算</strong>：方形 <span class="math">TE<sub>10</sub></span>（広辺 <span class="math">a</span>）の遮断波長 <span class="math">&lambda;<sub>c</sub>=2a</span>、遮断周波数 <span class="math">f<sub>c</sub>=c<sub>0</sub>/(2a)</span>、管内波長 <span class="math">&lambda;<sub>g</sub> = &lambda;<sub>0</sub> / &radic;(1&minus;(f<sub>c</sub>/f)<sup>2</sup>)</span>（<span class="math">&lambda;<sub>g</sub> &gt; &lambda;<sub>0</sub></span> になる点に注意）。※円形導波管の <span class="math">a</span> は<strong>半径</strong>！</li>
+            <li><strong>【課題2応用】強磁性体・高周波抵抗比・逆算</strong>：
+              <br>① 鉄など <span class="math">&mu;<sub>r</sub> &gg; 1</span> なら <span class="math">d<sub>s</sub></span> は <span class="math">1/&radic;&mu;<sub>r</sub></span> 倍に急減し抵抗急増。
+              <br>② 半径 <span class="math">a &gg; d<sub>s</sub></span> の丸線：<span class="math">R<sub>ac</sub> &approx; l / (2&pi;a&sigma;<sub>c</sub>d<sub>s</sub>)</span>、直流抵抗比 <span class="math">R<sub>ac</sub>/R<sub>dc</sub> &approx; a/(2d<sub>s</sub>)</span>。
+              <br>③ 周波数 <span class="math">f</span> 逆算：<span class="math">f = 1 / (&pi;&mu;&sigma;<sub>c</sub>d<sub>s</sub><sup>2</sup>)</span>。ミリ波対策＝銀/金メッキ・中空パイプ・表面平滑化。
+            </li>
+            <li><strong>【課題3-1応用】誘導雑音の定量＆対策の使い分け</strong>：ループ面積 <span class="math">S</span>・磁束密度 <span class="math">B<sub>0</sub>sin&omega;t</span> なら誘導電圧 <span class="math">|v| = &omega;SB<sub>0</sub></span>（高周波・大面積ほど大）。<strong>磁界結合&rarr;撚り線</strong>、<strong>電界結合&rarr;静電シールド（金属箔・同軸）</strong>。</li>
+          </ul>
+          <ul>
+            <li><strong>【課題3-2応用】リンクバジェット付き光中継器台数</strong>：送信電力 <span class="math">P<sub>t</sub></span>・受信感度 <span class="math">P<sub>r,min</sub></span>・マージン <span class="math">M</span>・接続損 <span class="math">L<sub>c</sub></span> がある場合、許容損失 <span class="math">L<sub>allow</sub> = P<sub>t</sub> &minus; P<sub>r,min</sub> &minus; M &minus; L<sub>c</sub></span>。総ファイバ損 <span class="math">&alpha;L</span> の超過分を中継器利得 <span class="math">G<sub>amp</sub></span> で割り<strong>整数切り上げ</strong>：<span class="math">N = &lceil;(&alpha;L &minus; L<sub>allow</sub>)/G<sub>amp</sub>&rceil;</span>。</li>
+            <li><strong>【6章頻出応用】距離＆周波数スケーリング（問[6.1]型）</strong>：導体損支配域（MHz帯）では <span class="math">A<sub>t</sub>[dB] &prop; l &middot; &radic;f</span>（例：距離3倍・周波数16倍 &rarr; <span class="math">3&times;&radic;16 = 12</span> 倍）。GHz帯の誘電体損支配なら <span class="math">&prop; l &middot; f</span>。</li>
+            <li><strong>【6章頻出応用】定在波と反射係数（問[6.2]型）</strong>：無損失線路で <span class="math">V<sub>max</sub>=|V<sub>i</sub>|(1+|&Gamma;|)</span>、<span class="math">V<sub>min</sub>=|V<sub>i</sub>|(1&minus;|&Gamma;|)</span> より
+              <div class="math-block math" style="margin: 3px 0;">
+                <span>|&Gamma;| = <span class="frac"><span>V<sub>max</sub> &minus; V<sub>min</sub></span><span>V<sub>max</sub> + V<sub>min</sub></span></span> = <span class="frac"><span>VSWR &minus; 1</span><span>VSWR + 1</span></span>,&nbsp;&nbsp;VSWR = <span class="frac"><span>V<sub>max</sub></span><span>V<sub>min</sub></span></span></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 第7章：アンテナ -->
+    <!-- ===================================================== -->
+    <section id="sec7" class="card ref-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">第7章</span>
+          <h2>アンテナ（放射機構・諸定数・基本素子・開口面・配列・移相器・実用アンテナ）</h2>
+        </div>
+        <span class="badge">対応：課題4・5・6</span>
+      </div>
+
+      <!-- 7.1〜7.2 放射機構・諸定数・微小/半波長ダイポール -->
+      <div class="grid-2">
+        <div class="box">
+          <h3>7.1 放射機構・アンテナ諸定数・基本素子</h3>
+          <ul>
+            <li><strong>放射機構3分類</strong>：①線状放射（進行波説・不連続放射説：<span class="math">&nabla;&times;<strong>H</strong>=<strong>J</strong>+&part;<strong>D</strong>/&part;t</span> の変位電流が切断端で放射）、②開口面放射、③進行波放射（遅波/表面波：<span class="math">v<sub>1</sub>&lt;v<sub>2</sub> &hArr; sin i &gt; &radic;(&varepsilon;<sub>2</sub>/&varepsilon;<sub>1</sub>)</span>、速波/漏れ波：<span class="math">v<sub>1</sub>&gt;v<sub>2</sub> &hArr; sin i &lt; &radic;(&varepsilon;<sub>2</sub>/&varepsilon;<sub>1</sub>)</span>）。</li>
+            <li><strong>利得の定義</strong>（同一供給電力・同距離）：<span class="math">G = |E/E<sub>0</sub>|<sup>2</sup></span>、<span class="math">[G]<sub>dB</sub> = 20 log<sub>10</sub>|E/E<sub>0</sub>|</span>。UHF以下は相対利得 [dBd]、センチ波以上は絶対利得 [dBi]（<span class="math">[dBi]=[dBd]+2.15</span>）。放射効率 <span class="math">&eta;</span>・反射係数 <span class="math">&Gamma;</span> を含む実現利得は <span class="math">G<sub>real</sub>=(1&minus;|&Gamma;|<sup>2</sup>)&eta;D</span>。</li>
+            <li><strong>微小ダイポール3領域</strong>（長さ <span class="math">&ell;</span>、波数 <span class="math">k<sub>0</sub>=2&pi;/&lambda;<sub>0</sub></span>）：
+              <br>・<span class="math">1/r<sup>3</sup></span>：準静電界（近傍） ／ <span class="math">1/r<sup>2</sup></span>：誘導電磁界（近傍・ビオサバール）
+              <br>・<span class="math">1/r</span>：<strong>放射電磁界（遠方界）</strong> <span class="math">E<sub>&theta;</sub> = j(60&pi;I<sub>z</sub>&ell;/&lambda;<sub>0</sub>)(e<sup>&minus;jk<sub>0</sub>r</sup>/r)sin&theta;</span>、<span class="math">E<sub>&theta;</sub>/H<sub>&phi;</sub> = &zeta;<sub>0</sub> = 120&pi; &Omega;</span>（HPBW = 90&deg;）。
+            </li>
+            <li><strong>線状波源（全長 <span class="math">2&ell;</span>）と完全半波長ダイポール（<span class="math">2&ell;=&lambda;/2</span>）</strong>：
+              <div class="math-block math">
+                <span>E<sub>&theta;</sub> &approx; j60I<span class="frac"><span>e<sup>&minus;jk<sub>0</sub>R</sup></span><span>R</span></span><span class="frac"><span>cos(k<sub>0</sub>&ell;cos&theta;) &minus; cos(k<sub>0</sub>&ell;)</span><span>sin&theta;</span></span> &rarr; <span style="font-size:0.85em;">(2&ell;=&lambda;/2)</span> j60I<span class="frac"><span>e<sup>&minus;jk<sub>0</sub>R</sup></span><span>R</span></span><span class="frac"><span>cos(<span class="frac"><span>&pi;</span><span>2</span></span>cos&theta;)</span><span>sin&theta;</span></span></span>
+              </div>
+              <span class="muted">※半波長ダイポール：入力インピーダンス &approx; 75 &Omega;（理論73.1&Omega;）、利得 2.15 dBi、HPBW &approx; 78&deg;。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>7.2 開口面アンテナ＆漏れ波導波管</h3>
+          <div class="table-wrap" style="margin-bottom: 6px;">
+            <table>
+              <thead>
+                <tr><th>開口分布（幅 <span class="math">W</span>）</th><th>半値角 <span class="math">&theta;<sub>H</sub></span></th><th>第1SLL</th><th>利得係数 <span class="math">g</span></th><th><span class="math">TE<sub>10</sub></span> 開口対応</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>一様分布 <span class="math">1</span></td><td class="mono">50.8 &lambda;/W [&deg;]</td><td class="mono">&minus;13.2 dB</td><td class="mono">1.00</td><td><strong>E面（短辺 <span class="math">b</span>）</strong></td></tr>
+                <tr><td>余弦分布 <span class="math">cos(&pi;x/W)</span></td><td class="mono">68.8 &lambda;/W [&deg;]</td><td class="mono">&minus;23 dB</td><td class="mono">0.81</td><td><strong>H面（長辺 <span class="math">a</span>）</strong></td></tr>
+                <tr><td>余弦二乗 <span class="math">cos<sup>2</sup>(&pi;x/W)</span></td><td class="mono">83.2 &lambda;/W [&deg;]</td><td class="mono">&minus;32 dB</td><td class="mono">0.67</td><td>低サイドローブ設計</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="math-block math">
+            <span>G<sub>a</sub> = <span class="frac"><span>4&pi;ab</span><span>&lambda;<sup>2</sup></span></span> g<sub>a</sub>g<sub>b</sub>,&nbsp;&nbsp;A<sub>e</sub> = <span class="frac"><span>&lambda;<sup>2</sup></span><span>4&pi;</span></span> G<sub>a</sub></span>
+          </div>
+          <ul>
+            <li><strong>トレードオフ</strong>：中心集中するほど SLL は大幅低減するが、半値角は広がり利得係数 <span class="math">g</span> は低下。</li>
+            <li><strong>周波数スケーリング</strong>：①<strong>寸法固定</strong>で <span class="math">f</span> 上昇 &rarr; <span class="math">&theta;<sub>H</sub> &prop; 1/f</span>（鋭く）、<span class="math">G<sub>a</sub> &prop; f<sup>2</sup></span>（増大）。②<strong>半値角固定</strong>で <span class="math">f</span> を <span class="math">k</span> 倍 &rarr; 寸法 <span class="math">a, b</span> は <span class="math">1/k</span> 倍に小型化、<strong>絶対利得 <span class="math">G<sub>a</sub></span> は不変</strong>！</li>
+            <li><strong>漏れ波導波管（<span class="math">TE<sub>10</sub></span>, 広辺 <span class="math">a</span>）の放射角</strong>（導波管軸からの角 <span class="math">&theta;</span>）：
+              <div class="math-block math" style="margin: 4px 0 0;">
+                <span>&theta; = cos<sup>&minus;1</sup>(<span class="frac"><span>&beta;</span><span>k<sub>0</sub></span></span>) = cos<sup>&minus;1</sup><span class="sqrt">&radic;<span class="sqrt-body">1 &minus; (<span class="frac"><span>&lambda;<sub>0</sub></span><span>2a</span></span>)<sup>2</sup></span></span></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7.3 アンテナ配列・移相器・実用アンテナ -->
+      <div class="grid-2">
+        <div class="box">
+          <h3>7.3 アレイアンテナ・フェイズドアレイ・移相器</h3>
+          <div class="math-block math">
+            <span>|D<sub>s</sub>(&phi;)| = |2 cos<span class="frac"><span>&delta; &minus; k<sub>0</sub>d cos&phi;</span><span>2</span></span>|&nbsp;&nbsp;(2素子アレイファクタ)</span>
+          </div>
+          <ul>
+            <li><strong>ブロードサイド</strong>（<span class="math">d=&lambda;/2, &delta;=0</span>）：配列軸と垂直（<span class="math">&phi;=&plusmn;90&deg;</span>）に最大。</li>
+            <li><strong>エンドファイヤ</strong>（<span class="math">d=&lambda;/4, &delta;=&pi;/2</span>）：配列軸方向（<span class="math">&phi;=0&deg;</span>）に単一指向性。</li>
+            <li><strong>フェイズドアレイのビーム走査</strong>（素子間隔 <span class="math">d</span>、正面から角度 <span class="math">&theta;<sub>0</sub></span> へ傾ける必要位相差）：
+              <div class="math-block math" style="margin: 4px 0;">
+                <span>&Delta;&phi; = k<sub>0</sub>d sin&theta;<sub>0</sub> = <span class="frac"><span>2&pi;d</span><span>&lambda;<sub>0</sub></span></span> sin&theta;<sub>0</sub>&nbsp;&nbsp;(d=&lambda;<sub>0</sub>/2 なら &Delta;&phi; = &pi; sin&theta;<sub>0</sub>)</span>
+              </div>
+            </li>
+            <li><strong>移相器の種類</strong>：①フェライトアナログ移相器（直流磁界で <span class="math">&mu;<sub>r</sub></span> 制御、<span class="math">&beta;&ell; = &radic;(&omega;<sup>2</sup>&varepsilon;<sub>0</sub>&mu;<sub>r</sub>&mu;<sub>0</sub>&minus;(2&pi;/&lambda;<sub>c</sub>)<sup>2</sup>)&ell;</span>）、②<strong>PINダイオードデジタル移相器</strong>（順バイアスON＝低抵抗導通／逆バイアスOFF＝高インピーダンス遮断で線路長を切替）。</li>
+          </ul>
+
+          <!-- 移相器 往復 vs 片道 SVG -->
+          <div class="svg-box" style="margin-top: 6px;">
+            <svg viewBox="0 0 420 92" width="400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ラダー型移相器の往復経路とスイッチドライン型の片道経路の比較">
+              <g stroke="#1e293b" stroke-width="1.6" stroke-linecap="round">
+                <!-- 左：ラダー型（往復2l） -->
+                <line x1="20" y1="22" x2="175" y2="22"/>
+                <line x1="20" y1="62" x2="175" y2="62"/>
+                <line x1="60" y1="22" x2="60" y2="62" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <line x1="105" y1="22" x2="105" y2="62" stroke="#2563eb" stroke-width="2.2"/>
+                <line x1="150" y1="22" x2="150" y2="62" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <!-- 往復矢印 -->
+                <polyline points="22,16 105,16 105,68 25,68" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+                <polyline points="32,64 24,68 32,72" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+
+                <!-- 右：スイッチドライン型（片道Δl） -->
+                <line x1="230" y1="42" x2="262" y2="42"/>
+                <line x1="358" y1="42" x2="395" y2="42"/>
+                <line x1="262" y1="42" x2="358" y2="42" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <polyline points="262,42 276,18 344,18 358,42" stroke="#0f766e" stroke-width="2"/>
+                <circle cx="262" cy="42" r="2.8" fill="#0f766e" stroke="none"/>
+                <circle cx="358" cy="42" r="2.8" fill="#0f766e" stroke="none"/>
+              </g>
+              <g fill="#1e293b" font-family="sans-serif" font-size="10.5" font-weight="700">
+                <text x="14" y="12" fill="#2563eb">ラダー/反射型：往復 2L</text>
+                <text x="14" y="86" fill="#2563eb">&Delta;&phi; = &beta;(2L) = 4&pi;L / &lambda;g</text>
+                <text x="52" y="45" fill="#64748b" font-size="9">D1</text>
+                <text x="110" y="45" fill="#2563eb" font-size="9">D2 ON</text>
+                <text x="230" y="12" fill="#0f766e">スイッチドライン型：片道 &Delta;L</text>
+                <text x="230" y="86" fill="#0f766e">&Delta;&phi; = &beta;(&Delta;L) = 2&pi;&Delta;L / &lambda;g</text>
+                <text x="295" y="33" fill="#0f766e" font-size="9">迂回経路</text>
+                <text x="295" y="55" fill="#64748b" font-size="9">基準経路</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>7.4 自己補対性＆主な実用アンテナ6種まとめ</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>アンテナ</th><th>構造・寸法・公式</th><th>特徴・用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>自己補対アンテナ</strong></td><td>平衡(点対称)/不平衡(軸対称)<br><span class="math">&zeta;<sub>in</sub> = 60&pi; &approx; 188.5 &Omega;</span>（虫明の式）</td><td>周波数に無関係な定インピーダンス特性（超広帯域）。</td></tr>
+                <tr><td><strong>八木宇田アンテナ</strong></td><td>反射器(&gt;&lambda;/2)・放射器(&lambda;/2)・導波器(&lt;&lambda;/2)<br>反射器-放射器間隔 <span class="math">&approx; &lambda;<sub>0</sub>/4</span></td><td>相対利得 &approx; 14 dBd。高指向性・TV放送波受信。</td></tr>
+                <tr><td><strong>マイクロストリップ<br>（パッチ）</strong></td><td>素子長 <span class="math">&approx; &lambda;<sub>g</sub>/2</span>（誘電体基板＋GND）<br>円偏波条件：<span class="math">|E<sub>x</sub>|=|E<sub>y</sub>|</span> かつ <span class="math">&ang;E<sub>x</sub>&minus;&ang;E<sub>y</sub>=&plusmn;&pi;/2</span></td><td>薄型・平面・アレイ化容易。2点給電(<span class="math">&lambda;<sub>g</sub>/4</span>差)や縮退分離で円偏波化。</td></tr>
+                <tr><td><strong>パラボラ／<br>オフセットパラボラ</strong></td><td>放物面 <span class="math">y<sup>2</sup> = 4px</span>（焦点 <span class="math">(p,0)</span>）<br>球面波 &rarr; 平面波変換</td><td>高利得。オフセット型は一次放射器の<strong>ブロッキング回避</strong>（衛星放送受信）。</td></tr>
+                <tr><td><strong>レンズアンテナ</strong></td><td><span class="math">k<sub>0</sub>r = k<sub>0</sub>&ell; + &radic;&varepsilon;<sub>r</sub> k<sub>0</sub>(r cos&theta; &minus; &ell;)</span></td><td>誘電体レンズで平面波変換。ブロッキングなし。</td></tr>
+                <tr><td><strong>逆Fアンテナ</strong></td><td>水平長 <span class="math">&lambda;/4</span>、GND間隔 <span class="math">&gt; &lambda;/10</span></td><td>&lambda;/2ダイポール &rarr; &lambda;/4モノポール &rarr; 折曲げ低背化（携帯・端末内蔵）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第7章 課題4〜6の難化・応用パターン -->
+      <div class="app-box">
+        <h4>🚀 課題4〜6・第7章 難化応用パターン＆即答アルゴリズム</h4>
+        <div class="grid-2" style="margin-top: 4px;">
+          <ul>
+            <li><strong>【課題4応用】遠方電界逆算＆フリス融合</strong>：
+              <br>① 自由空間遠方電界 <span class="math">E = &radic;(30 P<sub>t</sub> G<sub>t</sub>) / d [V/m]</span>（<span class="math">G<sub>t</sub></span> は真数の絶対利得）。
+              <br>② 課題4型で [dBd] を求めさせ、そのまま8章フリス公式に代入させる問題 &rarr; 必ず <strong>+2.15 dB して [dBi] に直す</strong>！
+              <br>③ 遠方界（フラウンホーファー領域）の成立条件：<span class="math">r &ge; 2D<sup>2</sup> / &lambda;</span>（<span class="math">D</span> は最大開口寸法）。
+            </li>
+            <li><strong>【課題5応用】指向性関数のひねり3パターン</strong>：
+              <br>① <strong>電力指向性 <span class="math">P(&theta;)</span> で出題</strong>されたら半値幅は <span class="math">1/2</span>（電界 <span class="math">E(&theta;)</span> なら <span class="math">1/&radic;2</span>）。
+              <br>② <strong>非対称パターン <span class="math">E(&theta;)=a+b cos&theta;</span></strong>：前方 <span class="math">a+b</span>、後方 <span class="math">a&minus;b</span> より <span class="math">FB = 20 log<sub>10</sub>|(a+b)/(a&minus;b)|</span>。HPBWは <span class="math">a+b cos&theta; = (a+b)/&radic;2</span> を <span class="math">cos<sup>&minus;1</sup></span> で解く。
+              <br>③ <strong>第一ヌルビーム幅（FNBW）</strong>＝主ローブ両側の第一ヌル点間の角度差。
+            </li>
+          </ul>
+          <ul>
+            <li><strong>【課題6応用】フェイズドアレイ走査角 &harr; 移相器設計の2段階融合（最有力！）</strong>：
+              <br>Step 1：素子間隔 <span class="math">d</span>・目標走査角 <span class="math">&theta;<sub>0</sub></span> から必要位相差 <span class="math">&Delta;&phi; = (2&pi;d/&lambda;<sub>0</sub>)sin&theta;<sub>0</sub></span> を算出。
+              <br>Step 2：線路波長 <span class="math">&lambda;<sub>g</sub> = &lambda;<sub>0</sub>/&radic;&varepsilon;<sub>eff</sub></span>（<strong>ルート忘れ厳禁！</strong>）を求め、往復型なら <span class="math">L = (&Delta;&phi;/4&pi;)&lambda;<sub>g</sub></span>、片道型なら <span class="math">&Delta;L = (&Delta;&phi;/2&pi;)&lambda;<sub>g</sub></span>。
+            </li>
+            <li><strong>【課題6応用】多ビット・非等間隔・周波数ズレ</strong>：
+              <br>① <span class="math">N</span> ビット移相器の最小ステップ：<span class="math">360&deg;/2<sup>N</sup></span>（4bitなら 22.5&deg;, 45&deg;, 90&deg;, 180&deg; の4段縦続）。
+              <br>② 基準経路（D1 ONで位相差0）＋非等間隔なら累積長から前の累積長を引いて各区間長 <span class="math">l<sub>k</sub></span> を出す。
+              <br>③ 周波数変動 <span class="math">f &rarr; f'</span>：物理長固定なので位相差は周波数に比例し <span class="math">&Delta;&phi;' = &Delta;&phi;(f'/f)</span>（ビームスキント）。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 第8章：電波伝搬 -->
+    <!-- ===================================================== -->
+    <section id="sec8" class="card ref-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">第8章</span>
+          <h2>電波伝搬（自由空間損失・対流圏2波干渉＆屈折＆吸収・電離層プラズマ）</h2>
+        </div>
+        <span class="badge">9章との総合計算が最頻出</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 8.1 フリス＆8.2 対流圏 -->
+        <div class="box">
+          <h3>8.1 自由空間伝搬（フリス公式）＆ 8.2 対流圏伝搬</h3>
+          <div class="math-block math">
+            <span>W<sub>r</sub> = (<span class="frac"><span>&lambda;</span><span>4&pi;d</span></span>)<sup>2</sup> G<sub>at</sub>G<sub>ar</sub>W<sub>t</sub>,&nbsp;&nbsp;L<sub>b</sub>|<sub>dB</sub> &approx; 32.4 + 20 log<sub>10</sub>d<sub>k</sub> + 20 log<sub>10</sub>f<sub>M</sub></span>
+          </div>
+          <p class="muted" style="margin-bottom: 6px;">
+            ※ <span class="math">d<sub>k</sub></span> は <strong>[km]</strong>、<span class="math">f<sub>M</sub></span> は <strong>[MHz]</strong>（12GHz = 12000MHz）。dB設計式：<span class="math">[W<sub>r</sub>]<sub>dBm</sub> = [W<sub>t</sub>]<sub>dBm</sub> + [G<sub>at</sub>]<sub>dBi</sub> + [G<sub>ar</sub>]<sub>dBi</sub> &minus; L<sub>b</sub>|<sub>dB</sub></span>。
+          </p>
+          <ul>
+            <li><strong>平面大地上2波干渉（見通し内、<span class="math">h<sub>1</sub>, h<sub>2</sub> &ll; d</span>）</strong>：直接波＋大地反射波（反射係数 <span class="math">&Gamma;</span>）。
+              <div class="math-block math" style="margin: 4px 0;">
+                <span>r<sub>2</sub>&minus;r<sub>1</sub> &approx; <span class="frac"><span>2h<sub>1</sub>h<sub>2</sub></span><span>d</span></span>,&nbsp;&nbsp;|E| &approx; |E<sub>0</sub>|<span class="sqrt">&radic;<span class="sqrt-body">1 + &Gamma;<sup>2</sup> + 2&Gamma; cos(<span class="frac"><span>2h<sub>1</sub>h<sub>2</sub>k<sub>0</sub></span><span>d</span></span>)</span></span></span>
+              </div>
+              <span class="muted">距離 <span class="math">d</span> に対し <span class="math">|E<sub>0</sub>|(1&plusmn;&Gamma;)</span> の間を振動し、遠距離ほど振動間隔が広がる。</span>
+            </li>
+            <li><strong>球面大地（地球半径 6370 km）</strong>：VHF帯以下（&le;300MHz）は回折により見通し外伝搬が可能。UHF帯以上は見通し内が主流。</li>
+            <li><strong>標準大気屈折</strong>：<span class="math">n(h) = 1 + 289&times;10<sup>&minus;6</sup>e<sup>&minus;0.136h</sup></span>（<span class="math">h</span> [km]）。高度増で <span class="math">n</span> 減少 &rarr; スネル則 <span class="math">n<sub>0</sub>sin i<sub>0</sub> = n<sub>1</sub>sin i<sub>1</sub> = &#x22EF;</span> より <span class="math">i<sub>0</sub> &lt; i<sub>1</sub> &lt; i<sub>2</sub></span> となり、<strong>上方に凸（地表側へ曲がる）</strong>経路をとる。</li>
+            <li><strong>大気ガス共鳴吸収＆降雨減衰</strong>：
+              <br>・<strong>吸収線（極大）</strong>：<span class="math">H<sub>2</sub>O</span> = <strong>22 GHz, 180 GHz</strong> ／ <span class="math">O<sub>2</sub></span> = <strong>60 GHz, 120 GHz</strong>
+              <br>・<strong>電波の窓（極小）</strong>：<strong>35 GHz, 94 GHz, 124 GHz</strong>
+              <br>・雨・霧・雲による散乱減衰は高周波（ミリ波〜光波）ほど顕著。
+            </li>
+          </ul>
+        </div>
+
+        <!-- 8.3 電離層伝搬 -->
+        <div class="box">
+          <h3>8.3 電離層伝搬（プラズマ周波数・屈折率・反射条件）</h3>
+          <p class="muted">高度 50〜500 km。太陽紫外線・X線で電離（D/E/F1/F2層）。昼は電子密度 <span class="math">N</span> 高く F1・F2 に分離、夜は <span class="math">N</span> 低下し F層に統合。</p>
+          <div class="math-block math">
+            <span>&omega;<sub>P</sub> = <span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>e<sup>2</sup>N</span><span>m&varepsilon;<sub>0</sub></span></span></span></span>,&nbsp;&nbsp;f<sub>P</sub> = <span class="frac"><span>&omega;<sub>P</sub></span><span>2&pi;</span></span> &approx; 8.98<span class="sqrt">&radic;<span class="sqrt-body">N</span></span> [Hz]</span>
+          </div>
+          <div class="math-block math">
+            <span><span class="frac"><span>&varepsilon;<sub>a</sub></span><span>&varepsilon;<sub>0</sub></span></span> &approx; 1 &minus; (<span class="frac"><span>f<sub>P</sub></span><span>f</span></span>)<sup>2</sup> &lt; 1,&nbsp;&nbsp;n = <span class="sqrt">&radic;<span class="sqrt-body">1 &minus; (<span class="frac"><span>f<sub>P</sub></span><span>f</span></span>)<sup>2</sup></span></span></span>
+          </div>
+          <p class="muted" style="margin-bottom: 6px;">※衝突無視（<span class="math">&nu;<sup>2</sup>&ll;&omega;<sup>2</sup></span>）近似。<strong>見かけの比誘電率 <span class="math">&varepsilon;<sub>a</sub>/&varepsilon;<sub>0</sub></span>（ルートなし）</strong>と<strong>屈折率 <span class="math">n</span>（ルートあり）</strong>を絶対に混同しないこと！</p>
+          <ul>
+            <li><strong><span class="math">f &lt; f<sub>P</sub></span>（垂直入射反射）</strong>：<span class="math">&varepsilon;<sub>a</sub> &lt; 0</span> &rarr; <span class="math">n</span> が純虚数（導体扱い）&rarr; <strong>電離層で反射</strong>。</li>
+            <li><strong><span class="math">f &gt; f<sub>P</sub></span></strong>：<span class="math">0 &lt; n &lt; 1</span> の実数（誘電体扱い）&rarr; 垂直入射は透過（衛星通信 12GHz等）。</li>
+            <li><strong>斜め入射（地表出射角 <span class="math">i<sub>0</sub></span>）の反射条件</strong>：水平に曲がる頂点で <span class="math">n sin(&pi;/2) = sin i<sub>0</sub> &rArr; <strong>n = sin i<sub>0</sub></strong></span>。</li>
+            <li>低い周波数ほど下層（<span class="math">N</span>小）で反射、高いほど上層（<span class="math">N</span>大）で反射し、臨界周波数を超えると突き抜ける。</li>
+          </ul>
+
+          <!-- 大気屈折＆電離層斜め反射 SVG -->
+          <div class="svg-box" style="margin-top: 6px;">
+            <svg viewBox="0 0 420 96" width="400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2波干渉と電離層斜め反射の模式図">
+              <!-- 左：2波干渉 -->
+              <line x1="12" y1="80" x2="188" y2="80" stroke="#475569" stroke-width="2"/>
+              <line x1="30" y1="80" x2="30" y2="38" stroke="#1e293b" stroke-width="2"/>
+              <line x1="170" y1="80" x2="170" y2="48" stroke="#1e293b" stroke-width="2"/>
+              <line x1="30" y1="38" x2="170" y2="48" stroke="#2563eb" stroke-width="1.6"/>
+              <polyline points="30,38 110,80 170,48" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 2"/>
+              <g font-family="sans-serif" font-size="9.5" font-weight="700">
+                <text x="14" y="14" fill="#1e293b">平面大地 2波干渉</text>
+                <text x="15" y="62" fill="#1e293b">h1</text>
+                <text x="174" y="66" fill="#1e293b">h2</text>
+                <text x="90" y="37" fill="#2563eb">直接波 r1</text>
+                <text x="112" y="75" fill="#dc2626">反射 Γ (r2)</text>
+                <text x="72" y="92" fill="#475569">経路差 2h1h2 / d</text>
+              </g>
+
+              <!-- 右：電離層斜め反射 -->
+              <rect x="215" y="18" width="195" height="24" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+              <line x1="215" y1="80" x2="410" y2="80" stroke="#475569" stroke-width="2"/>
+              <line x1="240" y1="80" x2="240" y2="45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+              <path d="M 240 80 L 285 42 Q 312 22 340 42 L 385 80" stroke="#0f766e" stroke-width="2" fill="none"/>
+              <path d="M 240 80 L 270 10" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <g font-family="sans-serif" font-size="9.5" font-weight="700">
+                <text x="220" y="13" fill="#1e293b">電離層反射 (n = sin i0)</text>
+                <text x="348" y="33" fill="#2563eb">電離層 (n&lt;1)</text>
+                <text x="244" y="66" fill="#0f766e">i0</text>
+                <text x="275" y="29" fill="#dc2626">f &gt; fmax 透過</text>
+                <text x="278" y="92" fill="#0f766e">反射限界 fmax = fP / cos i0</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第8章 難化応用パターン -->
+      <div class="app-box">
+        <h4>🚀 第8章 難化応用パターン＆即答アルゴリズム</h4>
+        <div class="grid-2" style="margin-top: 4px;">
+          <ul>
+            <li><strong>2波干渉の極大・極小距離＆遠距離 <span class="math">1/d<sup>4</sup></span> 減衰</strong>：完全反転反射（<span class="math">&Gamma; = &minus;1</span>）のとき <span class="math">|E| = 2|E<sub>0</sub>| |sin(2&pi;h<sub>1</sub>h<sub>2</sub>/(&lambda;d))|</span>。
+              <br>・<strong>極大</strong>：<span class="math">2h<sub>1</sub>h<sub>2</sub>/(&lambda;d) = (m + &frac12;)</span> ／ <strong>極小（ヌル）</strong>：<span class="math">2h<sub>1</sub>h<sub>2</sub>/(&lambda;d) = m</span>（<span class="math">m=1,2,&hellip;</span>）。
+              <br>・十分遠方（<span class="math">2&pi;h<sub>1</sub>h<sub>2</sub>/(&lambda;d) &ll; 1</span>）：<span class="math">sin x &approx; x</span> より <span class="math">|E| &prop; 1/d<sup>2</sup></span>、受信電力 <span class="math">W<sub>r</sub> &prop; 1/d<sup>4</sup></span>（自由空間の <span class="math">1/d<sup>2</sup></span> より急減衰！）。
+            </li>
+          </ul>
+          <ul>
+            <li><strong>電離層の斜め入射限界周波数（MUF）と電子密度逆算</strong>：
+              <br>・<span class="math">n = &radic;(1&minus;(f<sub>P</sub>/f)<sup>2</sup>) = sin i<sub>0</sub> &rArr; <strong>f<sub>max</sub> = f<sub>P</sub> / cos i<sub>0</sub></strong></span>（斜め入射ほど垂直臨界周波数 <span class="math">f<sub>P</sub></span> より高い周波数でも反射できる！）。
+              <br>・<span class="math">f<sub>P</sub></span> から電子密度逆算：<span class="math">N = (2&pi;f<sub>P</sub>)<sup>2</sup> m&varepsilon;<sub>0</sub> / e<sup>2</sup> &approx; (f<sub>P</sub>[Hz] / 8.98)<sup>2</sup> [m<sup>&minus;3</sup>]</span>。
+            </li>
+            <li><strong>7章＋8章融合</strong>：開口面積 <span class="math">A<sub>t</sub>, A<sub>r</sub></span> 固定のフリス公式は <span class="math">G = 4&pi;A<sub>e</sub>/&lambda;<sup>2</sup></span> を代入すると <span class="math">W<sub>r</sub>/W<sub>t</sub> = A<sub>et</sub>A<sub>er</sub> / (&lambda;<sup>2</sup>d<sup>2</sup>)</span> となり、<strong>開口面積固定なら高周波ほど受信電力が増える</strong>（利得固定の <span class="math">&prop;&lambda;<sup>2</sup></span> と逆！）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 第9章：無線伝送方式＆総合リンクバジェット -->
+    <!-- ===================================================== -->
+    <section id="sec9" class="card ref-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">第9章</span>
+          <h2>無線伝送方式（通信・受信形態、雑音・雑音指数、8章＋9章 総合回線設計）</h2>
+        </div>
+        <span class="badge badge-teal">総合計算の総仕上げ</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 9.1 通信形態＆受信方式 -->
+        <div class="box">
+          <h3>9.1 通信形態5分類＆受信方式</h3>
+          <div class="table-wrap" style="margin-bottom: 8px;">
+            <table>
+              <thead>
+                <tr><th>通信形態</th><th>方向・周波数</th><th>特徴・具体例</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>単向通信</strong></td><td>片方向のみ</td><td>送信機・受信機が固定（ワイヤレスマイク）</td></tr>
+                <tr><td><strong>単信通信</strong><br><span class="muted">（半二重）</span></td><td>双方向（交互）<br>1周波 / 2周波</td><td>アンテナ共用装置不要・省電力。1周波：簡易/パーソナル無線、2周波：MCA陸上無線</td></tr>
+                <tr><td><strong>複信通信</strong><br><span class="muted">（全二重）</span></td><td>同時双方向<br>2周波</td><td>送受信常時稼働（携帯電話）</td></tr>
+                <tr><td><strong>半複信通信</strong></td><td>片方単信＋片方複信</td><td>無通信時も無変調搬送波送信（都市圏タクシー無線）</td></tr>
+                <tr><td><strong>同報通信</strong></td><td>1対多（単向）</td><td>ラジオ・TV放送、防災無線</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>ストレート受信（直接検波）</strong>：受信波を直接増幅・検波。高周波での急峻な帯域フィルタ実現が困難。</li>
+            <li><strong>スーパーヘテロダイン受信</strong>：局部発振（LO）と混合して一定の中間周波数 <span class="math">f<sub>IF</sub> = |f<sub>LO</sub> &minus; f<sub>RF</sub>|</span> へ変換。①高周波・IF・ベースバンドの3段で高利得確保、②固定IF帯フィルタで<strong>近接混信波を容易に除去</strong>できる。※<span class="math">f<sub>IF</sub></span> が可聴周波数（20Hz〜20kHz）のものは「ヘテロダイン受信」と区別。</li>
+          </ul>
+        </div>
+
+        <!-- 9.2 雑音・SN比・雑音指数 -->
+        <div class="box">
+          <h3>9.2 雑音の分類・熱雑音・雑音指数（NF）</h3>
+          <ul>
+            <li><strong>内部雑音</strong>：①<strong>熱雑音</strong>（抵抗内自由電子・白色）、②<strong>ショット雑音</strong>（半導体キャリアと結晶格子の衝突・白色）、③<strong>フリッカ雑音</strong>（キャリア生成・再結合、<strong><span class="math">1/f</span> 雑音</strong>＝低周波ほど大、高周波では白色ノイズフロアに漸近）。</li>
+            <li><strong>外来雑音</strong>：自然雑音（太陽・宇宙・空電［雷］）、人工雑音（火花放電・コロナ/グロー放電）。</li>
+            <li><strong>熱雑音電力</strong>：<span class="math">N = kTB [W]</span>（<span class="math">T=300 K</span> で <span class="math">[N]<sub>dBm</sub> &approx; &minus;173.8 + 10 log<sub>10</sub>B[Hz]</span>）。</li>
+          </ul>
+          <div class="math-block math">
+            <span>NF = <span class="frac"><span>S<sub>i</sub> / N<sub>i</sub></span><span>S<sub>o</sub> / N<sub>o</sub></span></span> = 1 + <span class="frac"><span>N<sub>A</sub></span><span>G N<sub>i</sub></span></span>&nbsp;&hArr;&nbsp;N<sub>o</sub> = G &middot; NF &middot; N<sub>i</sub></span>
+          </div>
+          <div class="math-block math">
+            <span>NF<sub>T</sub> = NF<sub>1</sub> + <span class="frac"><span>NF<sub>2</sub> &minus; 1</span><span>G<sub>1</sub></span></span> + <span class="frac"><span>NF<sub>3</sub> &minus; 1</span><span>G<sub>1</sub>G<sub>2</sub></span></span> + &#x22EF;&nbsp;&nbsp;(<strong>必ず真数で代入！</strong>)</span>
+          </div>
+          <ul>
+            <li><strong>初段支配の法則</strong>：1段目（LNA）の雑音指数 <span class="math">NF<sub>1</sub></span> を<strong>低く</strong>、利得 <span class="math">G<sub>1</sub></span> を<strong>高く</strong>するほど、2段目以降の雑音寄与が <span class="math">1/G<sub>1</sub></span> に圧縮され総合 <span class="math">NF<sub>T</sub></span> が最良になる。</li>
+            <li><strong>dB関係の即算</strong>：<span class="math">[S<sub>i</sub>/N<sub>i</sub>]<sub>dB</sub> = [S<sub>o</sub>/N<sub>o</sub>]<sub>dB</sub> + [NF]<sub>dB</sub></span>、<span class="math">[S<sub>i</sub>]<sub>dBm</sub> = [S<sub>o</sub>]<sub>dBm</sub> &minus; [G<sub>T</sub>]<sub>dB</sub></span>、<span class="math">[N<sub>i</sub>]<sub>dBm</sub> = [N<sub>o</sub>]<sub>dBm</sub> &minus; [G<sub>T</sub>]<sub>dB</sub> &minus; [NF<sub>T</sub>]<sub>dB</sub></span>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8章＋9章 総合リンクバジェット設計フロー（問9.5発展型） -->
+      <div class="flow-box">
+        <h3 style="color: var(--teal);">🧭 8章＋9章 総合リンクバジェット（最大通信距離・必要電力・多段NF）4ステップ即答フロー</h3>
+        <div class="grid-2" style="margin-top: 6px;">
+          <ol>
+            <li><strong>入力熱雑音 <span class="math">N<sub>i</sub></span> [dBm] を求める</strong>：
+              <br><span class="math">N<sub>i</sub>[W] = kTB = 1.38&times;10<sup>&minus;23</sup> &times; T[K] &times; B[Hz]</span> &rarr; mW換算(<span class="math">&times;10<sup>3</sup></span>)して <span class="math">10 log<sub>10</sub></span>（<span class="math">T=300 K</span> なら即座に <span class="math">&minus;173.83 + 10 log<sub>10</sub>B</span>）。</li>
+            <li><strong>総合雑音指数 <span class="math">NF<sub>T</sub></span> [dB] を求める</strong>：
+              <br>多段なら真数で <span class="math">NF<sub>T</sub> = NF<sub>1</sub> + (NF<sub>2</sub>&minus;1)/G<sub>1</sub> + &hellip;</span> &rarr; <span class="math">10 log<sub>10</sub> NF<sub>T</sub></span>。
+              <br><span class="text-danger">【難化ポイント：受動損失の扱い】</span> アンテナ直下に損失 <span class="math">L<sub>c</sub></span>（真数 &gt; 1）の給電ケーブルがある場合、ケーブル1段を <strong><span class="math">G<sub>1</sub> = 1/L<sub>c</sub>, NF<sub>1</sub> = L<sub>c</sub></span></strong> として代入する（結果：<span class="math">[NF<sub>T</sub>]<sub>dB</sub> = [L<sub>c</sub>]<sub>dB</sub> + [NF<sub>amp</sub>]<sub>dB</sub></span> とそのまま劣化！）。</li>
+          </ol>
+          <ol start="3">
+            <li><strong>最低必要受信電力 <span class="math">W<sub>r,min</sub></span> [dBm] を求める</strong>：
+              <br><span class="math">[W<sub>r,min</sub>]<sub>dBm</sub> = [N<sub>i</sub>]<sub>dBm</sub> + [S/N]<sub>out,dB</sub> + [NF<sub>T</sub>]<sub>dB</sub></span>（＋フェージング等のマージン指定があれば加算）。</li>
+            <li><strong>最大許容伝搬損 <span class="math">L<sub>b,max</sub></span> [dB] &rarr; 最大距離 <span class="math">d<sub>max</sub></span>（または必要 <span class="math">W<sub>t</sub></span>）を逆算</strong>：
+              <br><span class="math">L<sub>b,max</sub> = [W<sub>t</sub>]<sub>dBm</sub> + [G<sub>at</sub>]<sub>dBi</sub> + [G<sub>ar</sub>]<sub>dBi</sub> &minus; [W<sub>r,min</sub>]<sub>dBm</sub></span>（[dBd] なら +2.15 忘れずに！）
+              <div class="math-block math" style="margin: 4px 0 0;">
+                <span>20 log<sub>10</sub>d<sub>k</sub> = L<sub>b,max</sub> &minus; 32.4 &minus; 20 log<sub>10</sub>f<sub>M</sub> &rArr; d<sub>k</sub> = 10<sup>(L<sub>b,max</sub> &minus; 32.4 &minus; 20 log<sub>10</sub>f<sub>M</sub>)/20</sup> [km]</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // 章タブ切替
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.ref-section');
+    const searchInput = document.getElementById('quickSearch');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        sections.forEach(sec => {
+          sec.style.display = (target === 'all' || sec.id === target) ? '' : 'none';
+        });
+      });
+    });
+
+    // 高密度プレビュー切替
+    const compactBtn = document.getElementById('compactToggleBtn');
+    compactBtn.addEventListener('click', () => {
+      const isCompact = document.body.classList.toggle('compact');
+      compactBtn.textContent = isCompact ? '通常表示に戻す' : '高密度プレビュー切替';
+    });
+
+    // クイック検索（該当セクションを絞り込み）
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        const activeTab = document.querySelector('.tab-btn[aria-selected="true"]')?.dataset.tab || 'all';
+        sections.forEach(sec => {
+          sec.style.display = (activeTab === 'all' || sec.id === activeTab) ? '' : 'none';
+        });
+        return;
+      }
+      sections.forEach(sec => {
+        const text = sec.textContent.toLowerCase();
+        sec.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
