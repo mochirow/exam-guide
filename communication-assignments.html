@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通信工学 課題1〜6 完全解答まとめ（A4持ち込み用）</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #d4dce6;
+      --divider: #e5ebf2;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .badge-warn { border-color: var(--warning); color: var(--warning); background: var(--warning-soft); }
+    .badge-success { border-color: var(--success); color: var(--success); background: var(--success-soft); }
+
+    h1 { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
+    h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--primary-fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.back-link {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn:hover { opacity: 0.88; }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .sec-title { display: flex; align-items: center; gap: 9px; }
+    .sec-num {
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .q-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      font-size: 13px;
+    }
+    .ans-box {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .note-box {
+      margin-top: 9px;
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warning);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 12.2px;
+    }
+
+    .ans-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 5px;
+      padding: 1px 7px;
+      margin-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .grid-auto {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* 数式組版 */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Yu Mincho", serif;
+      font-size: 1.08em;
+    }
+    .math-block {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 11px;
+      margin: 6px 0;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.14;
+      font-size: 0.94em;
+    }
+    .frac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 4px 1px; }
+    .frac > span:last-child { padding: 1px 4px 0; }
+    .sqrt { display: inline-flex; align-items: baseline; }
+    .sqrt-body { border-top: 1.3px solid currentColor; padding: 1px 3px 0; margin-left: 1px; }
+
+    .ans-val {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+    }
+    th, td {
+      padding: 7px 9px;
+      border: 1px solid var(--divider);
+      vertical-align: middle;
+      text-align: left;
+    }
+    thead th { background: #eef3f9; font-weight: 700; }
+    .center { text-align: center; }
+
+    .svg-box {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+
+    ul, ol { margin: 4px 0 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+
+    /* A4 印刷最適化（1ページ2課題・全3ページ・大きめ文字＆ゆったり余白） */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 9mm 10mm 9mm;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 9.2pt !important;
+        line-height: 1.44 !important;
+      }
+      .container {
+        display: block !important;
+        max-width: none !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+      .card {
+        box-shadow: none !important;
+        border: 0.7pt solid #94a3b8 !important;
+        border-radius: 5pt !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 9pt !important;
+        break-inside: avoid;
+      }
+      .header { padding: 6.5pt 10pt !important; margin-bottom: 8pt !important; }
+      #kadai3, #kadai5 {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+      h1 { font-size: 13.5pt !important; }
+      h2 { font-size: 11pt !important; }
+      h3 { font-size: 9.6pt !important; margin-bottom: 3pt !important; }
+      .sec-head { padding-bottom: 4pt !important; margin-bottom: 7pt !important; border-bottom-width: 1.3pt !important; }
+      .q-box { padding: 6pt 8.5pt !important; margin-bottom: 7pt !important; font-size: 8.8pt !important; }
+      .ans-box { padding: 7pt 9pt !important; }
+      .note-box { padding: 5.5pt 8pt !important; margin-top: 6pt !important; font-size: 8.2pt !important; }
+      .math-block { padding: 4pt 7pt !important; margin: 4pt 0 !important; }
+      .grid-2 { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 8pt !important; }
+      .grid-auto { display: grid !important; grid-template-columns: 1.25fr 0.95fr !important; gap: 8pt !important; }
+      table { font-size: 8.4pt !important; }
+      th, td { padding: 4pt 6pt !important; }
+      .badge { font-size: 7.8pt !important; padding: 1.5pt 5.5pt !important; }
+      .sec-num { font-size: 8.8pt !important; padding: 1.5pt 6pt !important; }
+      .muted { font-size: 8.2pt !important; }
+      .svg-box { padding: 5pt !important; }
+      /* ページ2・3の微調整（余裕をもって1ページに収める） */
+      #kadai3, #kadai4 { padding: 7pt 9pt !important; margin-bottom: 7pt !important; }
+      #kadai3 .q-box, #kadai4 .q-box { padding: 5pt 8pt !important; margin-bottom: 5.5pt !important; }
+      #kadai3 .ans-box, #kadai4 .ans-box { padding: 6pt 8pt !important; }
+      #kadai3 .svg-box svg { max-height: 70pt !important; }
+      #kadai5, #kadai6 { padding: 7pt 9pt !important; margin-bottom: 7pt !important; font-size: 8.7pt !important; line-height: 1.38 !important; }
+      #kadai5 .q-box, #kadai6 .q-box { padding: 5pt 8pt !important; margin-bottom: 5.5pt !important; font-size: 8.4pt !important; }
+      #kadai5 .ans-box, #kadai6 .ans-box { padding: 6pt 8pt !important; }
+      #kadai5 .math-block, #kadai6 .math-block { padding: 3pt 6pt !important; margin: 3pt 0 !important; }
+      #kadai5 .svg-box svg { max-height: 118pt !important; }
+      #kadai6 .svg-box svg { max-height: 108pt !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header class="card header">
+      <div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">
+          <a href="index.html" class="btn back-link no-print">← 科目一覧に戻る</a>
+          <span class="badge">持ち込み用 課題完全版</span>
+          <span class="badge badge-success">誤植修正・検算済み</span>
+        </div>
+        <h1>通信工学 課題1〜6 完全解答まとめ</h1>
+        <p class="muted" style="margin-top:2px;">課題1〜6の正確な問題・模範解答・途中式・SVG図解をA4全3ページに整形（課題3のスライド誤植も修正済み）。</p>
+      </div>
+      <button type="button" class="btn no-print" onclick="window.print()">A4印刷 / PDF保存</button>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- 課題1 -->
+    <!-- ===================================================== -->
+    <section id="kadai1" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 1</span>
+          <h2>有線伝送線路の分類・伝送モード・用途（第6章）</h2>
+        </div>
+        <span class="badge">基本知識</span>
+      </div>
+
+      <div class="q-box">
+        <strong>【問題】</strong> 代表的な有線伝送線路を示し、そのモードと用途について述べよ。
+      </div>
+
+      <div class="ans-box">
+        <span class="ans-label">模範解答</span>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">有線伝送線路</th>
+              <th style="width:48%;">伝送モード・電力帯・具体例</th>
+              <th style="width:32%;">主な用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>導体系線路</strong></td>
+              <td>
+                <strong>TEM波</strong>（<span class="math">E<sub>z</sub> = 0, H<sub>z</sub> = 0</span>；独立2導体以上が必要）<br>
+                ・同軸線路、平行2本線路（平衡対ケーブル）<br>
+                ・低・中電力系（<span class="math">&mu;W, mW, W</span> 級）
+              </td>
+              <td>短・中距離信号伝送<br><span class="muted">（電話加入者線、LAN、TVアンテナ、測定器間など）</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>TEモード</strong>（基本：<span class="math">TE<sub>10</sub></span> 導波管、<span class="math">E<sub>z</sub> = 0, H<sub>z</sub> &ne; 0</span>）<br>
+                ・中空金属導波管（単一導体なのでTEM波は伝搬不可）<br>
+                ・大電力系（<strong>kW 級以上</strong>）
+              </td>
+              <td>マイクロ波〜ミリ波の大電力給電<br><span class="muted">（送信所・基地局・レーダーの給電回路など）</span></td>
+            </tr>
+            <tr>
+              <td><strong>光ファイバ</strong></td>
+              <td>
+                <strong>ハイブリッドモード</strong>（<span class="math">E<sub>z</sub> &ne; 0, H<sub>z</sub> &ne; 0</span>；基本 <span class="math">HE<sub>11</sub></span> / <span class="math">LP<sub>01</sub></span>）<br>
+                ・コアとクラッドの誘電体二層構造（全反射で伝搬）
+              </td>
+              <td><strong>長距離・大容量</strong>信号伝送<br><span class="muted">（国際海底ケーブル、基幹通信網など）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 課題2 -->
+    <!-- ===================================================== -->
+    <section id="kadai2" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 2</span>
+          <h2>銅線の表皮深さ（Skin Depth）の計算（第6章）</h2>
+        </div>
+        <span class="badge">数値計算</span>
+      </div>
+
+      <div class="q-box">
+        <strong>【問題】</strong> 銅線（導電率 <span class="math">&sigma;<sub>c</sub> = 5.8 &times; 10<sup>7</sup> [S/m]</span>）に <span class="math">f = 60 Hz, 1 MHz, 100 GHz</span> の電流を流した場合の表皮深さを計算せよ。
+      </div>
+
+      <div class="ans-box">
+        <span class="ans-label">模範解答</span>
+        <p style="margin-bottom:4px;">銅は非磁性体（<span class="math">&mu;<sub>r</sub> = 1</span>）なので、透磁率は真空の透磁率 <span class="math">&mu; = &mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup> [H/m]</span> を用いる。</p>
+        <div class="math-block math">
+          <span>&delta; = <span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>2</span><span>&omega;&mu;&sigma;<sub>c</sub></span></span></span></span> = <span class="frac"><span>1</span><span><span class="sqrt">&radic;<span class="sqrt-body">&pi;f&mu;<sub>0</sub>&sigma;<sub>c</sub></span></span></span></span> = <span class="frac"><span>1</span><span><span class="sqrt">&radic;<span class="sqrt-body">&pi; &middot; (4&pi; &times; 10<sup>&minus;7</sup>) &middot; (5.8 &times; 10<sup>7</sup>) &middot; f</span></span></span></span> &approx; <span class="frac"><span>0.0661</span><span><span class="sqrt">&radic;<span class="sqrt-body">f</span></span></span></span> [m]</span>
+        </div>
+        <div class="grid-2" style="margin-top:6px;">
+          <div>
+            <p><strong>① <span class="math">f = 60 [Hz]</span> のとき：</strong></p>
+            <div class="math-block math">
+              <span>&delta; = <span class="frac"><span>0.0661</span><span><span class="sqrt">&radic;<span class="sqrt-body">60</span></span></span></span> &approx; 8.53 &times; 10<sup>&minus;3</sup> [m] &approx; <span class="ans-val">8.5 mm</span></span>
+            </div>
+            <p><strong>② <span class="math">f = 1 [MHz] = 10<sup>6</sup> [Hz]</span> のとき：</strong></p>
+            <div class="math-block math">
+              <span>&delta; = <span class="frac"><span>0.0661</span><span><span class="sqrt">&radic;<span class="sqrt-body">10<sup>6</sup></span></span></span></span> = 6.61 &times; 10<sup>&minus;5</sup> [m] &approx; <span class="ans-val">66 &mu;m</span></span>
+            </div>
+          </div>
+          <div>
+            <p><strong>③ <span class="math">f = 100 [GHz] = 10<sup>11</sup> [Hz]</span> のとき：</strong></p>
+            <div class="math-block math">
+              <span>&delta; = <span class="frac"><span>0.0661</span><span><span class="sqrt">&radic;<span class="sqrt-body">10<sup>11</sup></span></span></span></span> = <span class="frac"><span>0.0661</span><span>3.162 &times; 10<sup>5</sup></span></span> &approx; 2.09 &times; 10<sup>&minus;7</sup> [m] &approx; <span class="ans-val">0.21 &mu;m</span></span>
+            </div>
+            <div class="note-box" style="margin-top:6px;">
+              <strong>計算のコツ：</strong>先に銅の定数部 <span class="math">0.0661 / &radic;f</span> を作ると時短＆ミス防止になる。<span class="math">10<sup>11</sup> = 10 &times; 10<sup>10</sup></span> と偶数乗に分解すると <span class="math">&radic;10<sup>11</sup> = &radic;10 &times; 10<sup>5</sup> &approx; 3.162 &times; 10<sup>5</sup></span>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 課題3 -->
+    <!-- ===================================================== -->
+    <section id="kadai3" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 3</span>
+          <h2>撚り線の電磁干渉低減 ＆ 海底光ファイバ中継器数（第6章）</h2>
+        </div>
+        <span class="badge badge-warn">スライド誤植修正済み</span>
+      </div>
+
+      <!-- 3-1 -->
+      <div class="q-box">
+        <strong>【課題3-1】</strong> 平衡モードを撚り線にした場合、外来不要磁界から発生する誘導電流の影響を低減することが出来る。その理由を説明せよ。
+      </div>
+      <div class="ans-box" style="margin-bottom:10px;">
+        <span class="ans-label">模範解答（物理的に正確な表現）</span>
+        <div class="grid-auto">
+          <div>
+            <p>
+              図中 <span class="math">&otimes;</span> の方向に外部から（時間変化する）<strong>磁界（磁束）</strong>が干渉した場合、<strong>ファラデーの電磁誘導の法則（およびレンツの法則）</strong>により各ループ内に図中矢印の方向に電流が誘導される。
+            </p>
+            <p style="margin-top:5px;">
+              これを<strong>1本の導線（線路）に沿って観測</strong>すると、2本の導線が半ピッチごとに交差する撚り線形状により、隣り合うループで誘導電流の向きが交互に逆転して<strong>互いに相殺される</strong>。これが電磁干渉（雑音）の低減に寄与する。
+            </p>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 360 105" width="340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="撚り線における誘導電流の相殺原理図">
+              <!-- 青線（導線A） -->
+              <polyline points="12,24 80,24 110,74 176,74 206,24 272,24 302,74 348,74" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+              <!-- 濃灰線（導線B） -->
+              <polyline points="12,74 80,74 110,24 176,24 206,74 272,74 302,24 348,24" stroke="#334155" stroke-width="2.2" fill="none"/>
+              <!-- 外部磁界 ⊗ -->
+              <g stroke="#b91c1c" stroke-width="1.4">
+                <circle cx="48" cy="49" r="9"/><line x1="42" y1="43" x2="54" y2="55"/><line x1="54" y1="43" x2="42" y2="55"/>
+                <circle cx="143" cy="49" r="9"/><line x1="137" y1="43" x2="149" y2="55"/><line x1="149" y1="43" x2="137" y2="55"/>
+                <circle cx="239" cy="49" r="9"/><line x1="233" y1="43" x2="245" y2="55"/><line x1="245" y1="43" x2="233" y2="55"/>
+                <circle cx="328" cy="49" r="9"/><line x1="322" y1="43" x2="334" y2="55"/><line x1="334" y1="43" x2="322" y2="55"/>
+              </g>
+              <!-- 誘導電流矢印（各ループ同方向：上→、下←） -->
+              <g stroke="#15803d" stroke-width="1.7" stroke-linecap="round">
+                <line x1="30" y1="33" x2="66" y2="33"/><polyline points="60,29 66,33 60,37"/>
+                <line x1="66" y1="65" x2="30" y2="65"/><polyline points="36,61 30,65 36,69"/>
+                <line x1="125" y1="33" x2="161" y2="33"/><polyline points="155,29 161,33 155,37"/>
+                <line x1="161" y1="65" x2="125" y2="65"/><polyline points="131,61 125,65 131,69"/>
+                <line x1="221" y1="33" x2="257" y2="33"/><polyline points="251,29 257,33 251,37"/>
+                <line x1="257" y1="65" x2="221" y2="65"/><polyline points="227,61 221,65 227,69"/>
+              </g>
+              <g font-family="sans-serif" font-size="9.5" font-weight="700">
+                <text x="12" y="97" fill="#b91c1c">⊗：外部から混入した磁界（磁束）</text>
+                <text x="196" y="97" fill="#15803d">→ ←：誘導電流（青線上で相殺）</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>※スライド誤植メモ：</strong>講義スライドでは凡例が「電界」、法則名が「アンペアの周回積分則」となっていたが、正しくは<strong>磁界</strong>・<strong>ファラデーの電磁誘導の法則（レンツの法則）</strong>。
+        </div>
+      </div>
+
+      <!-- 3-2 -->
+      <div class="q-box">
+        <strong>【課題3-2】</strong> 日本―アメリカ間国際通信を目的とし、海底ケーブルとして光ファイバを利用する。増幅度 <span class="math">20 dB</span> の光増幅器で中継器を構成すると仮定した場合、日本―アメリカ間では最低何器の中継器が必要になるか計算せよ。ただし日本―アメリカ間海底距離は <span class="math">9000 km</span> とする。
+      </div>
+      <div class="ans-box">
+        <span class="ans-label">模範解答（誤植修正済み）</span>
+        <p>石英光ファイバの伝送損失は <span class="math">&alpha; = 0.2 [dB/km]</span> であるから、増幅器1器（利得 <span class="math">20 dB</span>）で補償できる減衰距離は</p>
+        <div class="math-block math">
+          <span>L<sub>span</sub> = <span class="frac"><span>20 [dB]</span><span>0.2 [dB/km]</span></span> = 100 [km]</span>
+          <span style="margin:0 8px;">&rArr;</span>
+          <span>必要中継器数 N = <span class="frac"><span>9000 [km]</span><span>100 [km]</span></span> = <span class="ans-val">90 器</span></span>
+        </div>
+        <p class="muted">（検算：総損失 <span class="math">0.2 &times; 9000 = 1800 dB</span>、<span class="math">1800 / 20 = 90 器</span>。※最終100 kmの減衰を受信側マージンで吸収できる前提の植木算なら <span class="math">90 &minus; 1 = 89 器</span>。講義スライドの「9個」は1桁誤植。）</p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 課題4 -->
+    <!-- ===================================================== -->
+    <section id="kadai4" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 4</span>
+          <h2>アンテナの絶対利得（dBi）と相対利得（dBd）（第7章）</h2>
+        </div>
+        <span class="badge">数値計算</span>
+      </div>
+
+      <div class="q-box">
+        <strong>【問題】</strong> 送信アンテナから十分離れた点に等方性アンテナ及び完全半波長ダイポールアンテナを置き、受信電界強度を測定したところ、それぞれ <span class="math">2 V/m</span> 及び <span class="math">2.56 V/m</span> と測定された。次に同じ点に試作アンテナを置いて電界強度を測定したところ、その値は <span class="math">35 V/m</span> であったという。以下の問に答えよ。<br>
+        (1) 完全半波長アンテナの絶対利得を求めよ。　(2) 試作アンテナの相対利得を求めよ。　(3) 試作アンテナの絶対利得を求めよ。
+      </div>
+
+      <div class="ans-box">
+        <span class="ans-label">模範解答</span>
+        <p class="muted" style="margin-bottom:5px;">同一距離・同一条件では電力 <span class="math">P &prop; |E|<sup>2</sup></span> より、利得は <span class="math">[G]<sub>dB</sub> = 10 log<sub>10</sub>|E/E<sub>0</sub>|<sup>2</sup> = 20 log<sub>10</sub>|E/E<sub>0</sub>|</span>（等方性基準＝<strong>[dBi]</strong>、半波長ダイポール基準＝<strong>[dBd]</strong>）。</p>
+        <div class="math-block math">
+          <span><strong>(1)</strong> G<sub>dipole</sub> = 10 log<sub>10</sub>|<span class="frac"><span>2.56</span><span>2</span></span>|<sup>2</sup> = 20 log<sub>10</sub>(1.28) &approx; <span class="ans-val">2.14 [dBi]</span>&nbsp;&nbsp;<span class="muted">（理論値 2.15 dBi）</span></span>
+        </div>
+        <div class="math-block math">
+          <span><strong>(2)</strong> G<sub>DUT(dBd)</sub> = 10 log<sub>10</sub>|<span class="frac"><span>35</span><span>2.56</span></span>|<sup>2</sup> = 20 log<sub>10</sub>(13.672) &approx; <span class="ans-val">22.7 [dBd]</span></span>
+        </div>
+        <div class="math-block math">
+          <span><strong>(3)</strong> G<sub>DUT(dBi)</sub> = 10 log<sub>10</sub>|<span class="frac"><span>35</span><span>2</span></span>|<sup>2</sup> = 20 log<sub>10</sub>(17.5) &approx; <span class="ans-val">24.9 [dBi]</span>&nbsp;&nbsp;<span class="muted">（検算：22.72 + 2.14 = 24.86 &approx; 24.9）</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 課題5 -->
+    <!-- ===================================================== -->
+    <section id="kadai5" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 5</span>
+          <h2>アンテナの放射指向性（電力半値幅・ヌル点・FB値）（第7章）</h2>
+        </div>
+        <span class="badge">指向性解析</span>
+      </div>
+
+      <div class="q-box">
+        <strong>【問題】</strong> 線上アンテナの放射電界強度が <span class="math">E(&theta;) = &radic;1.5 cos(4&theta;) [V/m]</span> である場合、メインローブ方向を <span class="math">90&deg; (= &pi;/2)</span> として以下を解け。<br>
+        (1) 電力半値幅　　(2) 第1象限におけるヌル点　　(3) FB値（前後比）
+      </div>
+
+      <div class="ans-box">
+        <span class="ans-label">模範解答</span>
+        <div class="grid-auto">
+          <div>
+            <p><strong>(1) 電力半値幅（HPBW）：</strong>電力が最大値の <span class="math">1/2</span> &hArr; 電界強度が最大値 <span class="math">&radic;1.5</span> の <span class="math">1/&radic;2</span> となる <span class="math">&theta; = &pi;/2 &plusmn; &Delta;&theta;</span> を求める。</p>
+            <div class="math-block math">
+              <span>E(<span class="frac"><span>&pi;</span><span>2</span></span> &plusmn; &Delta;&theta;) = &radic;1.5 cos(2&pi; &plusmn; 4&Delta;&theta;) = &radic;1.5 cos(4&Delta;&theta;) = <span class="frac"><span>&radic;1.5</span><span>&radic;2</span></span></span>
+            </div>
+            <div class="math-block math">
+              <span>cos(4&Delta;&theta;) = <span class="frac"><span>1</span><span>&radic;2</span></span> &rArr; 4&Delta;&theta; = <span class="frac"><span>&pi;</span><span>4</span></span> &rArr; &Delta;&theta; = <span class="frac"><span>&pi;</span><span>16</span></span> &rArr; HPBW = 2&Delta;&theta; = <span class="frac"><span>&pi;</span><span>8</span></span> = <span class="ans-val">22.5&deg;</span></span>
+            </div>
+
+            <p style="margin-top:6px;"><strong>(2) 第1象限（<span class="math">0 &le; &theta; &le; &pi;/2</span>）におけるヌル点：</strong><span class="math">E(&theta;) = &radic;1.5 cos(4&theta;) = 0</span>（<span class="math">0 &le; 4&theta; &le; 2&pi;</span>）を解く。</p>
+            <div class="math-block math">
+              <span>4&theta; = <span class="frac"><span>&pi;</span><span>2</span></span>, <span class="frac"><span>3&pi;</span><span>2</span></span> &rArr; &theta; = <span class="ans-val"><span class="frac"><span>&pi;</span><span>8</span></span> (22.5&deg;),&nbsp;&nbsp;<span class="frac"><span>3&pi;</span><span>8</span></span> (67.5&deg;)</span></span>
+            </div>
+
+            <p style="margin-top:6px;"><strong>(3) FB値（前後比）：</strong>前方 <span class="math">&theta;<sub>F</sub> = &pi;/2</span> と後方 <span class="math">&theta;<sub>B</sub> = 3&pi;/2</span> の電力比を求める。</p>
+            <div class="math-block math">
+              <span>E<sub>F</sub> = &radic;1.5 cos(2&pi;) = &radic;1.5,&nbsp;&nbsp;E<sub>B</sub> = &radic;1.5 cos(6&pi;) = &radic;1.5</span>
+            </div>
+            <div class="math-block math">
+              <span>FB = |<span class="frac"><span>E<sub>F</sub></span><span>E<sub>B</sub></span></span>|<sup>2</sup> = <span class="ans-val">1</span>&nbsp;&nbsp;（dB表示：<span class="ans-val">10 log<sub>10</sub>(1) = 0 dB</span>）</span>
+            </div>
+          </div>
+
+          <!-- 極座標パターン SVG -->
+          <div class="svg-box">
+            <svg viewBox="0 0 240 215" width="225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E(θ)=√1.5 cos(4θ) の放射指向性極座標パターン">
+              <!-- 軸・基準線（天頂角 θ=0 が上、θ=π/2 が右、θ=3π/2 が左） -->
+              <line x1="120" y1="18" x2="120" y2="195" stroke="#94a3b8" stroke-width="1"/>
+              <line x1="20" y1="108" x2="220" y2="108" stroke="#94a3b8" stroke-width="1"/>
+              <!-- ヌル線（π/8=22.5°, 3π/8=67.5°） -->
+              <line x1="120" y1="108" x2="152" y2="30" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="120" y1="108" x2="198" y2="76" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="120" y1="108" x2="180" y2="48" stroke="#e2e8f0" stroke-width="1"/>
+
+              <!-- ローブ描画（|cos4θ| の主要ローブ） -->
+              <!-- 右メインローブ θ=π/2 (赤) -->
+              <path d="M 120 108 C 148 92, 198 94, 198 108 C 198 122, 148 124, 120 108 Z" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2"/>
+              <!-- 左バックローブ θ=3π/2 (青) -->
+              <path d="M 120 108 C 92 92, 42 94, 42 108 C 42 122, 92 124, 120 108 Z" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2"/>
+              <!-- 上ローブ θ=0 -->
+              <path d="M 120 108 C 106 82, 108 36, 120 36 C 132 36, 134 82, 120 108 Z" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.4"/>
+              <!-- 第1象限斜めローブ θ=π/4 -->
+              <path d="M 120 108 C 134 78, 162 54, 172 64 C 182 74, 150 96, 120 108 Z" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.4"/>
+
+              <g font-family="sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">
+                <text x="112" y="13">θ=0</text>
+                <text x="148" y="25" fill="#64748b">π/8 (ヌル)</text>
+                <text x="176" y="47" fill="#dc2626">π/4</text>
+                <text x="195" y="72" fill="#64748b">3π/8 (ヌル)</text>
+                <text x="190" y="128" fill="#dc2626">θ=π/2</text>
+                <text x="182" y="140" fill="#dc2626" font-size="8.5">(前方メイン)</text>
+                <text x="12" y="128" fill="#2563eb">θ=3π/2</text>
+                <text x="14" y="140" fill="#2563eb" font-size="8.5">(後方)</text>
+                <text x="48" y="208" fill="#475569" font-size="8.8">極座標パターン（対称→FB=1）</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 課題6 -->
+    <!-- ===================================================== -->
+    <section id="kadai6" class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">課題 6</span>
+          <h2>フェーズドアレイ用デジタル移相器の設計（第7章・20点問題）</h2>
+        </div>
+        <span class="badge badge-success">最重要・区間定義図付き</span>
+      </div>
+
+      <div class="q-box">
+        <strong>【問題】</strong> フェーズドアレイアンテナに利用されるデジタル移相器を表1のような真理値で動作させたい。この移相器を実効比誘電率 <span class="math">&varepsilon;<sub>eff</sub> = 4</span> のプリント伝送線路で設計せよ。ただし周波数は <span class="math">f = 10 GHz</span> とする。（20点）
+      </div>
+
+      <div class="ans-box">
+        <span class="ans-label">模範解答（変数定義＋完全途中式）</span>
+        <div class="grid-auto" style="margin-bottom:7px;">
+          <!-- ラダー型移相器 SVG（l1〜l4定義明記！） -->
+          <div class="svg-box">
+            <svg viewBox="0 0 295 148" width="280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="デジタル移相器の回路図と線路区間長 l1〜l4 の定義">
+              <!-- IN / OUT 縦線路 -->
+              <line x1="68" y1="22" x2="68" y2="136" stroke="#1e293b" stroke-width="2.2"/>
+              <line x1="158" y1="22" x2="158" y2="136" stroke="#1e293b" stroke-width="2.2"/>
+              <circle cx="68" cy="22" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="158" cy="22" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+
+              <!-- D1〜D4 横枝とダイオード記号 -->
+              <g stroke="#1e293b" stroke-width="1.8">
+                <line x1="68" y1="48" x2="158" y2="48"/>
+                <polygon points="103,41 103,55 119,48" fill="#1e293b"/>
+                <line x1="120" y1="41" x2="120" y2="55" stroke-width="2.2"/>
+
+                <line x1="68" y1="74" x2="158" y2="74"/>
+                <polygon points="103,67 103,81 119,74" fill="#1e293b"/>
+                <line x1="120" y1="67" x2="120" y2="81" stroke-width="2.2"/>
+
+                <line x1="68" y1="100" x2="158" y2="100"/>
+                <polygon points="103,93 103,107 119,100" fill="#1e293b"/>
+                <line x1="120" y1="93" x2="120" y2="107" stroke-width="2.2"/>
+
+                <line x1="68" y1="126" x2="158" y2="126"/>
+                <polygon points="103,119 103,133 119,126" fill="#1e293b"/>
+                <line x1="120" y1="119" x2="120" y2="133" stroke-width="2.2"/>
+              </g>
+
+              <!-- 区間長 l1〜l4 の寸法線（右側） -->
+              <g stroke="#2563eb" stroke-width="1.2">
+                <line x1="176" y1="22" x2="196" y2="22" stroke-dasharray="2 2"/>
+                <line x1="176" y1="48" x2="196" y2="48" stroke-dasharray="2 2"/>
+                <line x1="176" y1="74" x2="196" y2="74" stroke-dasharray="2 2"/>
+                <line x1="176" y1="100" x2="196" y2="100" stroke-dasharray="2 2"/>
+                <line x1="176" y1="126" x2="196" y2="126" stroke-dasharray="2 2"/>
+                <line x1="190" y1="22" x2="190" y2="126"/>
+              </g>
+
+              <g font-family="sans-serif" font-size="10.5" font-weight="700">
+                <text x="59" y="13" fill="#1e293b">IN</text>
+                <text x="145" y="13" fill="#1e293b">OUT</text>
+                <text x="36" y="52" fill="#1e293b">D1</text>
+                <text x="36" y="78" fill="#1e293b">D2</text>
+                <text x="36" y="104" fill="#1e293b">D3</text>
+                <text x="36" y="130" fill="#1e293b">D4</text>
+                <text x="200" y="39" fill="#2563eb">l1（IN〜D1）</text>
+                <text x="200" y="65" fill="#2563eb">l2（D1〜D2）</text>
+                <text x="200" y="91" fill="#2563eb">l3（D2〜D3）</text>
+                <text x="200" y="117" fill="#2563eb">l4（D3〜D4）</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 表1 真理値表 -->
+          <div>
+            <p class="muted" style="margin-bottom:4px; font-weight:700;">表1　動作真理値表</p>
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">ダイオード</th>
+                  <th class="center" colspan="4">ON / OFF</th>
+                  <th class="center">移相差</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="center"><strong>D1</strong></td><td class="center">ON</td><td class="center">OFF</td><td class="center">OFF</td><td class="center">OFF</td><td class="center math">&pi;/8</td></tr>
+                <tr><td class="center"><strong>D2</strong></td><td class="center">OFF</td><td class="center">ON</td><td class="center">OFF</td><td class="center">OFF</td><td class="center math">&pi;/4</td></tr>
+                <tr><td class="center"><strong>D3</strong></td><td class="center">OFF</td><td class="center">OFF</td><td class="center">ON</td><td class="center">OFF</td><td class="center math">3&pi;/8</td></tr>
+                <tr><td class="center"><strong>D4</strong></td><td class="center">OFF</td><td class="center">OFF</td><td class="center">OFF</td><td class="center">ON</td><td class="center math">&pi;/2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p><strong>1. 線路波長 <span class="math">&lambda;<sub>g</sub></span> と位相定数 <span class="math">&beta;</span>：</strong></p>
+        <div class="math-block math">
+          <span>&lambda;<sub>0</sub> = <span class="frac"><span>c<sub>0</sub></span><span>f</span></span> = <span class="frac"><span>3 &times; 10<sup>8</sup></span><span>10 &times; 10<sup>9</sup></span></span> = 30 [mm],&nbsp;&nbsp;&lambda;<sub>g</sub> = <span class="frac"><span>&lambda;<sub>0</sub></span><span><span class="sqrt">&radic;<span class="sqrt-body">&varepsilon;<sub>eff</sub></span></span></span></span> = <span class="frac"><span>30</span><span><span class="sqrt">&radic;<span class="sqrt-body">4</span></span></span></span> = 15 [mm],&nbsp;&nbsp;&beta; = <span class="frac"><span>2&pi;</span><span>&lambda;<sub>g</sub></span></span></span>
+        </div>
+
+        <p style="margin-top:5px;"><strong>2. 各区間長 <span class="math">l<sub>1</sub>〜l<sub>4</sub></span>（図定義）の設計：</strong>信号はIN側を下り、ONのダイオードを経てOUT側へ戻るため<strong>往復距離 <span class="math">2L</span></strong> を伝搬する。</p>
+        <div class="math-block math">
+          <span>D1 ON：&beta;(2l<sub>1</sub>) = <span class="frac"><span>4&pi;l<sub>1</sub></span><span>&lambda;<sub>g</sub></span></span> = <span class="frac"><span>&pi;</span><span>8</span></span> &rArr; l<sub>1</sub> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span></span>
+        </div>
+        <div class="math-block math">
+          <span>D2 ON：<span class="frac"><span>4&pi;</span><span>&lambda;<sub>g</sub></span></span>(l<sub>1</sub> + l<sub>2</sub>) = <span class="frac"><span>&pi;</span><span>4</span></span> &rArr; l<sub>1</sub> + l<sub>2</sub> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>16</span></span> &rArr; l<sub>2</sub> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>16</span></span> &minus; <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span></span>
+        </div>
+        <div class="math-block math">
+          <span>D3 ON：<span class="frac"><span>4&pi;</span><span>&lambda;<sub>g</sub></span></span>(l<sub>1</sub> + l<sub>2</sub> + l<sub>3</sub>) = <span class="frac"><span>3&pi;</span><span>8</span></span> &rArr; l<sub>3</sub> = <span class="frac"><span>3&lambda;<sub>g</sub></span><span>32</span></span> &minus; <span class="frac"><span>2&lambda;<sub>g</sub></span><span>32</span></span> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span>,&nbsp;&nbsp;D4 ON：同様に l<sub>4</sub> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>8</span></span> &minus; <span class="frac"><span>3&lambda;<sub>g</sub></span><span>32</span></span> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span></span>
+        </div>
+
+        <p style="margin-top:5px;"><strong>3. 数値結果：</strong></p>
+        <div class="math-block math">
+          <span>l<sub>1</sub> = l<sub>2</sub> = l<sub>3</sub> = l<sub>4</sub> = <span class="frac"><span>&lambda;<sub>g</sub></span><span>32</span></span> = <span class="frac"><span>15 [mm]</span><span>32</span></span> = 0.46875 [mm] &approx; <span class="ans-val">0.469 [mm]</span></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
