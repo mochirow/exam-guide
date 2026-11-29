@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第二外国語（中国語） 試験対策ガイド</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #d8e0ea;
+      --divider: #e6ecf2;
+      --text: #1e293b;
+      --muted: #526071;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --error: #dc2626;
+      --error-soft: #fef2f2;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .zh {
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Yu Gothic UI", sans-serif;
+      font-size: 1.06em;
+      letter-spacing: 0.02em;
+    }
+
+    .py {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--primary);
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+
+    body.hide-pinyin .py-toggleable {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ヘッダー */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .badge-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .badge-success {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .badge-teal {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .badge-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-soft);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* ボタン・ツールバー */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .back-link {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-active {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .speak-btn:active { transform: scale(0.94); }
+
+    /* タブ */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* セクション見出し */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* レイアウト補助 */
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .panel {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+    }
+
+    .callout-warn {
+      background: var(--warning-soft);
+      border-color: #fde68a;
+      border-left: 4px solid var(--warning);
+    }
+
+    .callout-success {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      border-left: 4px solid var(--success);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    ul, ol { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+
+    /* テーブル */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: var(--subtle);
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tr.priority-row { background: #f8fbff; }
+
+    .pos-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* 赤シート暗記マスク */
+    .mask {
+      display: inline-block;
+      border-radius: 5px;
+      padding: 1px 6px;
+      transition: all 0.15s ease;
+    }
+
+    body.red-sheet .mask:not(.revealed),
+    .mask.force-hide:not(.revealed) {
+      background: #fee2e2;
+      color: transparent !important;
+      border: 1px dashed #ef4444;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.red-sheet .mask:not(.revealed) *,
+    .mask.force-hide:not(.revealed) * {
+      color: transparent !important;
+    }
+
+    body.red-sheet .mask.revealed,
+    .mask.force-hide.revealed {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      cursor: pointer;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-bottom: 2px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 4px 4px 0 0;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .blank-slot.hidden-blank {
+      color: transparent;
+      background: #e2e8f0;
+      border-bottom-color: var(--muted);
+      user-select: none;
+    }
+
+    /* 会話・閲読カード */
+    .lesson-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .lesson-header {
+      background: var(--subtle);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dialogue-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 9px;
+    }
+
+    .speaker {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .speaker.alt {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    .line-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .line-zh {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .line-py {
+      font-size: 12px;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .line-ja {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .vocab-notes {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-chip {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+    }
+
+    /* 文法ポイントカード */
+    .formula-box {
+      background: var(--card);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .example-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    /* クイズ・ドリルUI */
+    .quiz-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .quiz-q {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .opt-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .feedback.ng { background: var(--error-soft); color: var(--error); border: 1px solid #fecaca; }
+
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .fc-answer {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+    }
+
+    .hidden { display: none !important; }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input { accent-color: var(--primary); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 14px 10px 44px; }
+      .card { padding: 15px; }
+      h1 { font-size: 19px; }
+      th, td { padding: 8px 8px; font-size: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11px; }
+      .container { max-width: 100%; padding: 0; gap: 12px; }
+      .card { box-shadow: none; break-inside: avoid; padding: 14px; border-color: #cbd5e1; }
+      .no-print, .tabs, .sub-tabs, .speak-btn, .toolbar, .quiz-box { display: none !important; }
+      section.tab-section { display: block !important; }
+      .mask { background: transparent !important; color: var(--text) !important; border: none !important; }
+      .mask * { color: inherit !important; }
+      .blank-slot.hidden-blank { color: var(--primary) !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header class="card">
+      <div class="header">
+        <div>
+          <div class="badge-row">
+            <span class="badge">第二外国語（中国語）</span>
+            <span class="badge badge-warn">全100点（リスニング25＋筆記75）</span>
+            <span class="badge badge-teal">第11課〜第16課</span>
+          </div>
+          <h1>中国語 中間試験対策ガイド</h1>
+          <p class="muted" style="margin-top:4px;">出題構成に完全対応した単語暗記・音声リスニング演習・中日訳・文法ポイント・本番予想ドリル</p>
+        </div>
+        <div class="toolbar no-print">
+          <a href="index.html" class="btn back-link">← 科目一覧に戻る</a>
+          <button type="button" class="btn" id="btnRedSheet" onclick="toggleRedSheet()">🟥 赤シート: OFF</button>
+          <button type="button" class="btn" id="btnPinyin" onclick="togglePinyin()">🔤 ピンイン: 表示</button>
+          <button type="button" class="btn" id="btnRate" onclick="toggleSpeechRate()">🔊 速度: 0.85x</button>
+          <button type="button" class="btn" onclick="window.print()">🖨️ 印刷 / PDF</button>
+        </div>
+      </div>
+
+      <!-- 試験範囲・配点サマリー -->
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>区分</th>
+              <th>大問・形式</th>
+              <th>配点</th>
+              <th>出題範囲</th>
+              <th>攻略の最重要ポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="priority-row">
+              <td><span class="badge badge-teal">リスニング</span></td>
+              <td><strong>1. 正しいピンイン3択</strong></td>
+              <td>2点×5＝<strong>10点</strong></td>
+              <td><strong>第11課</strong> 語句・補充語句（P.57）</td>
+              <td>全15語の声調・そり舌音・軽声（<code>xiānsheng</code> / <code>shāngliang</code>）を識別</td>
+            </tr>
+            <tr class="priority-row">
+              <td><span class="badge badge-teal">リスニング</span></td>
+              <td><strong>2. 漢字・ピンイン・意味 書き取り</strong></td>
+              <td>3点×5＝<strong>15点</strong></td>
+              <td><strong>第11課</strong> 語句・補充語句（P.57）</td>
+              <td><strong>漢字2〜3文字の語句のみ（全8語！）</strong>から5問出題。3文字は <code>人民币</code> のみ！</td>
+            </tr>
+            <tr>
+              <td><span class="badge">筆記</span></td>
+              <td><strong>3. 中国語 → 日本語訳</strong></td>
+              <td>3点×10＝<strong>30点</strong></td>
+              <td><strong>第12課〜第16課</strong>（各課2題）</td>
+              <td>各課「<strong>会話 1題 ＋ 閲読コーナー 1題</strong>」の完全固定構成</td>
+            </tr>
+            <tr>
+              <td><span class="badge">筆記</span></td>
+              <td><strong>4. 適語補充</strong></td>
+              <td>2点×10＝<strong>20点</strong></td>
+              <td><strong>第12課〜第16課</strong>（各課2題）</td>
+              <td>各課「<strong>ポイント</strong>」の文法キーワード（<code>过 / 还是 / 给 / 会 / 懂 / 完</code> 等）</td>
+            </tr>
+            <tr>
+              <td><span class="badge">筆記</span></td>
+              <td><strong>5. 日本語 → 中国語訳</strong></td>
+              <td>5点×5＝<strong>25点</strong></td>
+              <td><strong>第12課〜第16課</strong>（各課1題）</td>
+              <td>各課「<strong>ポイント</strong>」の基本文型。語順・否定詞（<code>不/没</code>）・<code>了</code> の有無で失点防止</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </header>
+
+    <!-- メインタブ -->
+    <nav class="tabs no-print" role="tablist" aria-label="学習セクション切替">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="all" onclick="switchTab('all')">すべて表示</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-listen" onclick="switchTab('sec-listen')">大問1・2 リスニング（11課）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-read" onclick="switchTab('sec-read')">大問3 中日訳（12〜16課）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-grammar" onclick="switchTab('sec-grammar')">大問4・5 ポイント解説（12〜16課）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-drill" onclick="switchTab('sec-drill')">本番予想ミニテスト</button>
+    </nav>
+
+    <!-- =========================================================
+         セクション1：大問1・2 リスニング対策（第11課 語句・補充語句）
+         ========================================================= -->
+    <section class="card tab-section" id="sec-listen">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">1</span>
+          <div>
+            <h2>大問1・2 リスニング完全対策（第11課 語句・補充語句 P.57）</h2>
+            <p class="muted">計25点（ピンイン3択 10点 ＋ 漢字・ピンイン・意味の書き取り 15点）</p>
+          </div>
+        </div>
+        <span class="badge badge-error">最重要・コスパ最強25点</span>
+      </div>
+
+      <div class="callout callout-warn" style="margin-bottom:16px;">
+        <div class="callout-title">🎯 大問2（15点）は実質「たった8語」から5問出題！</div>
+        <ul>
+          <li>第11課の語句（11語）＋補充語句（4語）＝<strong>全15語</strong>のうち、出題条件「<strong>漢字2つ及び3つのもの</strong>」に当てはまるのは<strong>下の★印8語だけ</strong>です。</li>
+          <li>漢字3文字は <strong><span class="zh">人民币</span>（rénmínbì：人民元）</strong> の1語のみ！最優先で簡体字の「币」と声調（2・2・4声）を完璧にしましょう。</li>
+          <li><strong>離合詞</strong>は <code>//</code> が入る2語（<span class="zh">换钱</span> <code>huàn//qián</code>、<span class="zh">留学</span> <code>liú//xué</code>）。<strong>軽声</strong>になる2語（<span class="zh">先生</span> <code>xiānsheng</code>、<span class="zh">商量</span> <code>shāngliang</code>）は後ろに声調記号を付けないよう要注意！</li>
+        </ul>
+      </div>
+
+      <!-- フィルタ＆暗記マスクコントロール -->
+      <div class="toolbar no-print" style="margin-bottom:12px; justify-content:space-between;">
+        <div class="sub-tabs" style="margin-bottom:0;" id="vocabFilters">
+          <button type="button" class="pill-btn active" onclick="filterVocab('all', this)">すべて（15語）</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('write', this)">★大問2対象：2〜3文字（8語）</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('one', this)">大問1のみ：1文字（7語）</button>
+        </div>
+        <div class="toolbar">
+          <span class="muted" style="font-size:12px;">列マスク：</span>
+          <button type="button" class="btn btn-sm" id="maskZhBtn" onclick="toggleColMask('zh')">漢字を隠す</button>
+          <button type="button" class="btn btn-sm" id="maskPyBtn" onclick="toggleColMask('py')">ピンインを隠す</button>
+          <button type="button" class="btn btn-sm" id="maskJaBtn" onclick="toggleColMask('ja')">意味を隠す</button>
+          <button type="button" class="btn btn-sm" onclick="clearColMasks()">解除</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="vocabTable">
+          <thead>
+            <tr>
+              <th style="width:42px;">音声</th>
+              <th>区分</th>
+              <th>漢字（簡体字）</th>
+              <th>ピンイン</th>
+              <th>品詞</th>
+              <th>意味</th>
+              <th>暗記メモ・ひっかけ注意</th>
+            </tr>
+          </thead>
+          <tbody id="vocabTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 大問1・大問2 音声＆暗記ミニドリル -->
+      <div class="grid-2 no-print" style="margin-top:18px;">
+        <!-- 大問1 ピンイン3択ドリル -->
+        <div class="quiz-box">
+          <div class="sec-head" style="margin-bottom:10px; padding-bottom:8px;">
+            <h3>🎧 大問1形式：ピンイン3択ドリル</h3>
+            <span class="badge" id="p1Counter">1 / 15</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">音声を聴いて（または漢字を見て）正しいピンインを選びましょう。</p>
+          <div class="quiz-q" id="p1Card"></div>
+          <div class="toolbar" style="justify-content:space-between;">
+            <button type="button" class="btn btn-sm" onclick="initP1Drill(true)">🔀 シャッフル再開</button>
+            <div class="toolbar">
+              <span class="muted" id="p1ScoreText" style="font-size:12px;">正解: 0</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="nextP1()">次の問題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 大問2 書き取りフラッシュカード -->
+        <div class="quiz-box">
+          <div class="sec-head" style="margin-bottom:10px; padding-bottom:8px;">
+            <h3>✍️ 大問2形式：8語 書き取りテスト</h3>
+            <span class="badge badge-warn" id="p2Counter">1 / 8</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">音声を聴いて紙に「漢字・ピンイン・意味」を書いてから答え合わせしましょう。</p>
+          <div class="flashcard" id="p2Card"></div>
+          <div class="toolbar" style="justify-content:space-between; margin-top:10px;">
+            <button type="button" class="btn btn-sm" onclick="initP2Drill(true)">🔀 順番シャッフル</button>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm" onclick="prevP2()">← 前へ</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="nextP2()">次へ →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         セクション2：大問3 中日訳 完全対策（第12課〜第16課 会話・閲読）
+         ========================================================= -->
+    <section class="card tab-section" id="sec-read">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">2</span>
+          <div>
+            <h2>大問3 中国語 → 日本語訳 完全対策（第12課〜第16課）</h2>
+            <p class="muted">計30点（3点×10問：各課から「会話 1題」＋「閲読コーナー 1題」）</p>
+          </div>
+        </div>
+        <span class="badge">赤シートで日本語訳を隠して練習</span>
+      </div>
+
+      <div class="callout" style="margin-bottom:14px;">
+        <div class="callout-title">📖 攻略法</div>
+        <p>上の<strong>「🟥 赤シート」ボタンをON</strong>にすると、すべての日本語訳が赤枠で隠れます。中国語だけを見て口頭で訳し、枠をタップして正解を確認しましょう。特に<strong>閲読コーナーの注釈語</strong>（<code>劝 / 耽误 / 赶写 / 必须 / 提交 / 约好 / 调休 / 答应 / ～极了</code> など）は直訳で差がつきます。</p>
+      </div>
+
+      <div class="sub-tabs no-print" id="readLessonTabs">
+        <button type="button" class="pill-btn active" onclick="filterLesson('read', 'all', this)">全課（12〜16課）</button>
+        <button type="button" class="pill-btn" onclick="filterLesson('read', '12', this)">第12課 感冒</button>
+        <button type="button" class="pill-btn" onclick="filterLesson('read', '13', this)">第13課 困了</button>
+        <button type="button" class="pill-btn" onclick="filterLesson('read', '14', this)">第14課 长城</button>
+        <button type="button" class="pill-btn" onclick="filterLesson('read', '15', this)">第15課 生日</button>
+        <button type="button" class="pill-btn" onclick="filterLesson('read', '16', this)">第16課 做菜</button>
+      </div>
+
+      <div class="stack" id="readLessonsContainer"></div>
+    </section>
+
+    <!-- =========================================================
+         セクション3：大問4・5 ポイント徹底網羅（第12課〜第16課）
+         ========================================================= -->
+    <section class="card tab-section" id="sec-grammar">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">3</span>
+          <div>
+            <h2>大問4（適語補充）・大問5（日中訳）ポイント完全まとめ</h2>
+            <p class="muted">計45点（適語補充 2点×10＝20点 ＋ 日中訳 5点×5＝25点／12〜16課のポイントより出題）</p>
+          </div>
+        </div>
+        <span class="badge badge-success">配点45%の核心パート</span>
+      </div>
+
+      <!-- 減点回避チェックリスト -->
+      <div class="callout callout-warn" style="margin-bottom:16px;">
+        <div class="callout-title">⚠️ 日中訳・適語補充で絶対に落としてはいけない「6大ミス防止ルール」</div>
+        <ol>
+          <li><strong>否定詞の使い分け（<code>不</code> vs <code>没</code>）</strong>：
+            経験 <code>～过</code>（14課）と 結果補語（15課：<code>看懂 / 写完</code>）の否定は必ず <strong><code>没（有）</code></strong>（しかも結果補語否定では文末の <code>了</code> を消す！）。助動詞 <code>想</code>・<code>会</code>（16課）や介詞 <code>给</code>（16課）の否定は <strong><code>不</code></strong> を前に置く。
+          </li>
+          <li><strong>選択疑問文 <code>还是</code>（14課）には文末の <code>吗</code> を絶対に付けない！</strong>（× <code>今天去，还是明天去吗？</code> → ○ <code>今天去，还是明天去？</code>）</li>
+          <li><strong>時刻の「2時」（13課）は <code>二点</code> ではなく <code>两点</code></strong>（<code>两点（零）五分</code>）。「〜分前」は <code>差 ＋ 分 ＋ 時</code>（例：6:50 ＝ <code>差十分七点</code>）。</li>
+          <li><strong>時量補語（13課）の語順</strong>：<code>動詞 ＋ 時量補語（＋ 目的語）</code>。時点を表わす <code>每天</code> は主語の前かすぐ後（例：<code>他每天睡七个小时</code> / <code>我学习了一个小时英语</code>）。</li>
+          <li><strong>年の読み方（15課）は1桁ずつ</strong>（例：2025年＝<code>二〇二五年</code>）、日の口語は <code>号</code>。</li>
+          <li><strong>介詞 <code>给</code> の位置（16課）</strong>：日本語と語順が同じ「<code>主語 ＋ (不) ＋ 给 ＋ 人 ＋ 動詞</code>」（例：<code>妈妈不给我做中国菜</code>）。</li>
+        </ol>
+      </div>
+
+      <div class="toolbar no-print" style="margin-bottom:12px; justify-content:space-between;">
+        <div class="sub-tabs" style="margin-bottom:0;" id="grammarLessonTabs">
+          <button type="button" class="pill-btn active" onclick="filterLesson('grammar', 'all', this)">全課（12〜16課＋11課参考）</button>
+          <button type="button" class="pill-btn" onclick="filterLesson('grammar', '12', this)">第12課</button>
+          <button type="button" class="pill-btn" onclick="filterLesson('grammar', '13', this)">第13課</button>
+          <button type="button" class="pill-btn" onclick="filterLesson('grammar', '14', this)">第14課</button>
+          <button type="button" class="pill-btn" onclick="filterLesson('grammar', '15', this)">第15課</button>
+          <button type="button" class="pill-btn" onclick="filterLesson('grammar', '16', this)">第16課</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnToggleBlanks" onclick="toggleAllBlanks()">🔲 空欄をすべて隠す</button>
+      </div>
+
+      <div class="stack" id="grammarContainer"></div>
+    </section>
+
+    <!-- =========================================================
+         セクション4：本番形式 予想ミニテスト（大問4・大問5）
+         ========================================================= -->
+    <section class="card tab-section" id="sec-drill">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">4</span>
+          <div>
+            <h2>本番形式 予想ミニテスト（大問4 適語補充・大問5 日中訳）</h2>
+            <p class="muted">第12課〜第16課のポイント＆トレーニングから出題傾向に合わせて作成</p>
+          </div>
+        </div>
+        <span class="badge badge-primary">繰り返し演習対応</span>
+      </div>
+
+      <!-- 大問4 適語補充テスト -->
+      <div class="quiz-box" style="margin-bottom:18px;">
+        <div class="sec-head" style="margin-bottom:10px; padding-bottom:8px;">
+          <h3>🧩 大問4 予想テスト：適語補充（12〜16課 各2問＝計10問／20点分）</h3>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm btn-primary" onclick="renderFillTest('exam')">本番10問セット</button>
+            <button type="button" class="btn btn-sm" onclick="renderFillTest('all')">全20問モード</button>
+          </div>
+        </div>
+        <div class="score-banner">
+          <span id="fillScoreBanner">解答済み: 0 / 10 問（正解: 0 問 ／ 0 点）</span>
+          <button type="button" class="btn btn-sm" onclick="renderFillTest(currentFillMode)">🔄 リセット</button>
+        </div>
+        <div class="stack" id="fillTestContainer"></div>
+      </div>
+
+      <!-- 大問5 日中訳テスト -->
+      <div class="quiz-box">
+        <div class="sec-head" style="margin-bottom:10px; padding-bottom:8px;">
+          <h3>✏️ 大問5 予想テスト：日本語 → 中国語訳（12〜16課 ポイント＆トレーニング厳選15問）</h3>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm btn-primary" onclick="renderTransTest('exam')">本番5問（各課1問）</button>
+            <button type="button" class="btn btn-sm" onclick="renderTransTest('all')">全15問モード</button>
+          </div>
+        </div>
+        <div class="score-banner">
+          <span id="transProgressBanner">マスター済み: 0 問</span>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm" onclick="toggleAllTransAnswers(true)">すべて解答表示</button>
+            <button type="button" class="btn btn-sm" onclick="toggleAllTransAnswers(false)">すべて隠す</button>
+          </div>
+        </div>
+        <div class="stack" id="transTestContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      中国語 中間試験対策ガイド ／ 音声再生はブラウザの中国語合成音声（zh-CN）を使用します
+    </footer>
+
+  </div>
+
+  <script>
+    /* =========================================================
+       データ定義（教科書 第11課〜第16課 正確抽出）
+       ========================================================= */
+
+    // 第11課 語句11語＋補充語句4語（P.57）
+    const VOCAB_11 = [
+      { id: 1, type: "語句", zh: "换钱", py: "huàn//qián", pos: "動(離合)", ja: "両替する", len: 2, note: "★大問2最有力！離合詞（//）、4声＋2声", distractors: ["fāng//zhěn", "hàn//qiàng"] },
+      { id: 2, type: "語句", zh: "先生", py: "xiānsheng", pos: "名", ja: "～さん（男性に対する敬称）", len: 2, note: "★大問2対象。後ろの sheng は軽声（声調記号なし）！", distractors: ["xiānshēng", "xiánsheng"] },
+      { id: 3, type: "語句", zh: "想", py: "xiǎng", pos: "助", ja: "～したい、～したいと思う", len: 1, note: "第3声（∨）。助動詞としてよく使う", distractors: ["xiāng", "xiàng"] },
+      { id: 4, type: "語句", zh: "换", py: "huàn", pos: "動", ja: "換える、交換する", len: 1, note: "第4声（↘）。简体のつくりに注意", distractors: ["huán", "hàn"] },
+      { id: 5, type: "語句", zh: "人民币", py: "rénmínbì", pos: "名", ja: "人民元", len: 3, note: "★★唯一の3文字語句！大問2ほぼ確定級。「币」の字形＋2・2・4声", distractors: ["rénmǐnbì", "rěnmínbì"] },
+      { id: 6, type: "語句", zh: "比价", py: "bǐjià", pos: "名", ja: "為替相場、為替レート", len: 2, note: "★大問2対象。「价」の簡体字に注意（3声＋4声）", distractors: ["bìjià", "bǐjiǎ"] },
+      { id: 7, type: "語句", zh: "万", py: "wàn", pos: "数", ja: "万", len: 1, note: "第4声（↘）", distractors: ["wǎn", "wán"] },
+      { id: 8, type: "語句", zh: "日元", py: "rìyuán", pos: "名", ja: "日本円", len: 2, note: "★大問2対象。4声＋2声（yuán の a に2声）", distractors: ["rìyuǎn", "ríyuán"] },
+      { id: 9, type: "語句", zh: "百", py: "bǎi", pos: "数", ja: "百", len: 1, note: "第3声（∨）", distractors: ["bái", "bài"] },
+      { id: 10, type: "語句", zh: "千", py: "qiān", pos: "数", ja: "千", len: 1, note: "第1声（→）。钱(qián)と声調区別", distractors: ["qián", "qiǎn"] },
+      { id: 11, type: "語句", zh: "点", py: "diǎn", pos: "動", ja: "数える、調べる", len: 1, note: "第3声（∨）。点点(diǎndian)で「ちょっと数えて」", distractors: ["diàn", "tiǎn"] },
+      { id: 12, type: "補充語句", zh: "留学", py: "liú//xué", pos: "動(離合)", ja: "留学する", len: 2, note: "★大問2対象。離合詞（//）、2声＋2声（liúはuに声調！）", distractors: ["liǔ//xué", "lú//xué"] },
+      { id: 13, type: "補充語句", zh: "西餐", py: "xīcān", pos: "名", ja: "洋食", len: 2, note: "★大問2対象。1声＋1声（cānのつづり注意）", distractors: ["xǐcān", "xīchān"] },
+      { id: 14, type: "補充語句", zh: "尝", py: "cháng", pos: "動", ja: "味わう、味をみる", len: 1, note: "第2声（↗）。そり舌音 ch + ang", distractors: ["chǎng", "cáng"] },
+      { id: 15, type: "補充語句", zh: "商量", py: "shāngliang", pos: "動", ja: "相談する", len: 2, note: "★大問2対象。後ろの liang は軽声（声調記号なし）！", distractors: ["shāngliàng", "sāngliang"] }
+    ];
+
+    // 第12課〜第16課 会話＆閲読コーナー（大問3範囲）
+    const LESSONS_READ = [
+      {
+        num: "12",
+        title: "第12課 感冒（Gǎnmào）",
+        situation: "加藤さんは風邪をひいたようだ。",
+        dialogue: [
+          { sp: "陈翔", zh: "加藤，你怎么了？", py: "Jiāténg, nǐ zěnme le?", ja: "加藤さん、どうしましたか？" },
+          { sp: "加藤", zh: "我头疼，有点儿发烧。", py: "Wǒ tóuténg, yǒudiǎnr fāshāo.", ja: "頭が痛くて、少し熱があるんです。" },
+          { sp: "陈翔", zh: "那快去医院吧。", py: "Nà kuài qù yīyuàn ba.", ja: "それなら早く病院へ行きましょう。" },
+          { sp: "加藤", zh: "不要紧，好像感冒了。", py: "Bú yàojǐn, hǎoxiàng gǎnmào le.", ja: "大丈夫です、風邪をひいたみたいです。" },
+          { sp: "陈翔", zh: "你看，医院就在那儿。", py: "Nǐ kàn, yīyuàn jiù zài nàr.", ja: "ほら見て、病院はすぐそこにあります。" },
+          { sp: "加藤", zh: "很近啊。下了课去。", py: "Hěn jìn a. Xiàle kè qù.", ja: "とても近いですね。授業が終わってから行きます。" }
+        ],
+        reading: [
+          { zh: "加藤好像感冒了，她头疼，有点儿发烧。", py: "Jiāténg hǎoxiàng gǎnmào le, tā tóuténg, yǒudiǎnr fāshāo.", ja: "加藤さんは風邪をひいたようだ。彼女は頭が痛く、少し発熱がある。" },
+          { zh: "陈翔劝她快去医院。", py: "Chén Xiáng quàn tā kuài qù yīyuàn.", ja: "陳翔さんは彼女に早く病院へ行くように勧めた。" },
+          { zh: "医院就在学校附近，很方便。", py: "Yīyuàn jiù zài xuéxiào fùjìn, hěn fāngbiàn.", ja: "病院は学校のすぐ近くにあって、とても便利だ。" },
+          { zh: "加藤不想耽误上课，想下了课去医院。", py: "Jiāténg bù xiǎng dānwù shàngkè, xiǎng xiàle kè qù yīyuàn.", ja: "加藤さんは授業に出るのを遅らせたくないので、授業が終わってから病院へ行きたいと思っている。" }
+        ],
+        notes: [
+          "有点儿＝少し（マイナスイメージ）",
+          "不要紧＝大丈夫・かまわない",
+          "就＝すぐ",
+          "劝(quàn)＝勧める",
+          "附近(fùjìn)＝付近",
+          "方便(fāngbiàn)＝便利である",
+          "耽误(dānwù)＝遅らせる",
+          "上课＝授業に出る / 下了课＝授業が終わってから"
+        ]
+      },
+      {
+        num: "13",
+        title: "第13課 困了（Kùn le）",
+        situation: "自習室で。",
+        dialogue: [
+          { sp: "加藤", zh: "陈翔，你困了？", py: "Chén Xiáng, nǐ kùn le?", ja: "陳翔さん、眠いの？" },
+          { sp: "陈翔", zh: "很困。昨晚只睡了三个小时。", py: "Hěn kùn. Zuówǎn zhǐ shuìle sān ge xiǎoshí.", ja: "とても眠いです。昨晩は3時間しか寝ませんでした。" },
+          { sp: "加藤", zh: "为什么？你每天几点睡觉？", py: "Wèi shénme? Nǐ měi tiān jǐ diǎn shuìjiào?", ja: "どうして？あなたは毎日何時に寝るの？" },
+          { sp: "陈翔", zh: "我一般十二点睡觉。", py: "Wǒ yìbān shí'èr diǎn shuìjiào.", ja: "私は普通12時に寝ます。" },
+          { sp: "加藤", zh: "那昨晚怎么了？", py: "Nà zuówǎn zěnme le?", ja: "じゃあ昨晩はどうしたの？" },
+          { sp: "陈翔", zh: "我写论文了。", py: "Wǒ xiě lùnwén le.", ja: "論文を書いていました。" }
+        ],
+        reading: [
+          { zh: "加藤和陈翔一起在自习室里学习。", py: "Jiāténg hé Chén Xiáng yìqǐ zài zìxíshì li xuéxí.", ja: "加藤さんと陳翔さんは一緒に自習室の中で勉強している。" },
+          { zh: "陈翔困了，说昨晚只睡了三个小时。", py: "Chén Xiáng kùn le, shuō zuówǎn zhǐ shuìle sān ge xiǎoshí.", ja: "陳翔さんは眠くなり、昨晩は3時間しか寝なかったと言った。" },
+          { zh: "加藤问他为什么？", py: "Jiāténg wèn tā wèi shénme?", ja: "加藤さんは彼にどうしてかと尋ねた。" },
+          { zh: "他说因为赶写论文，今天必须提交。", py: "Tā shuō yīnwèi gǎn xiě lùnwén, jīntiān bìxū tíjiāo.", ja: "彼は、今日必ず提出しなければならない論文を急いで書いていたからだと言った。" }
+        ],
+        notes: [
+          "困(kùn)＝眠い・眠くなる",
+          "昨晚＝昨夜",
+          "只(zhǐ)＝～だけ・～しかない",
+          "一般(yìbān)＝普通（である）",
+          "自习室＝自習室",
+          "赶写(gǎn xiě)＝急いで書く",
+          "必须(bìxū)＝必ず～しなければならない",
+          "提交(tíjiāo)＝提出する"
+        ]
+      },
+      {
+        num: "14",
+        title: "第14課 长城（Chángchéng）",
+        situation: "陳翔さんと加藤さんは万里の長城に行こうとしている。",
+        dialogue: [
+          { sp: "陈翔", zh: "加藤，你去过长城吗？", py: "Jiāténg, nǐ qùguo Chángchéng ma?", ja: "加藤さん、万里の長城に行ったことがありますか？" },
+          { sp: "加藤", zh: "我还没去过。", py: "Wǒ hái méi qùguo.", ja: "私はまだ行ったことがありません。" },
+          { sp: "陈翔", zh: "那我带你去吧。", py: "Nà wǒ dài nǐ qù ba.", ja: "それなら私が連れて行ってあげましょう。" },
+          { sp: "加藤", zh: "真的？我太高兴了。", py: "Zhēn de? Wǒ tài gāoxìng le.", ja: "本当に？とても嬉しいです。" },
+          { sp: "陈翔", zh: "明天去，还是后天去？", py: "Míngtiān qù, háishi hòutiān qù?", ja: "明日行きますか、それともあさって行きますか？" },
+          { sp: "加藤", zh: "明天我有听力课，后天去好吗？", py: "Míngtiān wǒ yǒu tīnglì kè, hòutiān qù hǎo ma?", ja: "明日はリスニングの授業があるので、あさって行くのでいいですか？" }
+        ],
+        reading: [
+          { zh: "加藤还没有去过长城。", py: "Jiāténg hái méiyǒu qùguo Chángchéng.", ja: "加藤さんはまだ万里の長城に行ったことがない。" },
+          { zh: "陈翔想带她去。加藤非常高兴。", py: "Chén Xiáng xiǎng dài tā qù. Jiāténg fēicháng gāoxìng.", ja: "陳翔さんは彼女を連れて行きたいと思っている。加藤さんはとても嬉しい。" },
+          { zh: "明天加藤有听力课，所以他们约好后天去。", py: "Míngtiān Jiāténg yǒu tīnglì kè, suǒyǐ tāmen yuēhǎo hòutiān qù.", ja: "明日は加藤さんにリスニングの授業があるので、彼らはあさって行く約束をした。" },
+          { zh: "加藤说还想去泰山看日出。", py: "Jiāténg shuō hái xiǎng qù Tàishān kàn rìchū.", ja: "加藤さんは他にも泰山に行って日の出を見たいと言った。" }
+        ],
+        notes: [
+          "带(dài)＝連れて行く・率いる",
+          "还是(háishi)＝それとも",
+          "后天＝あさって",
+          "听力课＝リスニングの授業",
+          "所以(suǒyǐ)＝だから",
+          "约好(yuēhǎo)＝約束した",
+          "泰山(Tàishān)＝中国の有名な山",
+          "看日出＝日の出を見る"
+        ]
+      },
+      {
+        num: "15",
+        title: "第15課 生日（Shēngrì）",
+        situation: "陳翔さんは加藤さんに誕生日を聞いている。",
+        dialogue: [
+          { sp: "陈翔", zh: "你的生日几月几号？", py: "Nǐ de shēngrì jǐ yuè jǐ hào?", ja: "あなたの誕生日は何月何日ですか？" },
+          { sp: "加藤", zh: "五月一号。", py: "Wǔyuè yī hào.", ja: "5月1日です。" },
+          { sp: "陈翔", zh: "正好是五一节啊。", py: "Zhènghǎo shì Wǔ-Yījié a.", ja: "ちょうどメーデーですね。" },
+          { sp: "加藤", zh: "是啊。不过日本不放假。", py: "Shì a. Búguò Rìběn bú fàngjià.", ja: "そうですね。でも日本は休みになりません。" },
+          { sp: "陈翔", zh: "今年的五一节，你想怎么过？", py: "Jīnnián de Wǔ-Yījié, nǐ xiǎng zěnme guò?", ja: "今年のメーデーは、どのように過ごしたいですか？" },
+          { sp: "加藤", zh: "写完了小论文，我想去旅游。", py: "Xiěwánle xiǎolùnwén, wǒ xiǎng qù lǚyóu.", ja: "小論文を書き終えたら、私は旅行に行きたいです。" }
+        ],
+        reading: [
+          { zh: "加藤的生日正好是五一节。", py: "Jiāténg de shēngrì zhènghǎo shì Wǔ-Yījié.", ja: "加藤さんの誕生日はちょうどメーデーだ。" },
+          { zh: "这一天日本不放假。", py: "Zhè yì tiān Rìběn bú fàngjià.", ja: "この日は日本は休みにならない。" },
+          { zh: "在中国，五一节的法定假日只有一天。", py: "Zài Zhōngguó, Wǔ-Yījié de fǎdìng jiàrì zhǐ yǒu yì tiān.", ja: "中国では、メーデーの法定休日は1日しかない。" },
+          { zh: "不过现在调休，每年大约连休五天。", py: "Búguò xiànzài tiáoxiū, měi nián dàyuē liánxiū wǔ tiān.", ja: "ただし現在は仕事日と休日を調節して、毎年およそ5日間連休になる。" }
+        ],
+        notes: [
+          "正好(zhènghǎo)＝ちょうど",
+          "五一节＝メーデー（5月1日）",
+          "不过＝ただし、でも",
+          "放假(fàng//jià)＝休みになる",
+          "这一天＝この日",
+          "法定假日＝法定休日",
+          "调休(tiáoxiū)＝仕事日と休日を調節する",
+          "大约＝およそ / 连休＝連休する"
+        ]
+      },
+      {
+        num: "16",
+        title: "第16課 做菜（Zuò cài）",
+        situation: "陳翔さんは加藤さんにどんな料理ができるのかを尋ねている。",
+        dialogue: [
+          { sp: "陈翔", zh: "加藤，你会做什么菜？", py: "Jiāténg, nǐ huì zuò shénme cài?", ja: "加藤さん、あなたはどんな料理を作ることができますか？" },
+          { sp: "加藤", zh: "我会做咖喱饭。", py: "Wǒ huì zuò gālífàn.", ja: "私はカレーライスを作れます。" },
+          { sp: "陈翔", zh: "我最喜欢吃咖喱饭。", py: "Wǒ zuì xǐhuan chī gālífàn.", ja: "私はカレーライスを食べるのが最も好きです。" },
+          { sp: "加藤", zh: "是吗？那哪天我给你做吧。", py: "Shì ma? Nà nǎ tiān wǒ gěi nǐ zuò ba.", ja: "そうですか？じゃあいつかあなたに作ってあげましょう。" },
+          { sp: "陈翔", zh: "我不是做梦吧？拜托了。", py: "Wǒ bú shì zuòmèng ba? Bàituō le.", ja: "夢を見ているんじゃないですよね？お願いします。" },
+          { sp: "加藤", zh: "没问题。一言为定。", py: "Méi wèntí. Yì yán wéi dìng.", ja: "大丈夫ですよ。お約束します。" }
+        ],
+        reading: [
+          { zh: "陈翔问加藤会做什么菜？加藤说会做咖喱饭。", py: "Chén Xiáng wèn Jiāténg huì zuò shénme cài? Jiāténg shuō huì zuò gālífàn.", ja: "陳翔さんは加藤さんにどんな料理が作れるか尋ねた。加藤さんはカレーライスが作れると言った。" },
+          { zh: "这正好是陈翔最喜欢吃的料理。", py: "Zhè zhènghǎo shì Chén Xiáng zuì xǐhuan chī de liàolǐ.", ja: "これはちょうど、陳翔さんが食べるのが最も好きな料理だった。" },
+          { zh: "加藤答应哪天给他做。", py: "Jiāténg dāying nǎ tiān gěi tā zuò.", ja: "加藤さんはいつの日か彼に作ってあげると承知した。" },
+          { zh: "陈翔高兴极了，立刻说：“拜托了。”", py: "Chén Xiáng gāoxìng jí le, lìkè shuō: \"Bàituō le.\"", ja: "陳翔さんはすごく嬉しくなって、すぐに「お願いします」と言った。" }
+        ],
+        notes: [
+          "咖喱饭(gālífàn)＝カレーライス",
+          "哪天(nǎ tiān)＝いつか・いつの日か",
+          "做梦＝夢を見る",
+          "拜托了＝お願いします",
+          "一言为定＝一度約束したことは必ず実行する",
+          "答应(dāying)＝承知する",
+          "～极了＝すごく～である",
+          "立刻(lìkè)＝すぐに"
+        ]
+      }
+    ];
+
+    // 第12〜16課のポイント（＋11課参考）
+    const GRAMMAR_POINTS = [
+      {
+        lesson: "12",
+        title: "第12課 ポイント",
+        points: [
+          {
+            no: "Point 1",
+            name: "主述述語文「～は～が～だ」（象は鼻が長い）",
+            formula: "主語 ＋ 述語［小主語 ＋ 小述語］",
+            tip: "述語の部分がさらに「主語＋述語」の形になり、大主語の特徴・状態を描写する。名詞の間に「的」を入れない。",
+            examples: [
+              { pre: "妹妹 ", blank: "嗓子", post: " 疼。", zh: "妹妹嗓子疼。", py: "Mèimei sǎngzi téng.", ja: "妹はのどが痛い。" },
+              { pre: "我哥哥 ", blank: "个子", post: " 很高。", zh: "我哥哥个子很高。", py: "Wǒ gēge gèzi hěn gāo.", ja: "私の兄は背丈がとても高い。" }
+            ]
+          },
+          {
+            no: "Point 2",
+            name: "場所を表わす代名詞",
+            formula: "近称（ここ）：这儿 / 这里　｜　遠称（そこ・あそこ）：那儿 / 那里　｜　疑問（どこ）：哪儿 / 哪里",
+            tip: "「这/那/哪」の漢字の違い（特に疑問の「哪」には口へん！）と、「这里有〜（ここには〜がある）」「那儿是〜（あそこは〜だ）」の区別。",
+            examples: [
+              { pre: "", blank: "这里", post: " 有休息室。", zh: "这里有休息室。", py: "Zhèlǐ yǒu xiūxishì.", ja: "ここには休憩室があります。" },
+              { pre: "", blank: "那儿", post: " 是学校的礼堂。", zh: "那儿是学校的礼堂。", py: "Nàr shì xuéxiào de lǐtáng.", ja: "あそこは学校の講堂（ホール）です。" }
+            ]
+          }
+        ],
+        extraVocab: "補充語句：嗓子(sǎngzi：のど) / 个子(gèzi：背丈) / 休息室(xiūxishì：休憩室) / 礼堂(lǐtáng：講堂、ホール)"
+      },
+      {
+        lesson: "13",
+        title: "第13課 ポイント",
+        points: [
+          {
+            no: "Point 1",
+            name: "時量補語（動作・状態が持続する時間）",
+            formula: "主語 ＋ 動詞（＋了）＋ 時量補語（＋目的語）",
+            tip: "時量補語（七个小时・一个小时など）は必ず動詞の後ろに置く。時点を表わす「每天」は主語の前かすぐ後に置く！",
+            examples: [
+              { pre: "他每天睡 ", blank: "七个小时", post: "。", zh: "他每天睡七个小时。", py: "Tā měitiān shuì qī ge xiǎoshí.", ja: "彼は毎日7時間寝ます。" },
+              { pre: "我学习了 ", blank: "一个小时", post: " 英语。", zh: "我学习了一个小时英语。", py: "Wǒ xuéxíle yí ge xiǎoshí Yīngyǔ.", ja: "私は1時間英語を勉強しました。" }
+            ]
+          },
+          {
+            no: "Point 2",
+            name: "時刻の言い方",
+            formula: "○点△分 ／ ○点半 ／ 差△分○点（○時△分前）",
+            tip: "2時は必ず「两点」（×二点）。05分のように分が1桁のときは間に「零」を入れてもよい。「6:50 ＝ 六点五十分 ＝ 差十分七点」。",
+            examples: [
+              { pre: "2:05 → ", blank: "两", post: " 点（零）五分", zh: "两点（零）五分", py: "liǎng diǎn (líng) wǔ fēn", ja: "2時5分（※2時は「两」！）" },
+              { pre: "4:30 → 四点 ", blank: "半", post: " ＝ 四点三十分", zh: "四点半", py: "sì diǎn bàn", ja: "4時半（＝4時30分）" },
+              { pre: "6:50 → ", blank: "差", post: " 十分七点", zh: "差十分七点", py: "chà shí fēn qī diǎn", ja: "7時10分前（＝6時50分）" },
+              { pre: "现在 ", blank: "几点", post: "？ ⇒ 现在九点十五（分）。", zh: "现在几点？现在九点十五。", py: "Xiànzài jǐ diǎn? Xiànzài jiǔ diǎn shíwǔ.", ja: "今何時ですか？ ⇒ 今9時15分です。" }
+            ]
+          }
+        ],
+        extraVocab: "補充語句：英语(Yīngyǔ：英語) / 零(líng：ゼロ) / 差(chà：～分前) / 现在(xiànzài：いま)"
+      },
+      {
+        lesson: "14",
+        title: "第14課 ポイント",
+        points: [
+          {
+            no: "Point 1",
+            name: "動態助詞「过」（過去の経験「～したことがある」）",
+            formula: "肯定：主語 ＋ 動詞 ＋ 过（＋目的語）　｜　否定：主語 ＋ 没(有) ＋ 動詞 ＋ 过（＋目的語）",
+            tip: "「过」は動詞のすぐ後ろに置く（軽声）。否定は必ず「没（有）」（× 不去过）で、否定でも「过」はそのまま残す！",
+            examples: [
+              { pre: "我吃 ", blank: "过", post: " 麻婆豆腐。", zh: "我吃过麻婆豆腐。", py: "Wǒ chīguo mápódòufu.", ja: "私はマーボ豆腐を食べたことがあります。" },
+              { pre: "你去 ", blank: "过", post: " 中国吗？ ⇒ 我去过中国。", zh: "你去过中国吗？我去过中国。", py: "Nǐ qùguo Zhōngguó ma? Wǒ qùguo Zhōngguó.", ja: "あなたは中国に行ったことがありますか？ ⇒ 行ったことがあります。" },
+              { pre: "我 ", blank: "没", post: " 去过中国。", zh: "我没去过中国。", py: "Wǒ méi qùguo Zhōngguó.", ja: "私は中国に行ったことがありません。" }
+            ]
+          },
+          {
+            no: "Point 2",
+            name: "選択疑問文「（是）A，还是 B」",
+            formula: "（是）A，还是 B？　「Aですか、それともBですか」",
+            tip: "超重要：文末に疑問助詞「吗」は絶対につけない！答え方はAまたはBの一方をそのまま述べる。",
+            examples: [
+              { pre: "你喝果汁，", blank: "还是", post: " 喝可乐？ ⇒ 我喝可乐。", zh: "你喝果汁，还是喝可乐？我喝可乐。", py: "Nǐ hē guǒzhī, háishi hē kělè? Wǒ hē kělè.", ja: "ジュースを飲みますか、それともコーラを飲みますか？ ⇒ コーラを飲みます。" },
+              { pre: "你去韩国，", blank: "还是", post: " 去西班牙？", zh: "你去韩国，还是去西班牙？", py: "Nǐ qù Hánguó, háishi qù Xībānyá?", ja: "韓国に行きますか、それともスペインに行きますか？" }
+            ]
+          }
+        ],
+        extraVocab: "補充語句：麻婆豆腐(mápódòufu：マーボ豆腐) / 可乐(kělè：コーラ) / 韩国(Hánguó：韓国) / 西班牙(Xībānyá：スペイン)"
+      },
+      {
+        lesson: "15",
+        title: "第15課 ポイント",
+        points: [
+          {
+            no: "Point 1",
+            name: "年月日の言い方",
+            formula: "○○○○年 ○月 ○号（日）　｜　質問：今天几月几号？",
+            tip: "年は数字を1桁ずつ読む（2025年＝二〇二五年）。口語は「号」、書き言葉は「日」。何月何日は「几月几号」。",
+            examples: [
+              { pre: "2025年 → ", blank: "二〇二五", post: " 年　／　2008年 → 二〇〇八年", zh: "二〇二五年", py: "èrlíng'èrwǔ nián", ja: "2025年（1桁ずつ読む）" },
+              { pre: "今天 ", blank: "几月几号", post: "？ ⇒ 今天五月四号。", zh: "今天几月几号？今天五月四号。", py: "Jīntiān jǐ yuè jǐ hào? Jīntiān wǔyuè sì hào.", ja: "今日は何月何日ですか？ ⇒ 今日は5月4日です。" }
+            ]
+          },
+          {
+            no: "Point 2",
+            name: "結果補語（動作によって生じた結果）",
+            formula: "肯定：動詞 ＋ 結果補語 ＋ 了（＋目的語）　｜　否定：没 ＋ 動詞 ＋ 結果補語",
+            tip: "「看懂（見て分かる）」「写完（書き終わる）」のように動詞の直後に結果を表す語をくっつける。否定は「没」を使い、文末の「了」を落とす！",
+            examples: [
+              { pre: "你看 ", blank: "懂", post: " 了吗？", zh: "你看懂了吗？", py: "Nǐ kàndǒng le ma?", ja: "あなたは見て分かりましたか？" },
+              { pre: "小王，报告写 ", blank: "完", post: " 了吗？ ⇒ 写完了。", zh: "小王，报告写完了吗？写完了。", py: "Xiǎo Wáng, bàogào xiěwán le ma? Xiěwán le.", ja: "王さん、レポートは書き終わりましたか？ ⇒ 書き終わりました。" },
+              { pre: "", blank: "没", post: " 写完。", zh: "没写完。", py: "Méi xiěwán.", ja: "書き終わっていません。（※「了」は付けない！）" }
+            ]
+          }
+        ],
+        extraVocab: "補充語句：年(nián：年) / 懂(dǒng：分かる) / 小王(Xiǎo Wáng：王さん) / 报告(bàogào：レポート、報告)"
+      },
+      {
+        lesson: "16",
+        title: "第16課 ポイント",
+        points: [
+          {
+            no: "Point 1",
+            name: "助動詞「会」（習得した技能による可能「～することができる」）",
+            formula: "主語 ＋ (不) ＋ 会 ＋ 動詞 ＋（目的語）",
+            tip: "勉強や訓練で身につけた能力（語学・スポーツ・料理など）に使う。否定は「不会」（「不」は2声に声調変化：bú huì）。",
+            examples: [
+              { pre: "我 ", blank: "会", post: " 说汉语。", zh: "我会说汉语。", py: "Wǒ huì shuō Hànyǔ.", ja: "私は中国語を話すことができます。" },
+              { pre: "他 ", blank: "不会", post: " 打棒球。", zh: "他不会打棒球。", py: "Tā bú huì dǎ bàngqiú.", ja: "彼は野球をすることができません。" }
+            ]
+          },
+          {
+            no: "Point 2",
+            name: "介詞「给～」（「～に、～のために」）",
+            formula: "主語 ＋ (不) ＋ 给 ＋ 人 ＋ 動詞（＋目的語）",
+            tip: "否定詞「不」は必ず「给」の前に置く！（× 妈妈给我不做… → ○ 妈妈不给我做…）",
+            examples: [
+              { pre: "他 ", blank: "给", post: " 爸爸写信。", zh: "他给爸爸写信。", py: "Tā gěi bàba xiě xìn.", ja: "彼は父に手紙を書きます。" },
+              { pre: "妈妈 ", blank: "不给", post: " 我做中国菜。", zh: "妈妈不给我做中国菜。", py: "Māma bù gěi wǒ zuò Zhōngguócài.", ja: "母は私に中華料理を作ってくれません。" }
+            ]
+          }
+        ],
+        extraVocab: "補充語句：说(shuō：話す) / 打棒球(dǎ bàngqiú：野球をする) / 信(xìn：手紙) / 中国菜(Zhōngguócài：中華料理)"
+      },
+      {
+        lesson: "11-ref",
+        title: "【参考】第11課 ポイント（試験例題の復習）",
+        points: [
+          {
+            no: "参考",
+            name: "助動詞「想」＆ 動詞の重ね型",
+            formula: "主語 ＋ (不) ＋ 想 ＋ 動詞　／　動詞＋動詞（ちょっと～する）",
+            tip: "12〜16課の文章中にも「想（～したい）」は頻出！否定は「不想」。",
+            examples: [
+              { pre: "我 ", blank: "想", post: " 去留学。", zh: "我想去留学。", py: "Wǒ xiǎng qù liúxué.", ja: "私は留学に行きたい。（※適語補充の出題例）" },
+              { pre: "他 ", blank: "不想", post: " 吃西餐。", zh: "他不想吃西餐。", py: "Tā bù xiǎng chī xīcān.", ja: "彼は洋食を食べたくない。" },
+              { pre: "请 ", blank: "尝尝", post: "。／ 请尝一尝。", zh: "请尝尝。", py: "Qǐng chángchang.", ja: "どうぞちょっと味見してみてください。" }
+            ]
+          }
+        ],
+        extraVocab: ""
+      }
+    ];
+
+    // 大問4 予想問題プール（各課4問＝計20問。本番モードでは各課2問ずつ10問抽出）
+    const FILL_QUESTIONS = [
+      // 12課
+      { lesson: 12, text: "妹妹 [　　] 疼。", ja: "妹はのどが痛い。", ans: "嗓子", opts: ["嗓子", "个子", "礼堂", "感冒"], exp: "主述述語文。「のど」は 嗓子 (sǎngzi)。" },
+      { lesson: 12, text: "我哥哥 [　　] 很高。", ja: "私の兄は背丈がとても高い。", ans: "个子", opts: ["个子", "嗓子", "休息室", "医院"], exp: "主述述語文。「背丈」は 个子 (gèzi)。" },
+      { lesson: 12, text: "[　　] 有休息室。", ja: "ここには休憩室があります。", ans: "这里", opts: ["这里", "那里", "哪里", "怎么"], exp: "近称の場所代名詞「ここ」は 这里 (zhèlǐ) または 这儿 (zhèr)。" },
+      { lesson: 12, text: "[　　] 是学校的礼堂。", ja: "あそこは学校の講堂です。", ans: "那儿", opts: ["那儿", "这儿", "哪儿", "附近"], exp: "遠称の場所代名詞「あそこ」は 那儿 (nàr) または 那里 (nàlǐ)。" },
+      // 13課
+      { lesson: 13, text: "他每天睡七 [　　] 小时。", ja: "彼は毎日7時間寝ます。", ans: "个", opts: ["个", "点", "分", "次"], exp: "時量補語。「〜時間」は「数字＋个＋小时」。" },
+      { lesson: 13, text: "我学习了一个小时 [　　]。", ja: "私は1時間英語を勉強しました。", ans: "英语", opts: ["英语", "时间", "睡觉", "论文"], exp: "時量補語＋目的語（英語＝英语）。動詞の後ろに時量補語を置く。" },
+      { lesson: 13, text: "2:05 → [　　] 点（零）五分", ja: "2時5分", ans: "两", opts: ["两", "二", "差", "半"], exp: "時刻の「2時」は「二点」ではなく必ず「两点 (liǎng diǎn)」！" },
+      { lesson: 13, text: "6:50 → [　　] 十分七点", ja: "7時10分前（6時50分）", ans: "差", opts: ["差", "零", "半", "只"], exp: "「〜分前」は「差 ＋ 分 ＋ 時」。" },
+      // 14課
+      { lesson: 14, text: "我吃 [　　] 麻婆豆腐。", ja: "私はマーボ豆腐を食べたことがあります。", ans: "过", opts: ["过", "了", "完", "懂"], exp: "過去の経験「〜したことがある」は動詞＋動態助詞「过」。" },
+      { lesson: 14, text: "我 [　　] 去过中国。", ja: "私は中国に行ったことがありません。", ans: "没", opts: ["没", "不", "别", "无"], exp: "経験「〜过」の否定は必ず「没（有）」（「不」は不可）。" },
+      { lesson: 14, text: "你喝果汁，[　　] 喝可乐？", ja: "ジュースを飲みますか、それともコーラを飲みますか？", ans: "还是", opts: ["还是", "或者", "不过", "所以"], exp: "選択疑問文「Aですか、それともBですか」は 还是 (háishi)。文末に「吗」は付けない。" },
+      { lesson: 14, text: "你去韩国，还是去 [　　]？", ja: "韓国に行きますか、それともスペインに行きますか？", ans: "西班牙", opts: ["西班牙", "麻婆豆腐", "长城", "可乐"], exp: "14課補充語句：西班牙 (Xībānyá)＝スペイン。" },
+      // 15課
+      { lesson: 15, text: "今天几月几 [　　]？", ja: "今日は何月何日ですか？", ans: "号", opts: ["号", "点", "年", "分"], exp: "日付の口語表現は「几月几号」。" },
+      { lesson: 15, text: "你看 [　　] 了吗？", ja: "あなたは見て分かりましたか？", ans: "懂", opts: ["懂", "完", "过", "会"], exp: "結果補語「見て分かる」＝ 看懂 (kàndǒng)。" },
+      { lesson: 15, text: "小王，报告写 [　　] 了吗？", ja: "王さん、レポートは書き終わりましたか？", ans: "完", opts: ["完", "懂", "好", "过"], exp: "結果補語「書き終わる」＝ 写完 (xiěwán)。" },
+      { lesson: 15, text: "（写完了吗？→） [　　] 写完。", ja: "書き終わっていません。", ans: "没", opts: ["没", "不", "未", "别"], exp: "結果補語の否定は「没」を使い、文末の「了」は付けない。" },
+      // 16課
+      { lesson: 16, text: "我 [　　] 说汉语。", ja: "私は中国語を話すことができます。", ans: "会", opts: ["会", "想", "给", "懂"], exp: "語学・スポーツなど習得した技能の「〜できる」は助動詞 会 (huì)。" },
+      { lesson: 16, text: "他 [　　] 会打棒球。", ja: "彼は野球をすることができません。", ans: "不", opts: ["不", "没", "别", "非"], exp: "助動詞「会」の否定は「不会 (bú huì)」。" },
+      { lesson: 16, text: "他 [　　] 爸爸写信。", ja: "彼は父に手紙を書きます。", ans: "给", opts: ["给", "在", "去", "会"], exp: "介詞「给＋人＋動詞」で「〜に、〜のために〜する」。" },
+      { lesson: 16, text: "妈妈 [　　] 我做中国菜。", ja: "母は私に中華料理を作ってくれません。", ans: "不给", opts: ["不给", "给不", "没给", "给没"], exp: "介詞「给」の否定詞「不」は必ず「给」の前に置く！" }
+    ];
+
+    // 大問5 予想問題プール（12〜16課 各課3問＝計15問：ポイント例文＋トレーニング4）
+    const TRANS_QUESTIONS = [
+      // 12課
+      { id: "t12-1", lesson: 12, core: true, ja: "妹はのどが痛いです。", zh: "妹妹嗓子疼。", py: "Mèimei sǎngzi téng.", tip: "主述述語文：主語(妹妹)＋小主語(嗓子)＋小述語(疼)" },
+      { id: "t12-2", lesson: 12, core: false, ja: "私の兄は背丈がとても高いです。", zh: "我哥哥个子很高。", py: "Wǒ gēge gèzi hěn gāo.", tip: "主述述語文：形容詞述語の前に「很」を忘れずに！" },
+      { id: "t12-3", lesson: 12, core: false, ja: "あそこは学校の講堂です。", zh: "那儿是学校的礼堂。", py: "Nàr shì xuéxiào de lǐtáng.", tip: "場所代名詞「那儿（または那里）」＋是＋学校の礼堂" },
+      // 13課
+      { id: "t13-1", lesson: 13, core: true, ja: "私は1時間英語を勉強しました。", zh: "我学习了一个小时英语。", py: "Wǒ xuéxíle yí ge xiǎoshí Yīngyǔ.", tip: "時量補語：動詞＋了＋一个小时＋目的語(英语)" },
+      { id: "t13-2", lesson: 13, core: false, ja: "彼は毎日7時間寝ます。", zh: "他每天睡七个小时。", py: "Tā měitiān shuì qī ge xiǎoshí.", tip: "時点「每天」は主語のすぐ後、時量補語「七个小时」は動詞の後" },
+      { id: "t13-3", lesson: 13, core: false, ja: "今何時ですか。／ 今9時15分です。", zh: "现在几点？／ 现在九点十五（分）。", py: "Xiànzài jǐ diǎn? / Xiànzài jiǔ diǎn shíwǔ (fēn).", tip: "時刻の質問「现在几点？」。2時は「两点」に注意" },
+      // 14課
+      { id: "t14-1", lesson: 14, core: true, ja: "私は中国に行ったことがありません。", zh: "我没去过中国。", py: "Wǒ méi qùguo Zhōngguó.", tip: "経験「过」の否定は「没」＋動詞＋「过」（「不」はNG！）" },
+      { id: "t14-2", lesson: 14, core: false, ja: "あなたはジュースを飲みますか、それともコーラを飲みますか。", zh: "你喝果汁，还是喝可乐？", py: "Nǐ hē guǒzhī, háishi hē kělè?", tip: "選択疑問文「还是」。文末に「吗」をつけない！" },
+      { id: "t14-3", lesson: 14, core: false, ja: "私はマーボ豆腐を食べたことがあります。", zh: "我吃过麻婆豆腐。", py: "Wǒ chīguo mápódòufu.", tip: "動詞「吃」の直後に経験の「过」" },
+      // 15課
+      { id: "t15-1", lesson: 15, core: true, ja: "王さん、レポートは書き終わりましたか。", zh: "小王，报告写完了吗？", py: "Xiǎo Wáng, bàogào xiěwán le ma?", tip: "結果補語「写完」＋了吗。否定の答えは「没写完。」（了なし）" },
+      { id: "t15-2", lesson: 15, core: false, ja: "あなたは見て分かりましたか。", zh: "你看懂了吗？", py: "Nǐ kàndǒng le ma?", tip: "結果補語「看懂（見て分かる）」＋了吗" },
+      { id: "t15-3", lesson: 15, core: false, ja: "今日は何月何日ですか。／ 今日は5月4日です。", zh: "今天几月几号？／ 今天五月四号。", py: "Jīntiān jǐ yuè jǐ hào? / Jīntiān wǔyuè sì hào.", tip: "日付の疑問「几月几号」、口語の「号」" },
+      // 16課
+      { id: "t16-1", lesson: 16, core: true, ja: "母は私に中華料理を作ってくれません。", zh: "妈妈不给我做中国菜。", py: "Māma bù gěi wǒ zuò Zhōngguócài.", tip: "介詞「给」の否定「不」は必ず「给」の前に置く！" },
+      { id: "t16-2", lesson: 16, core: false, ja: "彼は野球をすることができません。", zh: "他不会打棒球。", py: "Tā bú huì dǎ bàngqiú.", tip: "助動詞「会」の否定は「不会」。野球をする＝打棒球" },
+      { id: "t16-3", lesson: 16, core: false, ja: "彼は父に手紙を書きます。", zh: "他给爸爸写信。", py: "Tā gěi bàba xiě xìn.", tip: "主語＋给＋人(爸爸)＋動詞(写)＋目的語(信)" }
+    ];
+
+    /* =========================================================
+       グローバル設定・音声再生・タブ・赤シート
+       ========================================================= */
+    let speechRate = 0.85;
+    let redSheetOn = false;
+    let pinyinVisible = true;
+    const colMasks = { zh: false, py: false, ja: false };
+
+    function speakZh(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("お使いのブラウザは音声読み上げに対応していません。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text.replace(/[（）／]/g, " "));
+      utter.lang = "zh-CN";
+      utter.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh-cn"))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh"));
+      if (zhVoice) utter.voice = zhVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function toggleSpeechRate() {
+      const rates = [0.7, 0.85, 1.0];
+      const nextIdx = (rates.indexOf(speechRate) + 1) % rates.length;
+      speechRate = rates[nextIdx];
+      document.getElementById("btnRate").textContent = `🔊 速度: ${speechRate}x`;
+    }
+
+    function toggleRedSheet() {
+      redSheetOn = !redSheetOn;
+      document.body.classList.toggle("red-sheet", redSheetOn);
+      const btn = document.getElementById("btnRedSheet");
+      btn.textContent = redSheetOn ? "🟥 赤シート: ON" : "🟥 赤シート: OFF";
+      btn.classList.toggle("btn-danger-active", redSheetOn);
+      if (!redSheetOn) {
+        document.querySelectorAll(".mask.revealed").forEach(el => el.classList.remove("revealed"));
+      }
+    }
+
+    function togglePinyin() {
+      pinyinVisible = !pinyinVisible;
+      document.body.classList.toggle("hide-pinyin", !pinyinVisible);
+      const btn = document.getElementById("btnPinyin");
+      btn.textContent = pinyinVisible ? "🔤 ピンイン: 表示" : "🔤 ピンイン: 非表示";
+      btn.classList.toggle("btn-active", !pinyinVisible);
+    }
+
+    // 赤シートタップ解除
+    document.addEventListener("click", (e) => {
+      const mask = e.target.closest(".mask");
+      if (mask && (redSheetOn || mask.classList.contains("force-hide"))) {
+        mask.classList.toggle("revealed");
+      }
+      const blank = e.target.closest(".blank-slot");
+      if (blank) {
+        blank.classList.toggle("hidden-blank");
+      }
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === tabId ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-section").forEach(sec => {
+        sec.classList.toggle("hidden", tabId !== "all" && sec.id !== tabId);
+      });
+    }
+
+    /* =========================================================
+       セクション1：第11課 単語テーブル＆ドリル
+       ========================================================= */
+    let currentVocabFilter = "all";
+
+    function renderVocabTable() {
+      const tbody = document.getElementById("vocabTbody");
+      const list = VOCAB_11.filter(v => {
+        if (currentVocabFilter === "write") return v.len >= 2;
+        if (currentVocabFilter === "one") return v.len === 1;
+        return true;
+      });
+      tbody.innerHTML = list.map(v => {
+        const isPriority = v.len >= 2;
+        return `
+          <tr class="${isPriority ? "priority-row" : ""}">
+            <td><button type="button" class="speak-btn" title="発音を聞く" onclick="speakZh('${v.zh}')">🔊</button></td>
+            <td>
+              <span class="pos-tag">${v.type}</span>
+              ${isPriority ? '<span class="badge badge-warn" style="margin-left:4px; font-size:10px; padding:1px 6px;">★大問2</span>' : ""}
+            </td>
+            <td><span class="zh mask col-zh ${colMasks.zh ? "force-hide" : ""}" style="font-size:17px; font-weight:700;">${v.zh}</span></td>
+            <td><span class="py mask col-py ${colMasks.py ? "force-hide" : ""}">${v.py}</span></td>
+            <td><span class="pos-tag">${v.pos}</span></td>
+            <td><span class="mask col-ja ${colMasks.ja ? "force-hide" : ""}">${v.ja}</span></td>
+            <td class="muted" style="font-size:12px;">${v.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function filterVocab(mode, btn) {
+      currentVocabFilter = mode;
+      document.querySelectorAll("#vocabFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderVocabTable();
+    }
+
+    function toggleColMask(col) {
+      colMasks[col] = !colMasks[col];
+      const map = { zh: "maskZhBtn", py: "maskPyBtn", ja: "maskJaBtn" };
+      document.getElementById(map[col]).classList.toggle("btn-danger-active", colMasks[col]);
+      renderVocabTable();
+    }
+
+    function clearColMasks() {
+      colMasks.zh = colMasks.py = colMasks.ja = false;
+      ["maskZhBtn", "maskPyBtn", "maskJaBtn"].forEach(id => document.getElementById(id).classList.remove("btn-danger-active"));
+      renderVocabTable();
+    }
+
+    // ユーティリティ：シャッフル
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 大問1 ピンイン3択ドリル
+    let p1List = [];
+    let p1Idx = 0;
+    let p1Score = 0;
+    let p1Answered = false;
+
+    function initP1Drill(doShuffle = false) {
+      p1List = doShuffle ? shuffle(VOCAB_11) : [...VOCAB_11];
+      p1Idx = 0;
+      p1Score = 0;
+      document.getElementById("p1ScoreText").textContent = "正解: 0";
+      renderP1();
+    }
+
+    function renderP1() {
+      p1Answered = false;
+      const item = p1List[p1Idx];
+      document.getElementById("p1Counter").textContent = `${p1Idx + 1} / ${p1List.length}`;
+      const options = shuffle([item.py, ...item.distractors]);
+      const labels = ["(あ)", "(い)", "(う)"];
+      document.getElementById("p1Card").innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakZh('${item.zh}')">🔊 音声を再生</button>
+            <span class="zh" style="font-size:20px; font-weight:700;">${item.zh}</span>
+            <span class="muted">（${item.ja}）</span>
+          </div>
+          <span class="pos-tag">${item.type}</span>
+        </div>
+        <div class="quiz-options" id="p1Opts">
+          ${options.map((opt, idx) => `
+            <button type="button" class="opt-btn py" onclick="checkP1(this, '${opt.replace(/'/g, "\\'")}', '${item.py.replace(/'/g, "\\'")}')">
+              ${labels[idx]} ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback" id="p1Fb"></div>
+      `;
+    }
+
+    function checkP1(btn, selected, correct) {
+      if (p1Answered) return;
+      p1Answered = true;
+      const item = p1List[p1Idx];
+      const fb = document.getElementById("p1Fb");
+      document.querySelectorAll("#p1Opts .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim().endsWith(correct)) b.classList.add("correct");
+      });
+      if (selected === correct) {
+        p1Score++;
+        document.getElementById("p1ScoreText").textContent = `正解: ${p1Score}`;
+        fb.className = "feedback show ok";
+        fb.innerHTML = `⭕ 正解！ <strong>${item.zh}</strong>（${item.py}）＝ ${item.ja}`;
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "feedback show ng";
+        fb.innerHTML = `❌ 不正解。正解は <strong>${item.py}</strong>（${item.note}）`;
+      }
+    }
+
+    function nextP1() {
+      p1Idx = (p1Idx + 1) % p1List.length;
+      renderP1();
+    }
+
+    // 大問2 書き取りフラッシュカード（2〜3文字の8語限定）
+    const VOCAB_WRITE = VOCAB_11.filter(v => v.len >= 2);
+    let p2List = [];
+    let p2Idx = 0;
+
+    function initP2Drill(doShuffle = false) {
+      p2List = doShuffle ? shuffle(VOCAB_WRITE) : [...VOCAB_WRITE];
+      p2Idx = 0;
+      renderP2();
+    }
+
+    function renderP2() {
+      const item = p2List[p2Idx];
+      document.getElementById("p2Counter").textContent = `${p2Idx + 1} / ${p2List.length}`;
+      document.getElementById("p2Card").innerHTML = `
+        <div class="muted" style="margin-bottom:8px;">漢字 ${item.len} 文字 ／ ${item.type}（${item.pos}）</div>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="speakZh('${item.zh}')">🔊 音声を聴く</button>
+          <button type="button" class="btn" onclick="document.getElementById('p2Ans').classList.toggle('hidden')">👁️ 答えを表示 / 隠す</button>
+        </div>
+        <div class="fc-answer hidden" id="p2Ans">
+          <div class="zh" style="font-size:26px; font-weight:700; margin-bottom:4px;">${item.zh}</div>
+          <div class="py" style="font-size:16px; margin-bottom:6px;">${item.py}</div>
+          <div style="font-weight:700; margin-bottom:4px;">${item.ja}</div>
+          <div class="muted" style="font-size:12px;">${item.note}</div>
+        </div>
+      `;
+    }
+
+    function nextP2() { p2Idx = (p2Idx + 1) % p2List.length; renderP2(); }
+    function prevP2() { p2Idx = (p2Idx - 1 + p2List.length) % p2List.length; renderP2(); }
+
+    /* =========================================================
+       セクション2：第12課〜第16課 会話＆閲読コーナー
+       ========================================================= */
+    function renderReadLessons() {
+      const container = document.getElementById("readLessonsContainer");
+      container.innerHTML = LESSONS_READ.map(l => `
+        <article class="lesson-block read-lesson-item" data-lesson="${l.num}">
+          <div class="lesson-header">
+            <div>
+              <h3>${l.title}</h3>
+              <span class="muted">${l.situation}</span>
+            </div>
+            <span class="badge">大問3：会話1問 ＋ 閲読1問</span>
+          </div>
+          <div class="lesson-body">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="badge badge-teal">会話（本文）</span>
+                <button type="button" class="btn btn-sm no-print" onclick="speakZh('${l.dialogue.map(d => d.zh).join(" ")}')">🔊 会話を通し再生</button>
+              </div>
+              <div class="line-list">
+                ${l.dialogue.map((d, idx) => `
+                  <div class="dialogue-row">
+                    <span class="speaker ${idx % 2 === 1 ? "alt" : ""}">${d.sp}</span>
+                    <div class="line-content">
+                      <div class="line-zh zh">${d.zh}</div>
+                      <div class="line-py py py-toggleable">${d.py}</div>
+                      <div class="line-ja"><span class="mask">${d.ja}</span></div>
+                    </div>
+                    <button type="button" class="speak-btn no-print" title="再生" onclick="speakZh('${d.zh.replace(/'/g, "\\'")}')">🔊</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                <span class="badge badge-warn">閲読コーナー</span>
+                <button type="button" class="btn btn-sm no-print" onclick="speakZh('${l.reading.map(r => r.zh).join(" ").replace(/"/g, "")}')">🔊 閲読を通し再生</button>
+              </div>
+              <div class="line-list">
+                ${l.reading.map((r, idx) => `
+                  <div class="dialogue-row">
+                    <span class="speaker" style="background:#fffbeb; color:#b45309; border-color:#fde68a;">文${idx + 1}</span>
+                    <div class="line-content">
+                      <div class="line-zh zh">${r.zh}</div>
+                      <div class="line-py py py-toggleable">${r.py}</div>
+                      <div class="line-ja"><span class="mask">${r.ja}</span></div>
+                    </div>
+                    <button type="button" class="speak-btn no-print" title="再生" onclick="speakZh('${r.zh.replace(/'/g, "\\'").replace(/"/g, "")}')">🔊</button>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="vocab-notes">
+                ${l.notes.map(n => `<span class="note-chip">${n}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* =========================================================
+       セクション3：文法ポイント完全まとめ
+       ========================================================= */
+    let blanksHidden = false;
+
+    function renderGrammar() {
+      const container = document.getElementById("grammarContainer");
+      container.innerHTML = GRAMMAR_POINTS.map(g => `
+        <article class="lesson-block grammar-lesson-item" data-lesson="${g.lesson}">
+          <div class="lesson-header">
+            <h3>${g.title}</h3>
+            <span class="badge ${g.lesson === "11-ref" ? "badge-teal" : "badge-success"}">
+              ${g.lesson === "11-ref" ? "参考（基礎復習）" : "大問4：2題 ／ 大問5：1題"}
+            </span>
+          </div>
+          <div class="lesson-body">
+            ${g.points.map(p => `
+              <div class="panel">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="badge">${p.no}</span>
+                  <h3>${p.name}</h3>
+                </div>
+                <div class="formula-box zh">${p.formula}</div>
+                <p class="muted" style="margin-bottom:6px;">💡 ${p.tip}</p>
+                ${p.examples.map(ex => `
+                  <div class="example-item">
+                    <button type="button" class="speak-btn no-print" title="再生" onclick="speakZh('${ex.zh.replace(/'/g, "\\'")}')">🔊</button>
+                    <div class="line-content">
+                      <div class="line-zh zh">
+                        ${ex.pre}<span class="blank-slot" title="タップで表示/非表示">${ex.blank}</span>${ex.post}
+                      </div>
+                      <div class="line-py py py-toggleable">${ex.py}</div>
+                      <div class="line-ja"><span class="mask">${ex.ja}</span></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+            ${g.extraVocab ? `<p class="muted" style="font-size:12px;">📌 ${g.extraVocab}</p>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function toggleAllBlanks() {
+      blanksHidden = !blanksHidden;
+      document.querySelectorAll(".blank-slot").forEach(el => {
+        el.classList.toggle("hidden-blank", blanksHidden);
+      });
+      const btn = document.getElementById("btnToggleBlanks");
+      btn.textContent = blanksHidden ? "🔲 空欄をすべて表示" : "🔲 空欄をすべて隠す";
+      btn.classList.toggle("btn-active", blanksHidden);
+    }
+
+    function filterLesson(kind, num, btn) {
+      const tabBox = kind === "read" ? "#readLessonTabs" : "#grammarLessonTabs";
+      const selector = kind === "read" ? ".read-lesson-item" : ".grammar-lesson-item";
+      document.querySelectorAll(`${tabBox} .pill-btn`).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.toggle("hidden", num !== "all" && el.dataset.lesson !== num);
+      });
+    }
+
+    /* =========================================================
+       セクション4：本番予想ミニテスト（大問4・大問5）
+       ========================================================= */
+    let currentFillMode = "exam";
+    let fillSet = [];
+    let fillAnsweredCount = 0;
+    let fillCorrectCount = 0;
+
+    function renderFillTest(mode) {
+      currentFillMode = mode;
+      fillAnsweredCount = 0;
+      fillCorrectCount = 0;
+
+      if (mode === "exam") {
+        // 12〜16課から各2問ランダム抽出＝計10問
+        fillSet = [];
+        [12, 13, 14, 15, 16].forEach(l => {
+          const picked = shuffle(FILL_QUESTIONS.filter(q => q.lesson === l)).slice(0, 2);
+          fillSet.push(...picked);
+        });
+      } else {
+        fillSet = [...FILL_QUESTIONS];
+      }
+
+      updateFillScore();
+      const container = document.getElementById("fillTestContainer");
+      container.innerHTML = fillSet.map((q, idx) => {
+        const opts = shuffle(q.opts);
+        return `
+          <div class="quiz-q" id="fq-${idx}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong>問 ${idx + 1}</strong>
+              <span class="pos-tag">第${q.lesson}課</span>
+            </div>
+            <div class="zh" style="font-size:16px; font-weight:700;">${q.text}</div>
+            <div class="muted" style="margin-top:2px;">（${q.ja}）</div>
+            <div class="quiz-options">
+              ${opts.map(o => `
+                <button type="button" class="opt-btn zh" onclick="answerFill(${idx}, this, '${o}')">${o}</button>
+              `).join("")}
+            </div>
+            <div class="feedback" id="ffb-${idx}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function answerFill(idx, btn, chosen) {
+      const box = document.getElementById(`fq-${idx}`);
+      if (box.dataset.done === "1") return;
+      box.dataset.done = "1";
+      const q = fillSet[idx];
+      fillAnsweredCount++;
+
+      box.querySelectorAll(".opt-btn").forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === q.ans) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById(`ffb-${idx}`);
+      if (chosen === q.ans) {
+        fillCorrectCount++;
+        fb.className = "feedback show ok";
+        fb.innerHTML = `⭕ 正解！ <strong>${q.ans}</strong> ／ ${q.exp}`;
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "feedback show ng";
+        fb.innerHTML = `❌ 不正解。正解は <strong>${q.ans}</strong> ／ ${q.exp}`;
+      }
+      updateFillScore();
+    }
+
+    function updateFillScore() {
+      const pts = fillCorrectCount * 2;
+      document.getElementById("fillScoreBanner").textContent =
+        `解答済み: ${fillAnsweredCount} / ${fillSet.length} 問（正解: ${fillCorrectCount} 問 ／ ${pts} 点換算）`;
+    }
+
+    // 大問5 日中訳テスト
+    const masteredTrans = new Set();
+
+    function renderTransTest(mode) {
+      const list = mode === "exam"
+        ? [12, 13, 14, 15, 16].map(l => shuffle(TRANS_QUESTIONS.filter(q => q.lesson === l))[0])
+        : TRANS_QUESTIONS;
+
+      const container = document.getElementById("transTestContainer");
+      container.innerHTML = list.map((q, idx) => `
+        <div class="quiz-q">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>問 ${idx + 1}</strong>
+              <span class="pos-tag">第${q.lesson}課</span>
+              <span class="muted" style="font-size:12px;">（5点配点）</span>
+            </div>
+            <label class="check-pill">
+              <input type="checkbox" ${masteredTrans.has(q.id) ? "checked" : ""} onchange="toggleMastered('${q.id}', this.checked)" />
+              書けるようになった！
+            </label>
+          </div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:10px;">${q.ja}</div>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('ta-${q.id}').classList.toggle('hidden')">👁️ 模範解答を表示 / 隠す</button>
+          <div class="panel trans-ans hidden" id="ta-${q.id}" style="margin-top:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="speak-btn" onclick="speakZh('${q.zh.replace(/'/g, "\\'")}')">🔊</button>
+              <div>
+                <div class="zh" style="font-size:17px; font-weight:700;">${q.zh}</div>
+                <div class="py py-toggleable">${q.py}</div>
+              </div>
+            </div>
+            <div class="muted" style="margin-top:6px; font-size:12px;">💡 採点ポイント：${q.tip}</div>
+          </div>
+        </div>
+      `).join("");
+      updateTransBanner(list.length);
+    }
+
+    function toggleMastered(id, checked) {
+      if (checked) masteredTrans.add(id);
+      else masteredTrans.delete(id);
+      const total = document.querySelectorAll("#transTestContainer .quiz-q").length;
+      updateTransBanner(total);
+    }
+
+    function updateTransBanner(total) {
+      document.getElementById("transProgressBanner").textContent =
+        `マスター済み: ${masteredTrans.size} / ${TRANS_QUESTIONS.length} 問（表示中 ${total} 問）`;
+    }
+
+    function toggleAllTransAnswers(show) {
+      document.querySelectorAll("#transTestContainer .trans-ans").forEach(el => {
+        el.classList.toggle("hidden", !show);
+      });
+    }
+
+    /* 初期描画 */
+    renderVocabTable();
+    initP1Drill(false);
+    initP2Drill(false);
+    renderReadLessons();
+    renderGrammar();
+    renderFillTest("exam");
+    renderTransTest("exam");
+  </script>
+</body>
+</html>
