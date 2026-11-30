@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>パワーエレクトロニクス 試験対策ガイド</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #d8e0ea;
+      --divider: #e6ecf2;
+      --text: #1e293b;
+      --muted: #526071;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --error: #dc2626;
+      --error-soft: #fef2f2;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ヘッダー */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .badge-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .badge-success {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .badge-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-soft);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* ボタン・タブ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { opacity: 0.84; }
+
+    .back-link {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* セクション見出し */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* レイアウト補助 */
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+    .panel {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .callout-warn {
+      background: var(--warning-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warning);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13px;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13px;
+    }
+
+    .sub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .label-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+
+    ul, ol { margin: 6px 0 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+
+    /* 数式組版 */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Yu Mincho", serif;
+      font-size: 1.06em;
+    }
+
+    .math-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+
+    /* SVGコンテナ */
+    .svg-box {
+      background: var(--subtle);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .svg-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* テーブル */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .nowrap { white-space: nowrap; }
+
+    /* シミュレータ */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sim-field input,
+    .sim-field select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+    }
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .sim-metric {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .sim-metric-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sim-metric-value {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .answer-box.hidden-answer { display: none; }
+
+    /* 赤シート暗記マスク */
+    .cloze {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .cloze.masked {
+      background: #dc2626;
+      color: transparent;
+    }
+    .cloze.masked * { color: transparent !important; }
+    .cloze:hover { opacity: 0.88; }
+    .cloze:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    .drill-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .drill-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* チェックリスト */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 0;
+      font-size: 13px;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; gap: 12px; }
+      .card { box-shadow: none; padding: 14px; border-radius: 6px; }
+      .tabs, .btn, .sim-panel { display: none !important; }
+      .study-section { display: block !important; }
+      .panel, .table-wrap, .svg-box, .drill-box, .callout-warn, .callout-info { break-inside: avoid; }
+      .answer-box.hidden-answer { display: block !important; }
+      .cloze, .cloze.masked {
+        background: transparent !important;
+        color: #b91c1c !important;
+        padding: 0;
+      }
+      .cloze.masked * { color: #b91c1c !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <header class="card header">
+      <div>
+        <div class="badge-row">
+          <a href="index.html" class="btn back-link">← 科目一覧に戻る</a>
+          <span class="badge">試験対策</span>
+          <span class="badge badge-warn">A4持ち込み資料対応</span>
+        </div>
+        <h1>パワーエレクトロニクス 試験対策ガイド</h1>
+        <p class="muted" style="margin-top: 4px;">
+          出題予告の重要課題2問、過去問の補完知識、非絶縁・絶縁型DC-DCコンバータ、Hブリッジ、自主課題4回分をSVG図解と検算ツールで整理しました。
+        </p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="toggleClozeBtn" type="button" class="btn">赤シートON（重要語句を隠す）</button>
+        <button id="toggleAllAnswersBtn" type="button" class="btn">解答・解説をすべて隠す</button>
+        <button type="button" class="btn" onclick="window.print()">印刷 / PDF保存</button>
+      </div>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tabs" role="tablist" aria-label="出題範囲タブ">
+      <button type="button" role="tab" aria-selected="true" data-tab="all" class="tab-btn">すべて表示</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec1" class="tab-btn">1. 出題予告2課題</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec2" class="tab-btn">2. 基礎・素子・コイル</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec3" class="tab-btn">3. 非絶縁DC-DC（3種）</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec4" class="tab-btn">4. Hブリッジ＆絶縁型</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="sec5" class="tab-btn">5. 自主課題・A4準備</button>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- セクション1: 出題予告された重要課題2問 -->
+    <!-- ===================================================== -->
+    <section id="sec1" class="card study-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">1</span>
+          <h2>最優先：テスト出題予告の課題2問（完全解説）</h2>
+        </div>
+        <span class="badge badge-error">最優先・必出</span>
+      </div>
+
+      <!-- 課題1 -->
+      <div class="stack">
+        <div class="sub-head">
+          <h3>課題1：Hブリッジで Duty = 50% のときの <span class="math">v<sub>L</sub>, i<sub>L</sub></span> 波形（連続モード・力行／制動）</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-pred-1">解答を隠す</button>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【問題】</strong>
+          Hブリッジ回路で <span class="math">Duty = 50%</span> のときのインダクタ電圧 <span class="math">v<sub>L</sub></span> および電流 <span class="math">i<sub>L</sub></span> の波形を描け。ただし、動作モードは<strong>連続モード</strong>とし、<strong>力行・制動の両方</strong>について描くこと。直流電動機（DCM）の電機子抵抗 <span class="math">r<sub>a</sub></span> は無視する。
+        </div>
+
+        <div id="ans-pred-1" class="answer-box stack">
+          <div class="callout-info">
+            <strong>波形を描く前の3つの鉄則：</strong>
+            <ol>
+              <li><strong><span class="math">r<sub>a</sub> = 0</span>（無視）の意味</strong>：抵抗による電圧降下 <span class="math">r<sub>a</sub>i<sub>L</sub></span> がないため、ON・OFFそれぞれの区間で <span class="math">v<sub>L</sub></span> は<strong>水平な矩形波</strong>、<span class="math">i<sub>L</sub></span> は<strong>直線（三角波）</strong>になる。</li>
+              <li><strong>定常状態の面積等価（ボルト秒平衡）</strong>：1周期の蓄積エネルギー＝放出エネルギーなので、<strong><span class="math">v<sub>L</sub></span> の正の面積と負の面積が等しい</strong>。<span class="math">Duty = 50%</span>（<span class="math">T<sub>on</sub> = T<sub>off</sub></span>）では ON 時と OFF 時の <span class="math">|v<sub>L</sub>|</span> の大きさが完全に一致する。</li>
+              <li><strong>等価回路の対応</strong>：正転力行＝<span class="cloze" tabindex="0">降圧型（Buck）</span>動作（<span class="math">E<sub>M</sub> = dE = 0.5E</span>）、正転制動（回生）＝<span class="cloze" tabindex="0">昇圧型（Boost）</span>動作（<span class="math">E<sub>M</sub> = (1 &minus; d)E = 0.5E</span>）。どちらも <span class="math">d = 0.5</span> ではモータ逆起電力 <span class="math">E<sub>M</sub> = 0.5E</span> になる。</li>
+            </ol>
+          </div>
+
+          <!-- Hブリッジ波形 SVG -->
+          <div class="svg-box">
+            <svg viewBox="0 0 820 320" width="800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hブリッジ Duty 50% の力行および制動時のvLとiL波形図">
+              <!-- 背景パネル左右 -->
+              <rect x="8" y="8" width="394" height="304" rx="10" fill="#ffffff" stroke="#d8e0ea"/>
+              <rect x="418" y="8" width="394" height="304" rx="10" fill="#ffffff" stroke="#d8e0ea"/>
+
+              <!-- タイトル -->
+              <text x="205" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb">① 正転力行（T1 ON継続 / T4 PWM：降圧動作）</text>
+              <text x="615" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">② 正転制動・回生（T1,T2 OFF / T3 PWM：昇圧動作）</text>
+              <text x="615" y="46" text-anchor="middle" font-size="11" fill="#526071">※制動電流の向き（M → L）を正とした場合</text>
+
+              <!-- ===== 左：正転力行 ===== -->
+              <!-- 時間区切り線 -->
+              <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3">
+                <line x1="145" y1="54" x2="145" y2="296"/>
+                <line x1="215" y1="54" x2="215" y2="296"/>
+                <line x1="285" y1="54" x2="285" y2="296"/>
+                <line x1="355" y1="54" x2="355" y2="296"/>
+              </g>
+              <!-- ON/OFFラベル -->
+              <g font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">
+                <text x="110" y="62">T4 ON</text>
+                <text x="180" y="62">T4 OFF</text>
+                <text x="250" y="62">T4 ON</text>
+                <text x="320" y="62">T4 OFF</text>
+              </g>
+              <!-- v_L 軸 -->
+              <g stroke="#334155" stroke-width="1.5">
+                <line x1="75" y1="70" x2="75" y2="176"/>
+                <line x1="68" y1="124" x2="380" y2="124"/>
+              </g>
+              <!-- v_L 面積塗り -->
+              <rect x="75" y="84" width="70" height="40" fill="#dbeafe" opacity="0.75"/>
+              <rect x="145" y="124" width="70" height="40" fill="#e2e8f0" opacity="0.8"/>
+              <!-- v_L 波形 -->
+              <polyline points="75,84 145,84 145,164 215,164 215,84 285,84 285,164 355,164 355,84 374,84" stroke="#2563eb" stroke-width="2.6" fill="none"/>
+              <g font-size="11" fill="#1e293b" font-weight="700">
+                <text x="20" y="88">E&minus;E<tspan dy="3" font-size="8.5">M</tspan></text>
+                <text x="24" y="101" font-size="10" fill="#2563eb">(+0.5E)</text>
+                <text x="48" y="128">0V</text>
+                <text x="34" y="168">&minus;E<tspan dy="3" font-size="8.5">M</tspan></text>
+                <text x="24" y="180" font-size="10" fill="#2563eb">(&minus;0.5E)</text>
+                <text x="64" y="76" fill="#2563eb">v<tspan dy="3" font-size="8.5">L</tspan></text>
+                <text x="378" y="138" font-size="11">t</text>
+                <text x="110" y="109" text-anchor="middle" font-size="10" fill="#1d4ed8">面積等</text>
+                <text x="180" y="148" text-anchor="middle" font-size="10" fill="#475569">面積等</text>
+              </g>
+
+              <!-- i_L 軸 -->
+              <g stroke="#334155" stroke-width="1.5">
+                <line x1="75" y1="196" x2="75" y2="296"/>
+                <line x1="68" y1="286" x2="380" y2="286"/>
+              </g>
+              <!-- 平均線 -->
+              <line x1="75" y1="240" x2="375" y2="240" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3"/>
+              <!-- i_L 三角波 -->
+              <polyline points="75,260 145,220 215,260 285,220 355,260 374,249" stroke="#0d9488" stroke-width="2.6" fill="none"/>
+              <g font-size="11" fill="#1e293b" font-weight="700">
+                <text x="64" y="205" fill="#0d9488">i<tspan dy="3" font-size="8.5">L</tspan></text>
+                <text x="46" y="290">0A</text>
+                <text x="378" y="300">t</text>
+                <text x="230" y="278" font-size="10.5" fill="#0f766e">0Aより上で連続（連続モード）</text>
+              </g>
+
+              <!-- ===== 右：正転制動 ===== -->
+              <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3">
+                <line x1="555" y1="54" x2="555" y2="296"/>
+                <line x1="625" y1="54" x2="625" y2="296"/>
+                <line x1="695" y1="54" x2="695" y2="296"/>
+                <line x1="765" y1="54" x2="765" y2="296"/>
+              </g>
+              <g font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">
+                <text x="520" y="62">T3 ON</text>
+                <text x="590" y="62">T3 OFF</text>
+                <text x="660" y="62">T3 ON</text>
+                <text x="730" y="62">T3 OFF</text>
+              </g>
+              <!-- v_L 軸 -->
+              <g stroke="#334155" stroke-width="1.5">
+                <line x1="485" y1="70" x2="485" y2="176"/>
+                <line x1="478" y1="124" x2="790" y2="124"/>
+              </g>
+              <rect x="485" y="84" width="70" height="40" fill="#fee2e2" opacity="0.8"/>
+              <rect x="555" y="124" width="70" height="40" fill="#e2e8f0" opacity="0.8"/>
+              <polyline points="485,84 555,84 555,164 625,164 625,84 695,84 695,164 765,164 765,84 784,84" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+              <g font-size="11" fill="#1e293b" font-weight="700">
+                <text x="444" y="88">+E<tspan dy="3" font-size="8.5">M</tspan></text>
+                <text x="434" y="101" font-size="10" fill="#dc2626">(+0.5E)</text>
+                <text x="458" y="128">0V</text>
+                <text x="430" y="168">E<tspan dy="3" font-size="8.5">M</tspan><tspan dy="-3">&minus;E</tspan></text>
+                <text x="434" y="180" font-size="10" fill="#dc2626">(&minus;0.5E)</text>
+                <text x="474" y="76" fill="#dc2626">v<tspan dy="3" font-size="8.5">L</tspan></text>
+                <text x="788" y="138" font-size="11">t</text>
+                <text x="520" y="109" text-anchor="middle" font-size="10" fill="#b91c1c">蓄積</text>
+                <text x="590" y="148" text-anchor="middle" font-size="10" fill="#475569">回生</text>
+              </g>
+
+              <!-- i_L 軸 -->
+              <g stroke="#334155" stroke-width="1.5">
+                <line x1="485" y1="196" x2="485" y2="296"/>
+                <line x1="478" y1="286" x2="790" y2="286"/>
+              </g>
+              <line x1="485" y1="240" x2="785" y2="240" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3"/>
+              <polyline points="485,260 555,220 625,260 695,220 765,260 784,249" stroke="#b45309" stroke-width="2.6" fill="none"/>
+              <g font-size="11" fill="#1e293b" font-weight="700">
+                <text x="474" y="205" fill="#b45309">i<tspan dy="3" font-size="8.5">L</tspan></text>
+                <text x="456" y="290">0A</text>
+                <text x="788" y="300">t</text>
+                <text x="640" y="278" font-size="10.5" fill="#92400e">T3 ONで増加・OFFで回生減少</text>
+              </g>
+            </svg>
+            <div class="svg-caption">※力行・制動ともに Duty = 50% では ON/OFF の幅が 1:1 となり、|v<sub>L</sub>| の上下振幅も 0.5E 同士で対称になる。</div>
+          </div>
+
+          <div class="callout-warn">
+            <strong>制動時の「向き（極性）」の書き分けに注意！</strong><br>
+            正転制動では力行と<strong>逆向き（<span class="math">M &rarr; L</span>）</strong>に電流が流れます。上の右図は「制動電流方向 <span class="math">M &rarr; L</span> を正（昇圧コンバータ標準）」として描いています。もし<strong>「力行と同じ <span class="math">L &rarr; M</span> 方向を正のまま固定」</strong>して描く場合は、<span class="math">i<sub>L</sub></span> は <strong>0 A より下（負側）</strong>で <span class="math">T<sub>3</sub></span> ON 時にさらに負へ増加し、<span class="math">v<sub>L</sub></span> も上下反転（ON時 <span class="math">&minus;E<sub>M</sub></span>、OFF時 <span class="math">+(E &minus; E<sub>M</sub>)</span>）します。答案には<strong>「正の電流方向を矢印や文章で明記」</strong>しておけば安全です。
+          </div>
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--divider); margin: 4px 0;">
+
+      <!-- 課題2 -->
+      <div class="stack">
+        <div class="sub-head">
+          <h3>課題2：基礎実験のDC-DCコンバータ3種の内1種でリップル電流の振幅を求める</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-pred-2">解答を隠す</button>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【問題】</strong>
+          基礎実験で使用した非絶縁型DC-DCコンバータ3種（降圧型・昇圧型・昇降圧型）の内1種類を選び、リップル電流の振幅を求めよ。ただし、<span class="math">Duty = 50%</span>、<span class="math">L = 100 &mu;H</span>、<span class="math">T = 10 &mu;s</span>、<span class="math">f = 100 kHz</span>、<span class="math">C = &infin;</span> とする。
+        </div>
+
+        <div id="ans-pred-2" class="answer-box stack">
+          <div class="grid-2">
+            <div class="panel">
+              <span class="label-tag text-primary">Step 1：実験条件から電源電圧 E を確認</span>
+              <p>
+                実験の電源は <strong>NiMH（ニッケル水素）単3電池 × 4本直列</strong>。NiMH の公称電圧は <strong>1.2 V／本</strong> なので、
+              </p>
+              <div class="math-block math">
+                <span>E = 1.2 V &times; 4 = <strong>4.8 V</strong></span>
+              </div>
+              <p class="muted">
+                ※実験書の負荷抵抗（降圧 25 &Omega;、昇圧 100 &Omega;、昇降圧 50 &Omega;）で <span class="math">d = 0.5</span> の負荷電流を計算すると、すべて <span class="math">I<sub>o</sub> = 0.096 A &approx; 0.1 A</span> となり条件と完全一致します。<span class="math">C = &infin;</span> は「<span class="math">V<sub>o</sub></span> が完全に一定」を意味します。
+              </p>
+            </div>
+
+            <div class="panel">
+              <span class="label-tag text-primary">Step 2：リップル電流の基本式</span>
+              <p>
+                コイルの基本式 <span class="math">v<sub>L</sub> = L (di<sub>L</sub>/dt)</span> より、ON時間 <span class="math">T<sub>on</sub> = d &middot; T = 0.50 &times; 10 &mu;s = 5.0 &mu;s</span> の間の電流増加量がリップル電流の全振幅（peak-to-peak）となる。
+              </p>
+              <div class="math-block math">
+                <span>&Delta;I<sub>L,p-p</sub> = <span class="frac"><span>v<sub>L,on</sub> &middot; T<sub>on</sub></span><span>L</span></span> = <span class="frac"><span>v<sub>L,on</sub> &middot; d</span><span>f &middot; L</span></span></span>
+              </div>
+              <p class="muted">
+                ※教科書の演習解答でも、ON期間の変動幅 <span class="math">&Delta;I<sub>ON</sub></span>（全振幅 p-p）を「リプルの大きさ」と定義しています。平均値からの片振幅は <span class="math">&Delta;I<sub>L,p-p</sub> / 2</span>。答案では<strong>全振幅（p-p）を主としつつ片振幅も併記</strong>しておくと確実です。
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>回路方式</th>
+                  <th>出力電圧 <span class="math">V<sub>o</sub></span> (<span class="math">d=0.5</span>)</th>
+                  <th>ON時コイル電圧 <span class="math">v<sub>L,on</sub></span></th>
+                  <th>全振幅 <span class="math">&Delta;I<sub>L,p-p</sub></span>（一般式）</th>
+                  <th><span class="math">E = 4.8 V</span> 全振幅 (p-p)</th>
+                  <th>片振幅 (<span class="math">&Delta;I/2</span>)</th>
+                  <th>参考：AC RMS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><strong>降圧型（Buck）</strong></td>
+                  <td class="math">dE = 0.5E = 2.4 V</td>
+                  <td class="math">E &minus; V<sub>o</sub> = (1&minus;d)E = 2.4 V</td>
+                  <td class="math"><span class="frac"><span>d(1&minus;d)E</span><span>fL</span></span></td>
+                  <td><span class="cloze" tabindex="0">0.12 A (120 mA)</span></td>
+                  <td><span class="cloze" tabindex="0">0.06 A (60 mA)</span></td>
+                  <td class="muted">34.6 mA</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>昇圧型（Boost）★楽</strong></td>
+                  <td class="math"><span class="frac"><span>E</span><span>1&minus;d</span></span> = 2E = 9.6 V</td>
+                  <td class="math">E = 4.8 V</td>
+                  <td class="math"><span class="frac"><span>dE</span><span>fL</span></span></td>
+                  <td><span class="cloze" tabindex="0">0.24 A (240 mA)</span></td>
+                  <td><span class="cloze" tabindex="0">0.12 A (120 mA)</span></td>
+                  <td class="muted">69.3 mA</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>昇降圧型 ★楽</strong></td>
+                  <td class="math">&minus;<span class="frac"><span>dE</span><span>1&minus;d</span></span> = &minus;E = &minus;4.8 V</td>
+                  <td class="math">E = 4.8 V</td>
+                  <td class="math"><span class="frac"><span>dE</span><span>fL</span></span></td>
+                  <td><span class="cloze" tabindex="0">0.24 A (240 mA)</span></td>
+                  <td><span class="cloze" tabindex="0">0.12 A (120 mA)</span></td>
+                  <td class="muted">69.3 mA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="drill-box">
+            <span class="label-tag text-success">答案記述例（昇圧型を選んだ場合・最短ルート）</span>
+            <p>
+              昇圧型DC-DCコンバータを選択する。実験の電源は NiMH 単3電池4本直列より <span class="math">E = 1.2 &times; 4 = 4.8 V</span>。スイッチON時、コイルには電源電圧 <span class="math">E</span> が直接印加され、<span class="math">T<sub>on</sub> = dT = 0.50 &times; 10 &mu;s = 5.0 &mu;s</span> である。よって <span class="math">v<sub>L</sub> = L (di<sub>L</sub>/dt)</span> より、リップル電流の全振幅（p-p）は
+              <span class="math">&Delta;I<sub>L,p-p</sub> = (E &middot; T<sub>on</sub>) / L = (4.8 &times; 5.0 &times; 10<sup>&minus;6</sup>) / (100 &times; 10<sup>&minus;6</sup>) = <strong>0.24 A</strong></span>（平均値からの片振幅は <strong>0.12 A</strong>）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- セクション2: パワエレ基礎・スイッチング・素子比較・コイル -->
+    <!-- ===================================================== -->
+    <section id="sec2" class="card study-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">2</span>
+          <h2>基礎概念・スイッチング・パワーデバイス・コイル計算</h2>
+        </div>
+        <span class="badge">過去問 大問1＋空欄補完</span>
+      </div>
+
+      <!-- 2-1. 利点とスイッチング -->
+      <div class="grid-2">
+        <div class="panel">
+          <h3>2-1. パワーエレクトロニクスの3大改善点</h3>
+          <ul>
+            <li><strong>省エネルギ</strong>：交流電源による電動機の<span class="cloze" tabindex="0">可変速制御</span>、送風・送水機器の流量制御（弁で絞る損失をなくす）。</li>
+            <li><strong>小型化・軽量化</strong>：回転機方式（電動機＋発電機）のAC-DCコンバータ化、調整弁やベーン駆動装置の省略。</li>
+            <li><strong>高機能化</strong>：速度制御から<span class="cloze" tabindex="0">同期回転位置制御</span>への発展、油圧シリンダの電動シリンダ化による整備性・応答性・位置精度向上。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>2-2. スイッチング方式と高周波化（過去問の空欄補完）</h3>
+          <ul>
+            <li><strong>スイッチング方式の長所</strong>：<span class="cloze" tabindex="0">高効率</span>、<span class="cloze" tabindex="0">高応答性</span>、<span class="cloze" tabindex="0">小型・軽量</span>（線形制御のような大きな抵抗損失がない）。</li>
+            <li><strong>高周波化の長所</strong>：<span class="cloze" tabindex="0">コイル・コンデンサ・トランスの小型軽量化</span>、リプル低減、応答速度向上、可聴域（20 kHz）超えによる低騒音化。</li>
+            <li><strong>高周波化の短所</strong>：<span class="cloze" tabindex="0">スイッチング損失の増大</span>（効率低下・発熱増）、<span class="cloze" tabindex="0">電磁ノイズ（EMI）・サージ増大</span>、高速素子・駆動回路のコスト増。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2-3. デバイス比較 -->
+      <div class="stack">
+        <h3>2-3. パワー半導体デバイスの比較（赤シート対応）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較ペア</th>
+                <th>左側の長所</th>
+                <th>右側の長所</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap"><strong>pin型ダイオード</strong><br>vs<br><strong>ショットキーバリア（SBD）</strong></td>
+                <td><span class="cloze" tabindex="0">安価</span>、<span class="cloze" tabindex="0">逆方向耐圧が高い</span>（厚いi層による高耐圧・大電流向き）</td>
+                <td><span class="cloze" tabindex="0">高周波整流可能</span>（多数キャリア素子で逆回復時間が極小）、<span class="cloze" tabindex="0">順方向降下電圧が低い</span></td>
+              </tr>
+              <tr>
+                <td class="nowrap"><strong>パワーMOS-FET</strong><br>vs<br><strong>バイポーラトランジスタ</strong></td>
+                <td><span class="cloze" tabindex="0">高周波スイッチング可能</span>、<span class="cloze" tabindex="0">コンプリメンタリ素子が作れる</span>、低電圧では低損失・低電圧降下、電圧駆動で駆動電力が小さい</td>
+                <td><span class="cloze" tabindex="0">高耐圧・大容量素子が作れる</span>、高耐圧化しても<span class="cloze" tabindex="0">オン電圧降下が低い</span>（伝導度変調）、高電圧領域での低損失</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><strong>SiC・GaN・Ga<sub>2</sub>O<sub>3</sub></strong><br>（ワイドバンドギャップ）</td>
+                <td colspan="2">
+                  ・<strong>高耐圧・高耐熱</strong>：<span class="cloze" tabindex="0">ワイドバンドギャップ</span>（絶縁破壊電界が高い）<br>
+                  ・<strong>高効率・高速スイッチング</strong>：<span class="cloze" tabindex="0">高電子移動度</span>（オン抵抗低減）<br>
+                  ・<strong>複合効果</strong>：製品全体の小型化・高出力密度化・冷却機構の簡素化<br>
+                  ・<strong>Ga<sub>2</sub>O<sub>3</sub>（酸化ガリウム）の特長</strong>：SiC/GaNよりさらに高バンドギャップで超高耐圧が期待でき、<span class="cloze" tabindex="0">融液成長法で大型単結晶を低コスト量産</span>しやすい（課題は熱伝導率の低さ）。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2-4. コイルの誘導起電力と蓄積エネルギー -->
+      <div class="stack">
+        <div class="sub-head">
+          <h3>2-4. コイル（<span class="math">L = 400 &mu;H</span>）の誘導起電力 <span class="math">v(t)</span> 作図とエネルギー計算</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-coil">解答を隠す</button>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 740 245" width="700" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="400uHコイルの電流波形と誘導起電力波形">
+            <!-- 左：i(t) -->
+            <rect x="6" y="6" width="356" height="233" rx="8" fill="#ffffff" stroke="#d8e0ea"/>
+            <text x="184" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">入力電流波形 i(t) [A]</text>
+            <!-- グリッド -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="60" y1="50" x2="340" y2="50"/>
+              <line x1="60" y1="80" x2="340" y2="80"/>
+              <line x1="60" y1="110" x2="340" y2="110"/>
+              <line x1="60" y1="140" x2="340" y2="140"/>
+              <line x1="60" y1="170" x2="340" y2="170"/>
+              <line x1="88" y1="45" x2="88" y2="200"/>
+              <line x1="144" y1="45" x2="144" y2="200"/>
+              <line x1="214" y1="45" x2="214" y2="200"/>
+              <line x1="256" y1="45" x2="256" y2="200"/>
+              <line x1="340" y1="45" x2="340" y2="200"/>
+            </g>
+            <!-- 軸 -->
+            <g stroke="#334155" stroke-width="1.5">
+              <line x1="60" y1="42" x2="60" y2="205"/>
+              <line x1="54" y1="200" x2="348" y2="200"/>
+            </g>
+            <!-- 波形：20us=88, 60us=144, 110us=214, 140us=256, 200us=340; 10A=50, 2A=170, 0A=200 -->
+            <path d="M 60 170 L 88 170 L 144 50 L 214 200 L 256 200 C 284 200, 312 50, 340 50" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+            <g font-size="10.5" fill="#334155" font-weight="600">
+              <text x="32" y="54">10A</text>
+              <text x="38" y="174">2A</text>
+              <text x="44" y="204">0</text>
+              <text x="58" y="218">0</text>
+              <text x="82" y="218">20</text>
+              <text x="138" y="218">60</text>
+              <text x="204" y="218">110</text>
+              <text x="246" y="218">140</text>
+              <text x="322" y="218">200[&mu;s]</text>
+            </g>
+
+            <!-- 右：v(t) -->
+            <rect x="378" y="6" width="356" height="233" rx="8" fill="#ffffff" stroke="#d8e0ea"/>
+            <text x="556" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">誘導起電力波形 v(t) = L(di/dt) [V]</text>
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="432" y1="62" x2="712" y2="62"/>
+              <line x1="432" y1="194" x2="712" y2="194"/>
+              <line x1="460" y1="45" x2="460" y2="210"/>
+              <line x1="516" y1="45" x2="516" y2="210"/>
+              <line x1="586" y1="45" x2="586" y2="210"/>
+              <line x1="628" y1="45" x2="628" y2="210"/>
+              <line x1="712" y1="45" x2="712" y2="210"/>
+            </g>
+            <!-- 軸（0V = 128, +80V = 62, -80V = 194） -->
+            <g stroke="#334155" stroke-width="1.5">
+              <line x1="432" y1="42" x2="432" y2="212"/>
+              <line x1="426" y1="128" x2="720" y2="128"/>
+            </g>
+            <!-- v(t) 波形 -->
+            <path d="M 432 128 L 460 128 L 460 62 L 516 62 L 516 194 L 586 194 L 586 128 L 628 128 Q 670 30, 712 128" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+            <g font-size="10.5" fill="#334155" font-weight="600">
+              <text x="394" y="66" fill="#dc2626">+80V</text>
+              <text x="412" y="132">0V</text>
+              <text x="394" y="198" fill="#dc2626">&minus;80V</text>
+              <text x="430" y="226">0</text>
+              <text x="454" y="226">20</text>
+              <text x="510" y="226">60</text>
+              <text x="576" y="226">110</text>
+              <text x="618" y="226">140</text>
+              <text x="694" y="226">200[&mu;s]</text>
+              <text x="670" y="54" text-anchor="middle" fill="#dc2626" font-size="10">山型(&gt;+80V)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="ans-coil" class="answer-box panel">
+          <div class="grid-2">
+            <div>
+              <span class="label-tag text-primary">区間ごとの傾き計算（v = L &middot; &Delta;i / &Delta;t）</span>
+              <ul>
+                <li><span class="math">0 &sim; 20 &mu;s</span>：<span class="math">i = 2 A</span> 一定 &rarr; <strong>0 V</strong></li>
+                <li><span class="math">20 &sim; 60 &mu;s</span>：<span class="math">400 &times; 10<sup>&minus;6</sup> &times; (8 / 40 &times; 10<sup>&minus;6</sup>) =</span> <strong>+80 V</strong></li>
+                <li><span class="math">60 &sim; 110 &mu;s</span>：<span class="math">400 &times; 10<sup>&minus;6</sup> &times; (&minus;10 / 50 &times; 10<sup>&minus;6</sup>) =</span> <strong>&minus;80 V</strong></li>
+                <li><span class="math">110 &sim; 140 &mu;s</span>：<span class="math">i = 0 A</span> 一定 &rarr; <strong>0 V</strong></li>
+                <li><span class="math">140 &sim; 200 &mu;s</span>：S字曲線の微分 &rarr; 両端 0 V、中央（170 &mu;s）で最大となる<strong>山型（正弦半波状）</strong></li>
+              </ul>
+            </div>
+            <div>
+              <span class="label-tag text-success">蓄積エネルギーの最大値・最小値</span>
+              <div class="math-block math">
+                <span>W = <span class="frac"><span>1</span><span>2</span></span> L I<sup>2</sup></span>
+              </div>
+              <ul>
+                <li><strong>最大値</strong>（<span class="math">t = 60 &mu;s, 200 &mu;s</span>：<span class="math">I = 10.0 A</span>）：<br>
+                  <span class="math">0.5 &times; 4.00 &times; 10<sup>&minus;4</sup> &times; 10.0<sup>2</sup> =</span> <strong>20.0 mJ</strong></li>
+                <li><strong>最小値</strong>（<span class="math">t = 110 &sim; 140 &mu;s</span>：<span class="math">I = 0.0 A</span>）：<br>
+                  <strong>0.00 mJ</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- セクション3: 非共振非絶縁DC-DCコンバータ3種＋シミュレータ -->
+    <!-- ===================================================== -->
+    <section id="sec3" class="card study-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">3</span>
+          <h2>非共振非絶縁 DC-DCコンバータ（降圧・昇圧・昇降圧）</h2>
+        </div>
+        <span class="badge">過去問 大問2＋3種網羅＋シミュレータ</span>
+      </div>
+
+      <!-- 3種回路図SVG -->
+      <div class="svg-box">
+        <svg viewBox="0 0 840 240" width="820" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="降圧型・昇圧型・昇降圧型DC-DCコンバータの基本回路図比較">
+          <defs>
+            <marker id="arrowB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arrowR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <!-- 3枠 -->
+          <rect x="6" y="6" width="268" height="228" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+          <rect x="286" y="6" width="268" height="228" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+          <rect x="566" y="6" width="268" height="228" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+
+          <g font-size="13" font-weight="700" text-anchor="middle">
+            <text x="140" y="28" fill="#2563eb">① 降圧型（Buck）</text>
+            <text x="420" y="28" fill="#0d9488">② 昇圧型（Boost）</text>
+            <text x="700" y="28" fill="#b45309">③ 昇降圧型（極性反転）</text>
+          </g>
+          <g font-size="11" fill="#526071" text-anchor="middle">
+            <text x="140" y="44">推奨FET：P-ch（ハイサイド）</text>
+            <text x="420" y="44">推奨FET：N-ch（ローサイド）</text>
+            <text x="700" y="44">推奨FET：P-ch（ハイサイド）</text>
+          </g>
+
+          <!-- ===== 1. 降圧型 ===== -->
+          <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 電源 E -->
+            <line x1="36" y1="74" x2="36" y2="122"/>
+            <line x1="22" y1="122" x2="50" y2="122" stroke-width="2.6"/>
+            <line x1="29" y1="132" x2="43" y2="132" stroke-width="2.6"/>
+            <line x1="36" y1="132" x2="36" y2="188"/>
+            <!-- 上線 & スイッチ S -->
+            <line x1="36" y1="74" x2="66" y2="74"/>
+            <circle cx="66" cy="74" r="2.5" fill="#ffffff"/>
+            <line x1="68" y1="73" x2="96" y2="61"/>
+            <circle cx="98" cy="74" r="2.5" fill="#ffffff"/>
+            <line x1="98" y1="74" x2="122" y2="74"/>
+            <!-- コイル L -->
+            <path d="M122,74 C122,62 134,62 134,74 C134,62 146,62 146,74 C146,62 158,62 158,74 C158,62 170,62 170,74"/>
+            <line x1="170" y1="74" x2="244" y2="74"/>
+            <!-- ダイオード D（上向き） -->
+            <line x1="108" y1="74" x2="108" y2="118"/>
+            <polygon points="99,138 117,138 108,118" fill="#1e293b"/>
+            <line x1="99" y1="118" x2="117" y2="118"/>
+            <line x1="108" y1="138" x2="108" y2="188"/>
+            <!-- コンデンサ C -->
+            <line x1="196" y1="74" x2="196" y2="122"/>
+            <line x1="184" y1="122" x2="208" y2="122"/>
+            <line x1="184" y1="132" x2="208" y2="132"/>
+            <line x1="196" y1="132" x2="196" y2="188"/>
+            <!-- 負荷 R -->
+            <line x1="244" y1="74" x2="244" y2="104"/>
+            <rect x="236" y="104" width="16" height="50" fill="#f8fafc"/>
+            <line x1="244" y1="154" x2="244" y2="188"/>
+            <!-- 下線 -->
+            <line x1="36" y1="188" x2="244" y2="188"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#1e293b">
+            <text x="16" y="120">E</text>
+            <text x="80" y="57">S</text>
+            <text x="142" y="59">L</text>
+            <text x="88" y="134">D</text>
+            <text x="174" y="134">C</text>
+            <text x="255" y="134">R</text>
+            <text x="206" y="108" fill="#2563eb">+V<tspan dy="3" font-size="8.5">o</tspan></text>
+          </g>
+          <!-- 電流矢印 ON(青実線) / OFF(赤破線) -->
+          <path d="M52,84 L182,84" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowB)"/>
+          <path d="M118,176 L118,92 L182,92" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowR)"/>
+          <text x="140" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">V<tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> = d &middot; E（0 &le; V</tspan><tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> &le; E）</tspan></text>
+
+          <!-- ===== 2. 昇圧型 ===== -->
+          <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 電源 E -->
+            <line x1="316" y1="74" x2="316" y2="122"/>
+            <line x1="302" y1="122" x2="330" y2="122" stroke-width="2.6"/>
+            <line x1="309" y1="132" x2="323" y2="132" stroke-width="2.6"/>
+            <line x1="316" y1="132" x2="316" y2="188"/>
+            <!-- 上線 & コイル L -->
+            <line x1="316" y1="74" x2="336" y2="74"/>
+            <path d="M336,74 C336,62 348,62 348,74 C348,62 360,62 360,74 C360,62 372,62 372,74 C372,62 384,62 384,74"/>
+            <line x1="384" y1="74" x2="416" y2="74"/>
+            <!-- ダイオード D（右向き） -->
+            <polygon points="416,65 416,83 436,74" fill="#1e293b"/>
+            <line x1="436" y1="65" x2="436" y2="83"/>
+            <line x1="436" y1="74" x2="524" y2="74"/>
+            <!-- スイッチ S（縦・ローサイド） -->
+            <line x1="398" y1="74" x2="398" y2="112"/>
+            <circle cx="398" cy="112" r="2.5" fill="#ffffff"/>
+            <line x1="397" y1="114" x2="386" y2="142"/>
+            <circle cx="398" cy="144" r="2.5" fill="#ffffff"/>
+            <line x1="398" y1="144" x2="398" y2="188"/>
+            <!-- コンデンサ C -->
+            <line x1="476" y1="74" x2="476" y2="122"/>
+            <line x1="464" y1="122" x2="488" y2="122"/>
+            <line x1="464" y1="132" x2="488" y2="132"/>
+            <line x1="476" y1="132" x2="476" y2="188"/>
+            <!-- 負荷 R -->
+            <line x1="524" y1="74" x2="524" y2="104"/>
+            <rect x="516" y="104" width="16" height="50" fill="#f8fafc"/>
+            <line x1="524" y1="154" x2="524" y2="188"/>
+            <line x1="316" y1="188" x2="524" y2="188"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#1e293b">
+            <text x="296" y="120">E</text>
+            <text x="356" y="59">L</text>
+            <text x="406" y="134">S</text>
+            <text x="422" y="59">D</text>
+            <text x="454" y="134">C</text>
+            <text x="535" y="134">R</text>
+            <text x="486" y="108" fill="#0d9488">+V<tspan dy="3" font-size="8.5">o</tspan></text>
+          </g>
+          <path d="M332,86 L388,86 L388,166" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrowB)"/>
+          <path d="M332,94 L464,94" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowR)"/>
+          <text x="420" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d9488">V<tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> = E / (1 &minus; d)（V</tspan><tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> &ge; E）</tspan></text>
+
+          <!-- ===== 3. 昇降圧型（極性反転） ===== -->
+          <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 電源 E -->
+            <line x1="596" y1="74" x2="596" y2="122"/>
+            <line x1="582" y1="122" x2="610" y2="122" stroke-width="2.6"/>
+            <line x1="589" y1="132" x2="603" y2="132" stroke-width="2.6"/>
+            <line x1="596" y1="132" x2="596" y2="188"/>
+            <!-- スイッチ S -->
+            <line x1="596" y1="74" x2="626" y2="74"/>
+            <circle cx="626" cy="74" r="2.5" fill="#ffffff"/>
+            <line x1="628" y1="73" x2="656" y2="61"/>
+            <circle cx="658" cy="74" r="2.5" fill="#ffffff"/>
+            <line x1="658" y1="74" x2="700" y2="74"/>
+            <!-- コイル L（縦） -->
+            <line x1="676" y1="74" x2="676" y2="100"/>
+            <path d="M676,100 C688,100 688,112 676,112 C688,112 688,124 676,124 C688,124 688,136 676,136 C688,136 688,148 676,148"/>
+            <line x1="676" y1="148" x2="676" y2="188"/>
+            <!-- ダイオード D（左向き！ここ超重要） -->
+            <polygon points="720,65 720,83 700,74" fill="#1e293b"/>
+            <line x1="700" y1="65" x2="700" y2="83"/>
+            <line x1="720" y1="74" x2="804" y2="74"/>
+            <!-- コンデンサ C（下が＋） -->
+            <line x1="756" y1="74" x2="756" y2="122"/>
+            <line x1="744" y1="122" x2="768" y2="122"/>
+            <line x1="744" y1="132" x2="768" y2="132"/>
+            <line x1="756" y1="132" x2="756" y2="188"/>
+            <!-- 負荷 R -->
+            <line x1="804" y1="74" x2="804" y2="104"/>
+            <rect x="796" y="104" width="16" height="50" fill="#f8fafc"/>
+            <line x1="804" y1="154" x2="804" y2="188"/>
+            <line x1="596" y1="188" x2="804" y2="188"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#1e293b">
+            <text x="576" y="120">E</text>
+            <text x="640" y="57">S</text>
+            <text x="656" y="132">L</text>
+            <text x="706" y="59">D</text>
+            <text x="734" y="134">C</text>
+            <text x="815" y="134">R</text>
+            <text x="764" y="108" fill="#b45309">&minus;V<tspan dy="3" font-size="8.5">o</tspan></text>
+            <text x="764" y="176" fill="#b45309">+</text>
+          </g>
+          <path d="M614,86 L666,86 L666,166" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#arrowB)"/>
+          <path d="M746,88 L688,88 L688,176 L746,176" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowR)"/>
+          <text x="700" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">V<tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> = &minus;d / (1 &minus; d) &middot; E（逆極性）</tspan></text>
+        </svg>
+        <div class="svg-caption">青実線：スイッチ ON 時の電流経路 ／ 赤破線：スイッチ OFF 時の電流経路（昇降圧型はダイオードの向きが左向き・出力が逆極性になる点に注意）</div>
+      </div>
+
+      <!-- 3種比較まとめ表 -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>降圧型（Buck）</th>
+              <th>昇圧型（Boost）</th>
+              <th>昇降圧型（Buck-Boost）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>面積等価の式</strong></td>
+              <td class="math">(E &minus; V<sub>o</sub>)T<sub>on</sub> = V<sub>o</sub>T<sub>off</sub></td>
+              <td class="math">E &middot; T<sub>on</sub> = (V<sub>o</sub> &minus; E)T<sub>off</sub></td>
+              <td class="math">E &middot; T<sub>on</sub> = &minus;V<sub>o</sub> &middot; T<sub>off</sub></td>
+            </tr>
+            <tr>
+              <td><strong>出力電圧 <span class="math">V<sub>o</sub></span></strong></td>
+              <td class="math"><strong>d &middot; E</strong></td>
+              <td class="math"><strong><span class="frac"><span>1</span><span>1 &minus; d</span></span> E</strong></td>
+              <td class="math"><strong>&minus;<span class="frac"><span>d</span><span>1 &minus; d</span></span> E</strong></td>
+            </tr>
+            <tr>
+              <td><strong><span class="math">E = 24 V</span> の値</strong><br><span class="muted">d = 0.25 / 0.50 / 0.75</span></td>
+              <td>6.0 V / 12.0 V / 18.0 V</td>
+              <td>32.0 V / 48.0 V / 96.0 V</td>
+              <td><span class="cloze" tabindex="0">&minus;8.0 V / &minus;24.0 V / &minus;72.0 V</span></td>
+            </tr>
+            <tr>
+              <td><strong>スイッチ最大阻止電圧</strong></td>
+              <td class="math">E</td>
+              <td class="math">V<sub>o</sub> = <span class="frac"><span>1</span><span>1 &minus; d</span></span> E<br><span class="muted">（d=0.8で 5E）</span></td>
+              <td>
+                理論値：<span class="math">E + |V<sub>o</sub>| = <span class="frac"><span>1</span><span>1 &minus; d</span></span> E</span>（d=0.8で <strong>5E</strong>）<br>
+                <span class="muted">※過去問正答の表記は <span class="math">d/(1&minus;d)&middot;E = 4E</span>（出力電圧 <span class="math">|V<sub>o</sub>|</span> 相当）。詳細はセクション4参照。</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>コイル平均電流 <span class="math">I<sub>L</sub></span></strong></td>
+              <td class="math">I<sub>o</sub></td>
+              <td class="math"><span class="frac"><span>I<sub>o</sub></span><span>1 &minus; d</span></span></td>
+              <td class="math"><span class="frac"><span>I<sub>o</sub></span><span>1 &minus; d</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>推奨MOS-FET</strong><br><span class="muted">（自主課題より）</span></td>
+              <td><span class="cloze" tabindex="0">P-ch</span>（ハイサイドで駆動容易）</td>
+              <td><span class="cloze" tabindex="0">N-ch</span>（ソースGND基準・低オン抵抗）</td>
+              <td><span class="cloze" tabindex="0">P-ch</span>（ハイサイドで駆動容易）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4波形（v_L, i_L, i_S, i_D）解説SVG -->
+      <div class="svg-box">
+        <svg viewBox="0 0 760 285" width="730" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="昇降圧型DC-DCコンバータ連続モードの4波形 vL, iL, iS, iD">
+          <text x="380" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">連続モードの4波形（昇降圧型の例：<tspan fill="#2563eb">iL = iS + iD</tspan> になるのが鉄則）</text>
+          <!-- 時間区切り -->
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3">
+            <line x1="150" y1="30" x2="150" y2="275"/>
+            <line x1="250" y1="30" x2="250" y2="275"/>
+            <line x1="350" y1="30" x2="350" y2="275"/>
+            <line x1="450" y1="30" x2="450" y2="275"/>
+            <line x1="550" y1="30" x2="550" y2="275"/>
+            <line x1="650" y1="30" x2="650" y2="275"/>
+          </g>
+          <g font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">
+            <text x="115" y="42">OFF</text><text x="200" y="42">ON</text><text x="300" y="42">OFF</text>
+            <text x="400" y="42">ON</text><text x="500" y="42">OFF</text><text x="600" y="42">ON</text><text x="690" y="42">OFF</text>
+          </g>
+
+          <!-- v_L -->
+          <line x1="80" y1="76" x2="725" y2="76" stroke="#334155" stroke-width="1.3"/>
+          <rect x="150" y="54" width="100" height="22" fill="#dbeafe" opacity="0.7"/>
+          <rect x="250" y="76" width="100" height="22" fill="#e2e8f0" opacity="0.8"/>
+          <polyline points="80,98 150,98 150,54 250,54 250,98 350,98 350,54 450,54 450,98 550,98 550,54 650,54 650,98 720,98" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+          <g font-size="11" font-weight="700" fill="#1e293b">
+            <text x="22" y="80">v<tspan dy="3" font-size="8.5">L</tspan></text>
+            <text x="58" y="58" fill="#2563eb">E</text>
+            <text x="48" y="102" fill="#475569">&minus;|V<tspan dy="2" font-size="8">o</tspan><tspan dy="-2">|</tspan></text>
+          </g>
+
+          <!-- i_S -->
+          <line x1="80" y1="150" x2="725" y2="150" stroke="#334155" stroke-width="1.3"/>
+          <polyline points="80,150 150,150 150,132 250,114 250,150 350,150 350,132 450,114 450,150 550,150 550,132 650,114 650,150 720,150" stroke="#0d9488" stroke-width="2.4" fill="none"/>
+          <g font-size="11" font-weight="700" fill="#0d9488">
+            <text x="22" y="142">i<tspan dy="3" font-size="8.5">S</tspan></text>
+            <text x="58" y="154" fill="#334155">0</text>
+          </g>
+
+          <!-- i_L -->
+          <line x1="80" y1="210" x2="725" y2="210" stroke="#334155" stroke-width="1.3"/>
+          <polyline points="80,180 150,192 250,174 350,192 450,174 550,192 650,174 720,186" stroke="#1e293b" stroke-width="2.4" fill="none"/>
+          <g font-size="11" font-weight="700" fill="#1e293b">
+            <text x="22" y="198">i<tspan dy="3" font-size="8.5">L</tspan></text>
+            <text x="58" y="214">0</text>
+          </g>
+
+          <!-- i_D -->
+          <line x1="80" y1="268" x2="725" y2="268" stroke="#334155" stroke-width="1.3"/>
+          <line x1="80" y1="254" x2="720" y2="254" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <polyline points="80,240 150,250 150,268 250,268 250,232 350,250 350,268 450,268 450,232 550,250 550,268 650,268 650,232 720,244" stroke="#b45309" stroke-width="2.4" fill="none"/>
+          <g font-size="11" font-weight="700" fill="#b45309">
+            <text x="22" y="256">i<tspan dy="3" font-size="8.5">D</tspan></text>
+            <text x="58" y="272" fill="#334155">0</text>
+            <text x="560" y="246" fill="#dc2626" font-size="10.5">平均 I<tspan dy="2" font-size="8">D</tspan><tspan dy="-2"> = I</tspan><tspan dy="2" font-size="8">o</tspan><tspan dy="-2">（差が i</tspan><tspan dy="2" font-size="8">C</tspan><tspan dy="-2">）</tspan></text>
+          </g>
+        </svg>
+        <div class="svg-caption">連続モードでは <span class="math">i<sub>L</sub></span> が常に 0 A より大きく、ON 区間が <span class="math">i<sub>S</sub></span>、OFF 区間が <span class="math">i<sub>D</sub></span> にそのまま切り替わる（台形パルス状）。</div>
+      </div>
+
+      <!-- インタラクティブ検算シミュレータ -->
+      <div class="panel sim-panel">
+        <div class="sub-head">
+          <h3>DC-DCコンバータ 検算シミュレータ</h3>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="presetExpBtn">実験条件（4.8V / 50%）</button>
+            <button type="button" class="btn" id="presetPastBtn">過去問条件（24V / 75%）</button>
+          </div>
+        </div>
+        <div class="sim-grid">
+          <label class="sim-field">
+            <span>回路方式</span>
+            <select id="simType">
+              <option value="boost">昇圧型（Boost）</option>
+              <option value="buck">降圧型（Buck）</option>
+              <option value="buckboost">昇降圧型（極性反転）</option>
+            </select>
+          </label>
+          <label class="sim-field">
+            <span>電源電圧 E [V]</span>
+            <input id="simE" type="number" step="0.1" value="4.8" />
+          </label>
+          <label class="sim-field">
+            <span>Duty d [%]</span>
+            <input id="simD" type="number" step="1" min="1" max="95" value="50" />
+          </label>
+          <label class="sim-field">
+            <span>インダクタ L [&mu;H]</span>
+            <input id="simL" type="number" step="10" min="1" value="100" />
+          </label>
+          <label class="sim-field">
+            <span>周波数 f [kHz]</span>
+            <input id="simF" type="number" step="10" min="1" value="100" />
+          </label>
+          <label class="sim-field">
+            <span>負荷抵抗 R [&Omega;]</span>
+            <input id="simR" type="number" step="5" min="1" value="100" />
+          </label>
+        </div>
+        <div class="sim-results">
+          <div class="sim-metric">
+            <div class="sim-metric-label">出力電圧 V<sub>o</sub></div>
+            <div class="sim-metric-value text-primary" id="outVo">-</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">リップル全振幅 &Delta;I<sub>L,p-p</sub></div>
+            <div class="sim-metric-value text-success" id="outRipplePP">-</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">片振幅（&Delta;I/2） / AC RMS</div>
+            <div class="sim-metric-value" id="outRippleHalf">-</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">スイッチ最大阻止電圧（理論）</div>
+            <div class="sim-metric-value" id="outVmax">-</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">動作モード判定（平均 I<sub>L</sub>）</div>
+            <div class="sim-metric-value" id="outMode" style="font-size: 13px;">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- セクション4: 回生機能付きHブリッジ ＆ 絶縁型DC-DCコンバータ -->
+    <!-- ===================================================== -->
+    <section id="sec4" class="card study-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">4</span>
+          <h2>Hブリッジ回路（力行・回生制動）＆ 絶縁型コンバータ</h2>
+        </div>
+        <span class="badge">過去問 大問3・大問4①</span>
+      </div>
+
+      <!-- 4-1. Hブリッジ回路図 SVG -->
+      <div class="stack">
+        <h3>4-1. コンプリメンタリ Hブリッジ回路（P-ch / N-ch・エンハンスメント型・ボディダイオード）</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 310" width="610" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PchとNchパワーMOSFETによるHブリッジ回路と力行・回生制動の電流経路">
+            <!-- 電源 E -->
+            <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="62" y1="38" x2="62" y2="142"/>
+              <line x1="46" y1="142" x2="78" y2="142" stroke-width="2.8"/>
+              <line x1="54" y1="154" x2="70" y2="154" stroke-width="2.8"/>
+              <line x1="62" y1="154" x2="62" y2="268"/>
+              <!-- 上下電源レール -->
+              <line x1="62" y1="38" x2="495" y2="38"/>
+              <line x1="62" y1="268" x2="495" y2="268"/>
+
+              <!-- 左レグ（T1: P-ch, T3: N-ch） -->
+              <line x1="205" y1="38" x2="205" y2="66"/>
+              <line x1="205" y1="112" x2="205" y2="196"/>
+              <line x1="205" y1="242" x2="205" y2="268"/>
+              <!-- 右レグ（T2: P-ch, T4: N-ch） -->
+              <line x1="495" y1="38" x2="495" y2="66"/>
+              <line x1="495" y1="112" x2="495" y2="196"/>
+              <line x1="495" y1="242" x2="495" y2="268"/>
+
+              <!-- 中央ブリッジ：L と M -->
+              <line x1="205" y1="154" x2="255" y2="154"/>
+              <circle cx="205" cy="154" r="3.5" fill="#1e293b"/>
+              <circle cx="495" cy="154" r="3.5" fill="#1e293b"/>
+              <!-- コイル L -->
+              <path d="M255,154 C255,140 269,140 269,154 C269,140 283,140 283,154 C283,140 297,140 297,154 C297,140 311,140 311,154"/>
+              <line x1="311" y1="154" x2="365" y2="154"/>
+              <!-- モータ M -->
+              <circle cx="395" cy="154" r="24" fill="#ffffff"/>
+              <line x1="365" y1="147" x2="372" y2="147"/>
+              <line x1="365" y1="161" x2="372" y2="161"/>
+              <line x1="418" y1="147" x2="425" y2="147"/>
+              <line x1="418" y1="161" x2="425" y2="161"/>
+              <line x1="425" y1="154" x2="495" y2="154"/>
+            </g>
+
+            <!-- T1 (P-ch エンハンスメント型 + BD1) -->
+            <g stroke="#1e293b" stroke-width="1.8">
+              <circle cx="205" cy="89" r="23" fill="#eff6ff" stroke="#93c5fd"/>
+              <!-- ゲート -->
+              <line x1="166" y1="100" x2="188" y2="100"/>
+              <line x1="188" y1="74" x2="188" y2="104"/>
+              <!-- チャネル破線（エンハンスメント型：3分割） -->
+              <line x1="194" y1="74" x2="194" y2="82"/>
+              <line x1="194" y1="85" x2="194" y2="93"/>
+              <line x1="194" y1="96" x2="194" y2="104"/>
+              <!-- S(上), D(下), 基板矢印（P-chは外向き右→） -->
+              <line x1="194" y1="78" x2="205" y2="78"/>
+              <line x1="194" y1="89" x2="205" y2="89"/>
+              <line x1="194" y1="100" x2="205" y2="100"/>
+              <line x1="205" y1="66" x2="205" y2="78"/>
+              <line x1="205" y1="89" x2="205" y2="112"/>
+              <polygon points="196,86 203,89 196,92" fill="#1e293b"/>
+              <!-- ボディダイオード BD1（上向き） -->
+              <line x1="217" y1="75" x2="217" y2="103"/>
+              <line x1="205" y1="75" x2="217" y2="75"/>
+              <line x1="205" y1="103" x2="217" y2="103"/>
+              <polygon points="212,93 222,93 217,84" fill="#2563eb" stroke="#2563eb"/>
+              <line x1="212" y1="84" x2="222" y2="84" stroke="#2563eb"/>
+            </g>
+
+            <!-- T2 (P-ch + BD2) -->
+            <g stroke="#1e293b" stroke-width="1.8">
+              <circle cx="495" cy="89" r="23" fill="#eff6ff" stroke="#93c5fd"/>
+              <line x1="456" y1="100" x2="478" y2="100"/>
+              <line x1="478" y1="74" x2="478" y2="104"/>
+              <line x1="484" y1="74" x2="484" y2="82"/>
+              <line x1="484" y1="85" x2="484" y2="93"/>
+              <line x1="484" y1="96" x2="484" y2="104"/>
+              <line x1="484" y1="78" x2="495" y2="78"/>
+              <line x1="484" y1="89" x2="495" y2="89"/>
+              <line x1="484" y1="100" x2="495" y2="100"/>
+              <line x1="495" y1="66" x2="495" y2="78"/>
+              <line x1="495" y1="89" x2="495" y2="112"/>
+              <polygon points="486,86 493,89 486,92" fill="#1e293b"/>
+              <line x1="507" y1="75" x2="507" y2="103"/>
+              <line x1="495" y1="75" x2="507" y2="75"/>
+              <line x1="495" y1="103" x2="507" y2="103"/>
+              <polygon points="502,93 512,93 507,84" fill="#2563eb" stroke="#2563eb"/>
+              <line x1="502" y1="84" x2="512" y2="84" stroke="#2563eb"/>
+            </g>
+
+            <!-- T3 (N-ch + BD3) -->
+            <g stroke="#1e293b" stroke-width="1.8">
+              <circle cx="205" cy="219" r="23" fill="#f0fdf4" stroke="#86efac"/>
+              <line x1="166" y1="230" x2="188" y2="230"/>
+              <line x1="188" y1="204" x2="188" y2="234"/>
+              <line x1="194" y1="204" x2="194" y2="212"/>
+              <line x1="194" y1="215" x2="194" y2="223"/>
+              <line x1="194" y1="226" x2="194" y2="234"/>
+              <line x1="194" y1="208" x2="205" y2="208"/>
+              <line x1="194" y1="219" x2="205" y2="219"/>
+              <line x1="194" y1="230" x2="205" y2="230"/>
+              <line x1="205" y1="196" x2="205" y2="208"/>
+              <line x1="205" y1="219" x2="205" y2="242"/>
+              <!-- N-ch矢印（チャネル向き左←） -->
+              <polygon points="203,216 196,219 203,222" fill="#1e293b"/>
+              <line x1="217" y1="205" x2="217" y2="233"/>
+              <line x1="205" y1="205" x2="217" y2="205"/>
+              <line x1="205" y1="233" x2="217" y2="233"/>
+              <polygon points="212,223 222,223 217,214" fill="#15803d" stroke="#15803d"/>
+              <line x1="212" y1="214" x2="222" y2="214" stroke="#15803d"/>
+            </g>
+
+            <!-- T4 (N-ch + BD4) -->
+            <g stroke="#1e293b" stroke-width="1.8">
+              <circle cx="495" cy="219" r="23" fill="#f0fdf4" stroke="#86efac"/>
+              <line x1="456" y1="230" x2="478" y2="230"/>
+              <line x1="478" y1="204" x2="478" y2="234"/>
+              <line x1="484" y1="204" x2="484" y2="212"/>
+              <line x1="484" y1="215" x2="484" y2="223"/>
+              <line x1="484" y1="226" x2="484" y2="234"/>
+              <line x1="484" y1="208" x2="495" y2="208"/>
+              <line x1="484" y1="219" x2="495" y2="219"/>
+              <line x1="484" y1="230" x2="495" y2="230"/>
+              <line x1="495" y1="196" x2="495" y2="208"/>
+              <line x1="495" y1="219" x2="495" y2="242"/>
+              <polygon points="493,216 486,219 493,222" fill="#1e293b"/>
+              <line x1="507" y1="205" x2="507" y2="233"/>
+              <line x1="495" y1="205" x2="507" y2="205"/>
+              <line x1="495" y1="233" x2="507" y2="233"/>
+              <polygon points="502,223 512,223 507,214" fill="#15803d" stroke="#15803d"/>
+              <line x1="502" y1="214" x2="512" y2="214" stroke="#15803d"/>
+            </g>
+
+            <!-- ラベル -->
+            <g font-size="12" font-weight="700" fill="#1e293b">
+              <text x="16" y="152">E [V]</text>
+              <text x="46" y="135">+</text>
+              <text x="148" y="84" fill="#2563eb">T<tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> (P-ch)</tspan></text>
+              <text x="524" y="84" fill="#2563eb">T<tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> (P-ch)</tspan></text>
+              <text x="148" y="216" fill="#15803d">T<tspan dy="3" font-size="9">3</tspan><tspan dy="-3"> (N-ch)</tspan></text>
+              <text x="524" y="216" fill="#15803d">T<tspan dy="3" font-size="9">4</tspan><tspan dy="-3"> (N-ch)</tspan></text>
+              <text x="278" y="136">L</text>
+              <text x="389" y="159" font-size="16">M</text>
+              <text x="360" y="176" fill="#dc2626">+</text>
+              <text x="424" y="176">&minus;</text>
+            </g>
+
+            <!-- 凡例 -->
+            <g font-size="11.5" font-weight="600">
+              <text x="80" y="298" fill="#2563eb">● 力行：T1 ON継続・T4 PWM（還流：BD2 → T1）</text>
+              <text x="372" y="298" fill="#dc2626">● 制動：T1,T2 OFF・T3 PWM（回生：BD1 → E → BD4）</text>
+            </g>
+          </svg>
+          <div class="svg-caption">MOS-FET 記号の3条件：① P-ch / N-ch の矢印向き、② エンハンスメント型（チャネル3分割破線）、③ ボディダイオード（全て上向き）</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <span class="label-tag text-primary">4-2. 正転力行の動作説明（模範解答）</span>
+            <p>
+              コンプリメンタリ構成では、<strong>ハイサイド P-ch（<span class="cloze" tabindex="0">T<sub>1</sub></span>）を ON 継続</strong>、<strong>ローサイド N-ch（<span class="cloze" tabindex="0">T<sub>4</sub></span>）で PWM 制御</strong>する方が効率が高い。
+            </p>
+            <ul>
+              <li><strong><span class="math">T<sub>4</sub></span> ON 時</strong>：<span class="math">E(+) &rarr; T<sub>1</sub> &rarr; L &rarr; M &rarr; T<sub>4</sub> &rarr; E(&minus;)</span> で電流が流れ、同時に <span class="math">L</span> にエネルギーが蓄積される。</li>
+              <li><strong><span class="math">T<sub>4</sub></span> OFF 時</strong>：<span class="math">L</span> のエネルギー放出により電流が継続され、<span class="cloze" tabindex="0">L &rarr; M &rarr; BD<sub>2</sub> &rarr; T<sub>1</sub> &rarr; L</span> の還流ループを形成し、正転方向の運動エネルギーに変換される。</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <span class="label-tag text-error">4-3. 正転回生制動 ＆ デッドタイム</span>
+            <p>
+              <strong><span class="cloze" tabindex="0">T<sub>1</sub>, T<sub>2</sub></span> を OFF</strong>、<strong><span class="cloze" tabindex="0">T<sub>3</sub></span> のみ PWM 制御</strong>して回生制動を行う。
+            </p>
+            <ul>
+              <li><strong><span class="math">T<sub>3</sub></span> ON 時</strong>：モータ誘導起電力を電源に <span class="cloze" tabindex="0">M &rarr; L &rarr; T<sub>3</sub> &rarr; BD<sub>4</sub> &rarr; M</span> のループを作り、<span class="math">L</span> にエネルギー蓄積。</li>
+              <li><strong><span class="math">T<sub>3</sub></span> OFF 時</strong>：<span class="cloze" tabindex="0">M &rarr; L &rarr; BD<sub>1</sub> &rarr; E &rarr; BD<sub>4</sub> &rarr; M</span> のループを作り、<span class="math">M</span> と <span class="math">L</span> の誘導起電力が足し合わされて <span class="math">E</span> に回生される。</li>
+              <li><strong>切替時の全停止時間</strong>：名称＝<span class="cloze" tabindex="0">デッドタイム</span>。設けないと<span class="cloze" tabindex="0">貫通電流によるスイッチング素子の焼損</span>が起きる。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-4. 絶縁型DC-DCコンバータ（IGBT・教科書準拠） -->
+      <div class="stack">
+        <h3>4-4. 非共振絶縁型 DC-DCコンバータ（スイッチ＝IGBT・教科書図5.10／5.12準拠）</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 780 230" width="760" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IGBTを用いたフライバックコンバータとフォワードコンバータの回路図">
+            <rect x="6" y="6" width="374" height="218" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+            <rect x="400" y="6" width="374" height="218" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+
+            <text x="193" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">ⅱ）フライバックコンバータ（おすすめ・逆極性）</text>
+            <text x="587" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0d9488">ⅰ）フォワードコンバータ（教科書簡略版・減極性）</text>
+
+            <!-- ===== 左：フライバック（図5.12準拠＋IGBT） ===== -->
+            <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- E -->
+              <line x1="36" y1="54" x2="36" y2="108"/>
+              <line x1="22" y1="108" x2="50" y2="108" stroke-width="2.6"/>
+              <line x1="29" y1="118" x2="43" y2="118" stroke-width="2.6"/>
+              <line x1="36" y1="118" x2="36" y2="196"/>
+              <!-- 一次側 -->
+              <line x1="36" y1="54" x2="150" y2="54"/>
+              <path d="M150,54 C162,54 162,68 150,68 C162,68 162,82 150,82 C162,82 162,96 150,96 C162,96 162,110 150,110"/>
+              <line x1="150" y1="110" x2="150" y2="132"/>
+              <!-- IGBT -->
+              <line x1="122" y1="164" x2="136" y2="164"/>
+              <line x1="136" y1="142" x2="136" y2="168"/>
+              <line x1="141" y1="142" x2="141" y2="168"/>
+              <line x1="141" y1="148" x2="150" y2="132"/>
+              <line x1="141" y1="162" x2="150" y2="178"/>
+              <polygon points="145,168 150,176 142,174" fill="#1e293b"/>
+              <line x1="150" y1="178" x2="150" y2="196"/>
+              <line x1="36" y1="196" x2="150" y2="196"/>
+              <!-- トランス鉄心 -->
+              <line x1="172" y1="52" x2="172" y2="122" stroke-width="1.6"/>
+              <line x1="178" y1="52" x2="178" y2="122" stroke-width="1.6"/>
+              <!-- 二次側 -->
+              <path d="M200,54 C188,54 188,68 200,68 C188,68 188,82 200,82 C188,82 188,96 200,96 C188,96 188,110 200,110"/>
+              <line x1="200" y1="54" x2="246" y2="54"/>
+              <!-- ダイオード D -->
+              <polygon points="246,45 246,63 266,54" fill="#1e293b"/>
+              <line x1="266" y1="45" x2="266" y2="63"/>
+              <line x1="266" y1="54" x2="346" y2="54"/>
+              <!-- C -->
+              <line x1="296" y1="54" x2="296" y2="112"/>
+              <line x1="284" y1="112" x2="308" y2="112"/>
+              <line x1="284" y1="122" x2="308" y2="122"/>
+              <line x1="296" y1="122" x2="296" y2="196"/>
+              <!-- 出力端子 -->
+              <circle cx="350" cy="54" r="3.2" fill="#ffffff"/>
+              <circle cx="350" cy="196" r="3.2" fill="#ffffff"/>
+              <line x1="200" y1="110" x2="200" y2="196"/>
+              <line x1="200" y1="196" x2="346" y2="196"/>
+            </g>
+            <!-- 極性ドット（逆極性：一次上・二次下！） -->
+            <circle cx="141" cy="58" r="3.5" fill="#dc2626"/>
+            <circle cx="209" cy="106" r="3.5" fill="#dc2626"/>
+            <g font-size="11" font-weight="700" fill="#1e293b">
+              <text x="14" y="106">E</text>
+              <text x="68" y="88" fill="#2563eb" font-size="10.5">ON時 i<tspan dy="2" font-size="8">1</tspan></text>
+              <text x="92" y="160" fill="#2563eb">IGBT</text>
+              <text x="250" y="42">D</text>
+              <text x="275" y="122">C</text>
+              <text x="220" y="96" fill="#dc2626" font-size="10.5">OFF時 i<tspan dy="2" font-size="8">2</tspan></text>
+              <text x="193" y="214" text-anchor="middle" fill="#dc2626" font-size="10.5">★黒点「●」が一次上・二次下（逆極性）！</text>
+            </g>
+
+            <!-- ===== 右：フォワード（図5.10準拠＋IGBT・リセット巻線なし） ===== -->
+            <g stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- E -->
+              <line x1="426" y1="54" x2="426" y2="108"/>
+              <line x1="412" y1="108" x2="440" y2="108" stroke-width="2.6"/>
+              <line x1="419" y1="118" x2="433" y2="118" stroke-width="2.6"/>
+              <line x1="426" y1="118" x2="426" y2="196"/>
+              <!-- 一次巻線＋IGBT -->
+              <line x1="426" y1="54" x2="516" y2="54"/>
+              <path d="M516,54 C528,54 528,68 516,68 C528,68 528,82 516,82 C528,82 528,96 516,96 C528,96 528,110 516,110"/>
+              <line x1="516" y1="110" x2="516" y2="132"/>
+              <!-- IGBT -->
+              <line x1="488" y1="164" x2="502" y2="164"/>
+              <line x1="502" y1="142" x2="502" y2="168"/>
+              <line x1="507" y1="142" x2="507" y2="168"/>
+              <line x1="507" y1="148" x2="516" y2="132"/>
+              <line x1="507" y1="162" x2="516" y2="178"/>
+              <polygon points="511,168 516,176 508,174" fill="#1e293b"/>
+              <line x1="516" y1="178" x2="516" y2="196"/>
+              <line x1="426" y1="196" x2="516" y2="196"/>
+              <!-- 鉄心 -->
+              <line x1="538" y1="52" x2="538" y2="122" stroke-width="1.6"/>
+              <line x1="544" y1="52" x2="544" y2="122" stroke-width="1.6"/>
+              <!-- 二次側（同極性＝減極性） -->
+              <path d="M566,54 C554,54 554,68 566,68 C554,68 554,82 566,82 C554,82 554,96 566,96 C554,96 554,110 566,110"/>
+              <line x1="566" y1="54" x2="594" y2="54"/>
+              <!-- D1 -->
+              <polygon points="594,46 594,62 612,54" fill="#1e293b"/>
+              <line x1="612" y1="46" x2="612" y2="62"/>
+              <line x1="612" y1="54" x2="640" y2="54"/>
+              <!-- D2（還流・上向き） -->
+              <line x1="628" y1="54" x2="628" y2="112"/>
+              <polygon points="620,128 636,128 628,112" fill="#1e293b"/>
+              <line x1="620" y1="112" x2="636" y2="112"/>
+              <line x1="628" y1="128" x2="628" y2="196"/>
+              <!-- L -->
+              <path d="M640,54 C640,42 652,42 652,54 C652,42 664,42 664,54 C664,42 676,42 676,54 C676,42 688,42 688,54"/>
+              <line x1="688" y1="54" x2="752" y2="54"/>
+              <!-- C（電解コンデンサ・上が＋） -->
+              <line x1="714" y1="54" x2="714" y2="112"/>
+              <line x1="702" y1="112" x2="726" y2="112"/>
+              <line x1="702" y1="122" x2="726" y2="122"/>
+              <line x1="714" y1="122" x2="714" y2="196"/>
+              <!-- 出力端子 -->
+              <circle cx="756" cy="54" r="3.2" fill="#ffffff"/>
+              <circle cx="756" cy="196" r="3.2" fill="#ffffff"/>
+              <line x1="566" y1="110" x2="566" y2="196"/>
+              <line x1="566" y1="196" x2="752" y2="196"/>
+            </g>
+            <!-- 極性ドット（減極性／同極性：一次上・二次上） -->
+            <circle cx="507" cy="58" r="3.5" fill="#0d9488"/>
+            <circle cx="575" cy="58" r="3.5" fill="#0d9488"/>
+            <g font-size="11" font-weight="700" fill="#1e293b">
+              <text x="406" y="106">E</text>
+              <text x="452" y="88" fill="#0d9488" font-size="10.5">ON時 i<tspan dy="2" font-size="8">1</tspan></text>
+              <text x="456" y="160" fill="#0d9488">IGBT</text>
+              <text x="598" y="42">D<tspan dy="2" font-size="8">1</tspan></text>
+              <text x="602" y="124">D<tspan dy="2" font-size="8">2</tspan></text>
+              <text x="658" y="40">L</text>
+              <text x="722" y="106">+</text>
+              <text x="694" y="124">C</text>
+              <text x="578" y="106" fill="#0d9488" font-size="10">ON: i<tspan dy="2" font-size="8">T</tspan></text>
+              <text x="644" y="152" fill="#dc2626" font-size="10">OFF: i<tspan dy="2" font-size="8">D</tspan></text>
+              <text x="722" y="44" font-size="10.5">i<tspan dy="2" font-size="8">2</tspan>&rarr;</text>
+              <text x="587" y="214" text-anchor="middle" fill="#0d9488" font-size="10.5">★黒点「●」が一次上・二次上（減極性／同極性）！</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <span class="label-tag text-primary">ⅱ）フライバックコンバータの動作説明（教科書 p.47 準拠）</span>
+            <p>
+              1次・2次巻線の巻き始めが逆になる<span class="cloze" tabindex="0">逆極性</span>の変圧器を用いる。<br>
+              <strong>IGBT オン時</strong>：1次巻線に電流 <span class="math">i<sub>1</sub></span> が流れるが、逆極性のためダイオード <span class="math">D</span> で阻止され2次巻線には電流が流れない。この間、1次巻線のインダクタンスにエネルギーを蓄積する。<br>
+              <strong>IGBT オフ時</strong>：蓄積エネルギーが誘導起電力となって <span class="math">D</span> を導通させ、変圧器からエネルギーが放出され2次巻線に電流 <span class="math">i<sub>2</sub></span> が流れる（昇圧チョッパに似た動作・数100 W 以下の電源向き）。
+            </p>
+          </div>
+          <div class="panel">
+            <span class="label-tag text-success">ⅰ）フォワードコンバータの動作説明（教科書 p.45〜46 準拠）</span>
+            <p>
+              降圧チョッパを絶縁した構成で、同じ側が同一極性になる<span class="cloze" tabindex="0">減極性</span>の変圧器を用いる。<br>
+              <strong>IGBT オン時</strong>：1次電流 <span class="math">i<sub>1</sub></span> が立ち上がると2次側にも同極性の電圧が誘導され、<span class="math">D<sub>1</sub></span> が導通して1次・2次巻線に同時に電流 <span class="math">i<sub>1</sub>, i<sub>T</sub></span> が流れる（同時に <span class="math">L</span> にもエネルギー蓄積）。<br>
+              <strong>IGBT オフ時</strong>：<span class="math">D<sub>1</sub></span> もオフとなり、<span class="math">L</span> の蓄積エネルギーが還流ダイオード <span class="math">D<sub>2</sub></span> を導通させて <span class="math">i<sub>D</sub></span> が流れる。出力電流 <span class="math">i<sub>2</sub></span> は <span class="math">i<sub>T</sub></span> と <span class="math">i<sub>D</sub></span> が交互に供給する。
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-warn">
+          <strong>過去問 大問4②「昇降圧回路の最大阻止電圧（<span class="math">d = 0.800</span>）」の注意点と戦略</strong><br>
+          ・<strong>教科書（演習3.3・解図3.2）および回路理論上の正解</strong>：昇降圧回路でスイッチ OFF 時、スイッチ両端には電源電圧 <span class="math">E</span> と出力電圧の大きさ <span class="math">|V<sub>o</sub>| = d/(1&minus;d)&middot;E = 4E</span> の和がかかるため、最大阻止電圧は
+          <span class="math">V<sub>S,max</sub> = E + |V<sub>o</sub>| = E / (1 &minus; d) = <strong>5E [V]</strong></span>（教科書の昇圧回路例 <span class="math">E = 100 V, d = 0.8</span> でも <span class="math">v<sub>S</sub> = 500 V = 5E</span>、<span class="math">v<sub>L</sub> = 400 V = 4E</span>）。<br>
+          ・<strong>過去問正答とのズレ</strong>：配布された過去問正答には <span class="math">E&middot;d/(1&minus;d) = 4E</span> と記載されている。大問4が「①〜③から2問選択」なら <strong>①（フライバック）と③（SiC/GaN）を選ぶのが最も安全</strong>。②を解く場合は「<span class="math">|V<sub>o</sub>| = 4E</span>、<span class="math">V<sub>S,max</sub> = E + |V<sub>o</sub>| = 5E</span>」と途中式を明記すると安心です。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- セクション5: 今年の自主課題4回分まとめ ＆ A4持ち込みチェック -->
+    <!-- ===================================================== -->
+    <section id="sec5" class="card study-section stack">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">5</span>
+          <h2>自主課題4回分の要点 ＆ A4持ち込みチェックリスト</h2>
+        </div>
+        <span class="badge badge-warn">新規出題の狙い目</span>
+      </div>
+
+      <!-- 5-1. ソフトスイッチング軌跡 SVG -->
+      <div class="stack">
+        <h3>5-1. ハードスイッチング vs ソフトスイッチングの状態遷移軌跡</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 700 225" width="670" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ハードスイッチングとソフトスイッチングのVCE-IC状態遷移軌跡比較">
+            <rect x="6" y="6" width="336" height="213" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+            <rect x="358" y="6" width="336" height="213" rx="9" fill="#ffffff" stroke="#d8e0ea"/>
+
+            <text x="174" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">ハードスイッチング（損失 大）</text>
+            <text x="526" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">ソフトスイッチング（ZVS / ZCS・損失 理論上0）</text>
+
+            <!-- 左：ハード -->
+            <g stroke="#334155" stroke-width="1.6">
+              <line x1="60" y1="42" x2="60" y2="188"/>
+              <line x1="54" y1="184" x2="316" y2="184"/>
+            </g>
+            <!-- 飽和線 -->
+            <line x1="60" y1="184" x2="82" y2="50" stroke="#94a3b8" stroke-width="1.3"/>
+            <!-- 負荷線（直線遷移） -->
+            <line x1="78" y1="68" x2="278" y2="184" stroke="#dc2626" stroke-width="3"/>
+            <!-- 損失大領域ハイライト -->
+            <circle cx="178" cy="126" r="24" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3 2"/>
+            <circle cx="78" cy="68" r="4.5" fill="#2563eb"/>
+            <circle cx="278" cy="184" r="4.5" fill="#2563eb"/>
+            <g font-size="11" font-weight="700" fill="#1e293b">
+              <text x="20" y="54">I<tspan dy="3" font-size="8.5">C</tspan></text>
+              <text x="242" y="206">V<tspan dy="3" font-size="8.5">CE</tspan></text>
+              <text x="34" y="72">I<tspan dy="3" font-size="8.5">L0</tspan></text>
+              <text x="273" y="200">E</text>
+              <text x="88" y="65" fill="#2563eb">ON（飽和）</text>
+              <text x="246" y="175" fill="#2563eb">OFF（遮断）</text>
+              <text x="178" y="129" text-anchor="middle" fill="#b91c1c" font-size="10">V&times;I 大</text>
+            </g>
+
+            <!-- 右：ソフト -->
+            <g stroke="#334155" stroke-width="1.6">
+              <line x1="412" y1="42" x2="412" y2="188"/>
+              <line x1="406" y1="184" x2="668" y2="184"/>
+            </g>
+            <line x1="412" y1="184" x2="434" y2="50" stroke="#94a3b8" stroke-width="1.3"/>
+            <!-- 参考負荷線 -->
+            <line x1="430" y1="68" x2="630" y2="184" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <!-- 原点寄りにへこむ軌跡 -->
+            <path d="M 430 68 Q 422 178, 630 184" stroke="#15803d" stroke-width="3" fill="none"/>
+            <circle cx="430" cy="68" r="4.5" fill="#2563eb"/>
+            <circle cx="630" cy="184" r="4.5" fill="#2563eb"/>
+            <g font-size="11" font-weight="700" fill="#1e293b">
+              <text x="372" y="54">I<tspan dy="3" font-size="8.5">C</tspan></text>
+              <text x="594" y="206">V<tspan dy="3" font-size="8.5">CE</tspan></text>
+              <text x="386" y="72">I<tspan dy="3" font-size="8.5">L0</tspan></text>
+              <text x="625" y="200">E</text>
+              <text x="442" y="65" fill="#2563eb">ON（飽和）</text>
+              <text x="598" y="175" fill="#2563eb">OFF（遮断）</text>
+              <text x="505" y="156" fill="#15803d" font-size="10.5">共振で原点寄りを通過（V&times;I &approx; 0）</text>
+            </g>
+          </svg>
+        </div>
+        <p class="muted">
+          <strong>説明ポイント</strong>：ハードスイッチングはターンON／OFF時に電圧と電流が同時に逆向きへ変化するため活性領域（<span class="math">V<sub>CE</sub> &times; I<sub>C</sub></span> が大きい領域）を通過し損失が大きい。ソフトスイッチングは部分的に<span class="cloze" tabindex="0">共振回路</span>を挿入し、電圧または電流の変化を遅らせて<strong>同時に変化しない</strong>ようにすることで、遷移軌跡を原点側へ引き寄せ、スイッチング損失を理論上ゼロにする。
+        </p>
+      </div>
+
+      <!-- 5-2. 自主課題の4大テーマ -->
+      <div class="grid-2">
+        <div class="panel">
+          <span class="label-tag text-primary">5-2. 高耐圧高速ダイオード（Si pin/FRD vs SiC SBD）</span>
+          <ul>
+            <li><strong>Si pin ダイオード</strong>：p-i-n 構造の厚い高抵抗 i 層で高耐圧を実現。伝導度変調で低オン抵抗だが、少数キャリア蓄積により<span class="cloze" tabindex="0">逆回復時間 t<sub>rr</sub> が長く</span>高速不向き。</li>
+            <li><strong>Si FRD（ファストリカバリ）</strong>：pin 構造に重金属拡散等でライフタイムキラーを導入し、少数キャリア再結合を速めて <span class="math">t<sub>rr</sub></span> を短縮。</li>
+            <li><strong>SiC SBD</strong>：金属-半導体接合の<span class="cloze" tabindex="0">多数キャリア素子</span>なので逆回復電流がほぼゼロ。SiCの高い絶縁破壊電界により、Siでは困難だった高耐圧SBDを実現。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="label-tag text-primary">5-3. 回転機（MGセット）による直流昇圧と効率比較</span>
+          <ul>
+            <li><strong>方式</strong>：低電圧直流電源で<span class="cloze" tabindex="0">他励直流電動機（DCM）</span>を回転させ、同軸直結した<span class="cloze" tabindex="0">他励直流発電機（DCG）</span>で高い直流電圧を発生させる（界磁電流や巻数比で昇圧）。</li>
+            <li><strong>効率比較計算</strong>：直流機1台が 90.0% なら2台直結の総合効率は<br>
+              <span class="math">0.900 &times; 0.900 =</span> <span class="cloze" tabindex="0">81.0%</span><br>
+              &rarr; DC-DCコンバータ（<strong>85.0%</strong>）の方が <strong>4.0ポイント高効率</strong>で、さらに小型・軽量・保守容易。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="label-tag text-primary">5-4. EV/HV で電池側に昇圧型双方向DC-DCを使う利点</span>
+          <ul>
+            <li>電池電圧を昇圧してインバータへ供給することで、<strong>同じ出力でも電流を小さく</strong>でき、<span class="cloze" tabindex="0">銅損（I<sup>2</sup>R）低減</span>・配線細径化・モータやインバータの小型高効率化ができる。</li>
+            <li>電池の<strong>直列セル数を削減</strong>でき、コスト・体積を抑えられる。</li>
+            <li>高速回転時の高い逆起電力に打ち勝って高出力を維持できる。</li>
+            <li><strong>双方向</strong>のため、回生制動時は逆に<span class="cloze" tabindex="0">降圧動作</span>させて電池へ充電できる。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="label-tag text-primary">5-5. リアクトルにカットコア（エアギャップ）を使う利点</span>
+          <ul>
+            <li><strong><span class="cloze" tabindex="0">磁気飽和の防止</span>（直流重畳特性の改善）</strong>：磁路に空隙を設けて磁気抵抗を高めることで、大電流が流れても磁束密度が飽和しにくくなり、インダクタンス <span class="math">L</span> の低下を防ぐ（線形特性維持）。</li>
+            <li><strong><span class="cloze" tabindex="0">磁気エネルギーの蓄積</span></strong>：透磁率の低いギャップ空間に大部分の磁気エネルギーを蓄えられるため、高効率なエネルギー変換が可能になる。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="label-tag text-primary">5-6. Siパワーデバイスの構造と動作（MOS-FET・IGBT・SIT）</span>
+        <div class="grid-3">
+          <div>
+            <strong>パワーMOS-FET</strong><br>
+            <span class="muted">縦型DMOS構造（n<sup>+</sup>/p/n<sup>&minus;</sup>/n<sup>+</sup>）。ゲート電圧でp層表面に反転チャネルを形成して多数キャリア（電子）で導通。高速だが高耐圧化するとドリフト層抵抗が増大。</span>
+          </div>
+          <div>
+            <strong>IGBT</strong><br>
+            <span class="muted">MOS-FETのドレイン側にp<sup>+</sup>コレクタ層を追加した複合構造。ゲートは電圧駆動で容易、オン時はp<sup>+</sup>からの正孔注入（<span class="cloze" tabindex="0">伝導度変調</span>）で高耐圧でも低オン電圧。</span>
+          </div>
+          <div>
+            <strong>SIT（静電誘導トランジスタ）</strong><br>
+            <span class="muted">縦型JFETを短チャネル化した構造。ゲート電圧で空乏層幅（電位障壁の高さ）を制御し主電流を流す。多数キャリア動作で超高速・低雑音・大電力高周波向け。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4持ち込みチェックリスト -->
+      <div class="panel">
+        <span class="label-tag text-success">A4持ち込み資料 書き込みチェックリスト（チェックは端末に保存されます）</span>
+        <ul class="checklist" id="a4Checklist">
+          <li><input type="checkbox" data-key="pe_c1"><span>Hブリッジ Duty=50% の <span class="math">v<sub>L</sub>, i<sub>L</sub></span> 波形（力行・制動両方＋極性定義）</span></li>
+          <li><input type="checkbox" data-key="pe_c2"><span>リップル電流の式＆計算（<span class="math">E = 4.8 V</span>、p-p / 片振幅 / AC RMS）</span></li>
+          <li><input type="checkbox" data-key="pe_c3"><span>非絶縁DC-DC 3種の回路図・ON/OFF経路・4波形・<span class="math">V<sub>o</sub></span>・阻止電圧</span></li>
+          <li><input type="checkbox" data-key="pe_c4"><span>HブリッジMOS-FET記号（P/N・エンハンスメント・BD）＋デッドタイム</span></li>
+          <li><input type="checkbox" data-key="pe_c5"><span>フライバック／フォワード回路図（スイッチ＝IGBT・ドット極性）</span></li>
+          <li><input type="checkbox" data-key="pe_c6"><span>過去問大問1の空欄（周波数向上の長短）＋コイル <span class="math">v = L di/dt</span>・<span class="math">&frac12;LI<sup>2</sup></span></span></li>
+          <li><input type="checkbox" data-key="pe_c7"><span>ソフトスイッチング軌跡図・pin/FRD vs SiC-SBD・Ga<sub>2</sub>O<sub>3</sub></span></li>
+          <li><input type="checkbox" data-key="pe_c8"><span>MGセット（81% vs 85%）・P-ch/N-ch使い分け・EV/HV昇圧・カットコア</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // タブ切替
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.study-section');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        sections.forEach(sec => {
+          sec.style.display = (target === 'all' || sec.id === target) ? '' : 'none';
+        });
+      });
+    });
+
+    // 個別解答トグル
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById(btn.dataset.target);
+        if (!box) return;
+        const hidden = box.classList.toggle('hidden-answer');
+        btn.textContent = hidden ? '解答を見る' : '解答を隠す';
+      });
+    });
+
+    // 赤シート（全ページ対象）
+    const clozeItems = document.querySelectorAll('.cloze');
+    const toggleClozeBtn = document.getElementById('toggleClozeBtn');
+    let allMasked = false;
+
+    function syncClozeBtn() {
+      const anyUnmasked = Array.from(clozeItems).some(el => !el.classList.contains('masked'));
+      allMasked = !anyUnmasked;
+      toggleClozeBtn.textContent = allMasked ? '赤シートOFF（すべて表示）' : '赤シートON（重要語句を隠す）';
+    }
+
+    clozeItems.forEach(el => {
+      const toggleItem = () => {
+        el.classList.toggle('masked');
+        syncClozeBtn();
+      };
+      el.addEventListener('click', toggleItem);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleItem();
+        }
+      });
+    });
+
+    toggleClozeBtn.addEventListener('click', () => {
+      allMasked = !allMasked;
+      clozeItems.forEach(el => el.classList.toggle('masked', allMasked));
+      syncClozeBtn();
+    });
+
+    // 一括解答トグル
+    const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
+    let allHidden = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allHidden = !allHidden;
+      document.querySelectorAll('.answer-box').forEach(box => {
+        box.classList.toggle('hidden-answer', allHidden);
+      });
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.textContent = allHidden ? '解答を見る' : '解答を隠す';
+      });
+      clozeItems.forEach(el => el.classList.toggle('masked', allHidden));
+      syncClozeBtn();
+      toggleAllBtn.textContent = allHidden ? '解答・解説をすべて表示' : '解答・解説をすべて隠す';
+    });
+
+    // DC-DCコンバータ 検算シミュレータ
+    const simType = document.getElementById('simType');
+    const simE = document.getElementById('simE');
+    const simD = document.getElementById('simD');
+    const simL = document.getElementById('simL');
+    const simF = document.getElementById('simF');
+    const simR = document.getElementById('simR');
+
+    function updateSim() {
+      const type = simType.value;
+      const E = Math.max(0, parseFloat(simE.value) || 0);
+      const dPct = Math.min(99, Math.max(1, parseFloat(simD.value) || 50));
+      const d = dPct / 100;
+      const L = Math.max(1e-9, (parseFloat(simL.value) || 100) * 1e-6);
+      const f = Math.max(1, (parseFloat(simF.value) || 100) * 1e3);
+      const R = Math.max(0.1, parseFloat(simR.value) || 100);
+      const Ton = d / f;
+
+      let Vo = 0, vLon = 0, Vmax = 0, ILavg = 0;
+
+      if (type === 'buck') {
+        Vo = d * E;
+        vLon = E - Vo;
+        Vmax = E;
+        ILavg = Math.abs(Vo) / R;
+      } else if (type === 'boost') {
+        Vo = E / (1 - d);
+        vLon = E;
+        Vmax = Vo;
+        ILavg = (Math.abs(Vo) / R) / (1 - d);
+      } else {
+        Vo = -(d / (1 - d)) * E;
+        vLon = E;
+        Vmax = E + Math.abs(Vo);
+        ILavg = (Math.abs(Vo) / R) / (1 - d);
+      }
+
+      const dIpp = (vLon * Ton) / L;
+      const dIhalf = dIpp / 2;
+      const dIrms = dIpp / (2 * Math.sqrt(3));
+      const isCCM = ILavg > dIhalf;
+
+      document.getElementById('outVo').textContent = `${Vo.toFixed(2)} V`;
+      document.getElementById('outRipplePP').textContent = `${dIpp.toFixed(3)} A (${(dIpp * 1000).toFixed(1)} mA)`;
+      document.getElementById('outRippleHalf').textContent = `${(dIhalf * 1000).toFixed(1)} mA / ${(dIrms * 1000).toFixed(1)} mA`;
+      document.getElementById('outVmax').textContent = `${Vmax.toFixed(2)} V`;
+
+      const modeEl = document.getElementById('outMode');
+      if (isCCM) {
+        modeEl.textContent = `連続モード (平均 ${(ILavg * 1000).toFixed(1)} mA)`;
+        modeEl.style.color = '#15803d';
+      } else {
+        modeEl.textContent = `不連続モード域 (平均 ${(ILavg * 1000).toFixed(1)} mA)`;
+        modeEl.style.color = '#b45309';
+      }
+    }
+
+    [simType, simE, simD, simL, simF, simR].forEach(el => {
+      el.addEventListener('input', updateSim);
+      el.addEventListener('change', updateSim);
+    });
+
+    document.getElementById('presetExpBtn').addEventListener('click', () => {
+      simType.value = 'boost';
+      simE.value = '4.8';
+      simD.value = '50';
+      simL.value = '100';
+      simF.value = '100';
+      simR.value = '100';
+      updateSim();
+    });
+
+    document.getElementById('presetPastBtn').addEventListener('click', () => {
+      simType.value = 'buckboost';
+      simE.value = '24.0';
+      simD.value = '75';
+      simL.value = '100';
+      simF.value = '100';
+      simR.value = '50';
+      updateSim();
+    });
+
+    updateSim();
+
+    // A4チェックリストの状態保存
+    document.querySelectorAll('#a4Checklist input[type="checkbox"]').forEach(cb => {
+      const key = cb.dataset.key;
+      try {
+        cb.checked = localStorage.getItem(key) === '1';
+        cb.addEventListener('change', () => {
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+        });
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
