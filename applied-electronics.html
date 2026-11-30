@@ -598,7 +598,179 @@
         </div>
       </div>
 
-      <!-- 1-3. その他の電気回路基礎確認 -->
+      <!-- 1-2. 直流直並列回路（合成抵抗・分流・電圧） -->
+      <div class="stack">
+        <div class="sub-head" style="margin-bottom: 0;">
+          <h3>1-2. 直流直並列回路の計算（合成抵抗・電流・電圧）</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-1-2">解答を見る</button>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 460 195" width="430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="直流直並列抵抗回路図">
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 電源 E=90V -->
+              <line x1="78" y1="36" x2="78" y2="86"/>
+              <line x1="60" y1="86" x2="96" y2="86" stroke-width="2.5"/>
+              <line x1="68" y1="98" x2="88" y2="98" stroke-width="2.5"/>
+              <line x1="78" y1="98" x2="78" y2="158"/>
+              <!-- 上下本線 -->
+              <line x1="78" y1="36" x2="170" y2="36"/>
+              <circle cx="112" cy="36" r="4" fill="var(--subtle)"/>
+              <!-- R1 ジグザグ -->
+              <polyline points="170,36 176,26 186,46 196,26 206,46 216,26 222,36"/>
+              <line x1="222" y1="36" x2="365" y2="36"/>
+              <circle cx="268" cy="36" r="3" fill="currentColor"/>
+
+              <!-- R2 縦枝 -->
+              <line x1="268" y1="36" x2="268" y2="72"/>
+              <polyline points="268,72 277,78 259,88 277,98 259,108 277,118 268,124"/>
+              <line x1="268" y1="124" x2="268" y2="158"/>
+              <circle cx="268" cy="158" r="3" fill="currentColor"/>
+
+              <!-- R3 縦枝 -->
+              <line x1="365" y1="36" x2="365" y2="72"/>
+              <polyline points="365,72 374,78 356,88 374,98 356,108 374,118 365,124"/>
+              <line x1="365" y1="124" x2="365" y2="158"/>
+
+              <!-- 下本線 & R4 -->
+              <line x1="78" y1="158" x2="170" y2="158"/>
+              <circle cx="112" cy="158" r="4" fill="var(--subtle)"/>
+              <polyline points="170,158 176,148 186,168 196,148 206,168 216,148 222,158"/>
+              <line x1="222" y1="158" x2="365" y2="158"/>
+            </g>
+
+            <!-- 電流矢印 -->
+            <g stroke="#2563eb" stroke-width="1.8" stroke-linecap="round">
+              <line x1="128" y1="26" x2="156" y2="26"/><polyline points="150,22 156,26 150,30"/>
+              <line x1="256" y1="46" x2="256" y2="68"/><polyline points="252,62 256,68 260,62"/>
+              <line x1="378" y1="46" x2="378" y2="68"/><polyline points="374,62 378,68 382,62"/>
+              <line x1="254" y1="148" x2="228" y2="148"/><polyline points="234,144 228,148 234,152"/>
+            </g>
+
+            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">
+              <text x="10" y="96">E = 90V</text>
+              <text x="108" y="25">a</text>
+              <text x="108" y="177">b</text>
+              <text x="166" y="20">R<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">=5&Omega;</tspan></text>
+              <text x="278" y="70">R<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">=12&Omega;</tspan></text>
+              <text x="380" y="106">R<tspan dy="3" font-size="9">3</tspan><tspan dy="-3">=20&Omega;</tspan></text>
+              <text x="165" y="185">R<tspan dy="3" font-size="9">4</tspan><tspan dy="-3">=10&Omega;</tspan></text>
+              <text x="134" y="19" fill="#2563eb">I<tspan dy="3" font-size="9">1</tspan></text>
+              <text x="236" y="62" fill="#2563eb">I<tspan dy="3" font-size="9">2</tspan></text>
+              <text x="385" y="62" fill="#2563eb">I<tspan dy="3" font-size="9">3</tspan></text>
+              <text x="234" y="142" fill="#2563eb">I<tspan dy="3" font-size="9">4</tspan></text>
+              <text x="184" y="65" fill="#475569">V<tspan dy="3" font-size="9">1</tspan></text>
+              <text x="284" y="108" fill="#475569">V<tspan dy="3" font-size="9">2</tspan></text>
+              <text x="332" y="108" fill="#475569">V<tspan dy="3" font-size="9">3</tspan></text>
+              <text x="184" y="142" fill="#475569">V<tspan dy="3" font-size="9">4</tspan></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【問題】</strong>
+          上図の回路について、① a-b 間の合成抵抗 <span class="math">R</span>、② 各抵抗 <span class="math">R<sub>1</sub>〜R<sub>4</sub></span> を流れる電流 <span class="math">I<sub>1</sub>〜I<sub>4</sub></span> と各抵抗にかかる電圧 <span class="math">V<sub>1</sub>〜V<sub>4</sub></span> を求めよ。
+        </div>
+
+        <div id="ans-1-2" class="answer-box hidden-answer panel">
+          <div class="label-tag text-success">解答・途中式</div>
+          <p><strong>① a-b 間の合成抵抗 <span class="math">R</span>：</strong><span class="math">R<sub>2</sub></span> と <span class="math">R<sub>3</sub></span> が並列、そこに <span class="math">R<sub>1</sub>, R<sub>4</sub></span> が直列。</p>
+          <div class="math-block math">
+            <span>R = R<sub>1</sub> + <span class="frac"><span>R<sub>2</sub> R<sub>3</sub></span><span>R<sub>2</sub> + R<sub>3</sub></span></span> + R<sub>4</sub> = 5 + <span class="frac"><span>12 &times; 20</span><span>12 + 20</span></span> + 10 = 5 + 7.5 + 10 = <strong>22.5 &Omega;</strong></span>
+          </div>
+          <p style="margin-top: 8px;"><strong>② 各電流 <span class="math">I<sub>1</sub>〜I<sub>4</sub></span>（オームの法則・分流の法則）と各電圧 <span class="math">V<sub>1</sub>〜V<sub>4</sub></span>：</strong></p>
+          <div class="grid-2" style="margin-top: 6px;">
+            <div class="card" style="padding: 10px 12px; box-shadow: none;">
+              <div class="label-tag text-primary">電流</div>
+              <ul style="margin: 0;">
+                <li><span class="math">I<sub>1</sub> = I<sub>4</sub> = E / R = 90 / 22.5 = <strong>4 A</strong></span></li>
+                <li><span class="math">I<sub>2</sub> = I<sub>1</sub> &middot; <span class="frac"><span>R<sub>3</sub></span><span>R<sub>2</sub>+R<sub>3</sub></span></span> = 4 &times; <span class="frac"><span>20</span><span>32</span></span> = <strong>2.5 A</strong></span></li>
+                <li><span class="math">I<sub>3</sub> = I<sub>1</sub> &middot; <span class="frac"><span>R<sub>2</sub></span><span>R<sub>2</sub>+R<sub>3</sub></span></span> = 4 &times; <span class="frac"><span>12</span><span>32</span></span> = <strong>1.5 A</strong></span></li>
+              </ul>
+              <p class="muted" style="margin-top: 4px;">※検算：<span class="math">I<sub>2</sub> + I<sub>3</sub> = 2.5 + 1.5 = 4 A = I<sub>1</sub></span></p>
+            </div>
+            <div class="card" style="padding: 10px 12px; box-shadow: none;">
+              <div class="label-tag text-primary">電圧</div>
+              <ul style="margin: 0;">
+                <li><span class="math">V<sub>1</sub> = R<sub>1</sub> I<sub>1</sub> = 5 &times; 4 = <strong>20 V</strong></span></li>
+                <li><span class="math">V<sub>2</sub> = R<sub>2</sub> I<sub>2</sub> = 12 &times; 2.5 = <strong>30 V</strong></span></li>
+                <li><span class="math">V<sub>3</sub> = R<sub>3</sub> I<sub>3</sub> = 20 &times; 1.5 = <strong>30 V</strong></span>（並列で等しい）</li>
+                <li><span class="math">V<sub>4</sub> = R<sub>4</sub> I<sub>4</sub> = 10 &times; 4 = <strong>40 V</strong></span></li>
+              </ul>
+              <p class="muted" style="margin-top: 4px;">※KVL検算：<span class="math">V<sub>1</sub> + V<sub>2</sub> + V<sub>4</sub> = 20 + 30 + 40 = 90 V = E</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-3. 交流並列共振回路（アドミタンス・共振周波数） -->
+      <div class="stack">
+        <div class="sub-head" style="margin-bottom: 0;">
+          <h3>1-3. 交流並列共振回路の計算（アドミタンス <span class="math">Y</span>・共振周波数 <span class="math">f<sub>0</sub></span>）</h3>
+          <button type="button" class="btn toggle-btn" data-target="ans-1-3">解答を見る</button>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 260 175" width="240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コンデンサCとRL直列の並列共振回路図">
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 端子 a, b -->
+              <circle cx="52" cy="28" r="4" fill="var(--subtle)"/>
+              <circle cx="52" cy="148" r="4" fill="var(--subtle)"/>
+              <line x1="56" y1="28" x2="190" y2="28"/>
+              <line x1="56" y1="148" x2="190" y2="148"/>
+              <circle cx="114" cy="28" r="3" fill="currentColor"/>
+              <circle cx="114" cy="148" r="3" fill="currentColor"/>
+
+              <!-- コンデンサ C の枝 -->
+              <line x1="114" y1="28" x2="114" y2="82"/>
+              <line x1="96" y1="82" x2="132" y2="82"/>
+              <line x1="96" y1="94" x2="132" y2="94"/>
+              <line x1="114" y1="94" x2="114" y2="148"/>
+
+              <!-- R と L の直列枝 -->
+              <line x1="190" y1="28" x2="190" y2="42"/>
+              <polyline points="190,42 199,47 181,55 199,63 181,71 199,79 190,84"/>
+              <line x1="190" y1="84" x2="190" y2="96"/>
+              <path d="M190,96 C202,96 202,108 190,108 C202,108 202,120 190,120 C202,120 202,132 190,132"/>
+              <line x1="190" y1="132" x2="190" y2="148"/>
+            </g>
+            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" font-weight="700">
+              <text x="32" y="33">a</text>
+              <text x="32" y="153">b</text>
+              <text x="76" y="93">C</text>
+              <text x="208" y="68">R</text>
+              <text x="208" y="120">L</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【問題】</strong>
+          上図の回路について、角周波数 <span class="math">&omega; [rad/s]</span> が与えられているものとして次を求めよ。<br>
+          ① a-b 間のアドミタンス <span class="math">Y</span>（インピーダンス <span class="math">Z</span> の逆数）を複素数 <span class="math">G + jB</span> の形で求めよ。<br>
+          ② <span class="math">Y</span> の虚数部 <span class="math">B</span> がゼロのときを共振点とするとき、共振周波数 <span class="math">f<sub>0</sub></span> を求めよ。
+        </div>
+
+        <div id="ans-1-3" class="answer-box hidden-answer panel">
+          <div class="label-tag text-success">解答・途中式</div>
+          <p><strong>① アドミタンス <span class="math">Y = G + jB</span>：</strong>2枝のアドミタンスの和をとり、分母を有理化する。</p>
+          <div class="math-block math">
+            <span>Y = j&omega;C + <span class="frac"><span>1</span><span>R + j&omega;L</span></span> = j&omega;C + <span class="frac"><span>R &minus; j&omega;L</span><span>R<sup>2</sup> + &omega;<sup>2</sup>L<sup>2</sup></span></span> = <strong><span class="frac"><span>R</span><span>R<sup>2</sup> + &omega;<sup>2</sup>L<sup>2</sup></span></span> + j&omega;(C &minus; <span class="frac"><span>L</span><span>R<sup>2</sup> + &omega;<sup>2</sup>L<sup>2</sup></span></span>)</strong></span>
+          </div>
+          <p style="margin-top: 8px;"><strong>② 共振周波数 <span class="math">f<sub>0</sub></span>：</strong>虚数部 <span class="math">B = 0</span>（<span class="math">&omega; &ne; 0</span>）より</p>
+          <div class="math-block math">
+            <span>C &minus; <span class="frac"><span>L</span><span>R<sup>2</sup> + &omega;<sup>2</sup>L<sup>2</sup></span></span> = 0 &rArr; R<sup>2</sup> + &omega;<sup>2</sup>L<sup>2</sup> = <span class="frac"><span>L</span><span>C</span></span> &rArr; &omega;<sup>2</sup> = <span class="frac"><span>1</span><span>L<sup>2</sup></span></span>(<span class="frac"><span>L</span><span>C</span></span> &minus; R<sup>2</sup>)</span>
+          </div>
+          <div class="math-block math">
+            <span>&omega;<sub>0</sub> = <span class="frac"><span>1</span><span>L</span></span><span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>L</span><span>C</span></span> &minus; R<sup>2</sup></span></span> &rArr; f<sub>0</sub> = <span class="frac"><span>&omega;<sub>0</sub></span><span>2&pi;</span></span> = <strong><span class="frac"><span>1</span><span>2&pi;L</span></span><span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>L</span><span>C</span></span> &minus; R<sup>2</sup></span></span></strong> = <span class="frac"><span>1</span><span>2&pi;</span></span><span class="sqrt">&radic;<span class="sqrt-body"><span class="frac"><span>1</span><span>LC</span></span> &minus; <span class="frac"><span>R<sup>2</sup></span><span>L<sup>2</sup></span></span></span></span></span>
+          </div>
+          <p class="muted" style="margin-top: 6px;">
+            ※ <strong>検算＆応用ポイント</strong>：① <span class="math">R = 0</span> のとき理想 LC 共振式 <span class="math">f<sub>0</sub> = 1/(2&pi;&radic;(LC))</span> に一致。② 実数共振の存在条件は <span class="math">R &lt; &radic;(L/C)</span>。③ 共振時のインピーダンスは純抵抗 <span class="math">Z<sub>0</sub> = 1/G = L/(CR)</span>。
+          </p>
+        </div>
+      </div>
+
+      <!-- 1-4. その他の電気回路基礎確認 -->
       <div class="grid-2">
         <div class="panel">
           <h3>参考：直流回路の基本法則</h3>
