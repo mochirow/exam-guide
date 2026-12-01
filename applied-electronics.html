@@ -398,11 +398,50 @@
       border-top: 1px dashed var(--border);
     }
 
+    /* 初心者向け攻略ガイド・注意枠 */
+    .callout-guide {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .callout-warn {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .speed-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .speed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .speed-pill small {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     @media print {
       body { background: #ffffff; color: #000000; }
       .tabs, .btn, .sim-panel { display: none !important; }
       .study-section { display: block !important; box-shadow: none; }
-      .panel, .table-wrap, .svg-box, .drill-box { break-inside: avoid; }
+      .panel, .table-wrap, .svg-box, .drill-box, .callout-guide, .callout-warn { break-inside: avoid; }
       .answer-box.hidden-answer { display: block !important; }
       .cloze, .cloze.masked {
         background: transparent !important;
@@ -424,10 +463,11 @@
         <div class="badge-row">
           <a href="index.html" class="btn back-link">← 科目一覧に戻る</a>
           <span class="badge">試験対策</span>
+          <span class="badge badge-success">授業スライド準拠</span>
         </div>
         <h1>応用電子回路 試験対策ガイド</h1>
         <p class="muted" style="margin-top: 4px;">
-          出題範囲4項目を、想定問題・解答・解説・SVG回路図付きで整理しました。
+          ゼロからでも4つの大問を順に攻略できるよう、授業スライドの要点・SVG図解・検算シミュレータ・計算ドリルを整理しました。
         </p>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -446,162 +486,26 @@
     </nav>
 
     <!-- ===================================================== -->
-    <!-- 大問1: 電気回路の問題（第6週課題ループフィルタ予想＋基礎） -->
+    <!-- 大問1: 電気回路の問題（1年次基礎を最優先＋補足） -->
     <!-- ===================================================== -->
     <section id="sec1" class="card study-section stack">
       <div class="sec-head" style="margin-bottom: 0;">
         <div class="sec-title">
           <span class="sec-num">1</span>
-          <h2>電気回路の問題（予想：第6週課題ループフィルタ伝達関数）</h2>
+          <h2>電気回路の問題（1年次基礎の総復習）</h2>
         </div>
-        <span class="badge">第6週課題・練習問題あり</span>
+        <span class="badge badge-success">1年次基礎が最優先</span>
       </div>
 
-      <!-- 1-1. 第6週課題：ループフィルタの伝達関数 -->
-      <div class="stack">
-        <div class="sub-head" style="margin-bottom: 0;">
-          <h3>1-1. 第6週課題：ループフィルタの伝達関数 <span class="math">Z(s) = V(s)/I(s)</span></h3>
-          <button type="button" class="btn toggle-btn" data-target="ans-1-1">解答を見る</button>
-        </div>
-
-        <!-- ループフィルタ SVG 回路図 -->
-        <div class="svg-box">
-          <svg viewBox="0 0 520 215" width="490" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="チャージポンプ用2次パッシブループフィルタ回路図">
-            <!-- 破線枠（1次部） -->
-            <rect x="24" y="18" width="246" height="180" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" rx="6" fill="none"/>
-
-            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Charge Pump ボックス -->
-              <rect x="40" y="34" width="110" height="62" rx="6" fill="var(--card)"/>
-              <!-- 上部本線 -->
-              <line x1="150" y1="62" x2="435" y2="62"/>
-              <circle cx="215" cy="62" r="3" fill="currentColor"/>
-              <circle cx="330" cy="62" r="3" fill="currentColor"/>
-
-              <!-- 枝1：C2 と R2 の直列 -> GND -->
-              <line x1="215" y1="62" x2="215" y2="90"/>
-              <!-- C2 -->
-              <line x1="196" y1="90" x2="234" y2="90"/>
-              <line x1="196" y1="100" x2="234" y2="100"/>
-              <line x1="215" y1="100" x2="215" y2="120"/>
-              <!-- R2 ジグザグ -->
-              <polyline points="215,120 225,125 205,133 225,141 205,149 225,157 215,162"/>
-              <line x1="215" y1="162" x2="215" y2="176"/>
-              <!-- GND 1 -->
-              <line x1="201" y1="176" x2="229" y2="176"/>
-              <line x1="206" y1="181" x2="224" y2="181"/>
-              <line x1="211" y1="186" x2="219" y2="186"/>
-
-              <!-- 枝2：C1 -> GND -->
-              <line x1="330" y1="62" x2="330" y2="112"/>
-              <!-- C1 -->
-              <line x1="311" y1="112" x2="349" y2="112"/>
-              <line x1="311" y1="122" x2="349" y2="122"/>
-              <line x1="330" y1="122" x2="330" y2="176"/>
-              <!-- GND 2 -->
-              <line x1="316" y1="176" x2="344" y2="176"/>
-              <line x1="321" y1="181" x2="339" y2="181"/>
-              <line x1="326" y1="186" x2="334" y2="186"/>
-            </g>
-
-            <!-- 電流矢印 i(t) -->
-            <g stroke="#dc2626" stroke-width="2" stroke-linecap="round">
-              <line x1="168" y1="53" x2="196" y2="53"/>
-              <polyline points="189,48 196,53 189,58"/>
-            </g>
-
-            <!-- テキスト -->
-            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
-              <text x="64" y="54">Current</text>
-              <text x="66" y="70">Charge</text>
-              <text x="72" y="86">Pump</text>
-              <text x="174" y="43" fill="#dc2626">i(t)</text>
-              <text x="348" y="50" fill="#dc2626">V(t)</text>
-              <text x="410" y="52" font-size="12">To VCO</text>
-              <text x="168" y="100">C<tspan dy="3" font-size="9">2</tspan></text>
-              <text x="168" y="146">R<tspan dy="3" font-size="9">2</tspan></text>
-              <text x="357" y="122">C<tspan dy="3" font-size="9">1</tspan></text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="panel">
-          <strong class="text-primary">【問題（第6週課題）】</strong>
-          上図のループフィルタの伝達関数 <span class="math">Z(s) = V(s) / I(s)</span> を計算せよ。ただし、VCO の入力インピーダンスは理想的に <span class="math">&infin;</span>（VCO 側へは電流が流れない）とする。
-        </div>
-
-        <div id="ans-1-1" class="answer-box hidden-answer panel">
-          <div class="label-tag text-success">解答</div>
-          <div class="math-block math">
-            <span>Z(s) = <span class="frac"><span>V(s)</span><span>I(s)</span></span> = <span class="frac"><span>1 + s R<sub>2</sub> C<sub>2</sub></span><span>s(C<sub>1</sub> + C<sub>2</sub>) + s<sup>2</sup> R<sub>2</sub> C<sub>1</sub> C<sub>2</sub></span></span></span>
-          </div>
-
-          <div class="grid-2" style="margin-top: 10px;">
-            <div class="card" style="padding: 12px 14px; box-shadow: none;">
-              <div class="label-tag text-primary">解法1：出力節点の電流則（KCL・最短）</div>
-              <p class="muted" style="margin-bottom: 6px;"><span class="math">C<sub>1</sub></span> の枝と <span class="math">C<sub>2</sub>, R<sub>2</sub></span> の直列枝が並列なので、出力節点で KCL を立てる。</p>
-              <div class="math-block math" style="font-size: 0.95em;">
-                <span>I(s) = sC<sub>1</sub> V(s) + <span class="frac"><span>V(s)</span><span>R<sub>2</sub> + <span class="frac"><span>1</span><span>sC<sub>2</sub></span></span></span></span></span>
-              </div>
-              <div class="math-block math" style="font-size: 0.95em;">
-                <span><span class="frac"><span>I(s)</span><span>V(s)</span></span> = sC<sub>1</sub> + <span class="frac"><span>sC<sub>2</sub></span><span>1 + sR<sub>2</sub>C<sub>2</sub></span></span> = <span class="frac"><span>s(C<sub>1</sub> + C<sub>2</sub>) + s<sup>2</sup>R<sub>2</sub>C<sub>1</sub>C<sub>2</sub></span><span>1 + sR<sub>2</sub>C<sub>2</sub></span></span></span>
-              </div>
-              <p class="muted">最後に逆数をとると <span class="math">Z(s) = V(s)/I(s)</span> が得られる。</p>
-            </div>
-
-            <div class="card" style="padding: 12px 14px; box-shadow: none;">
-              <div class="label-tag text-primary">解法2：並列インピーダンス合成</div>
-              <p class="muted" style="margin-bottom: 6px;">各枝のインピーダンス <span class="math">Z<sub>1</sub>(s) = 1/(sC<sub>1</sub>)</span>、<span class="math">Z<sub>2</sub>(s) = R<sub>2</sub> + 1/(sC<sub>2</sub>) = (1 + sR<sub>2</sub>C<sub>2</sub>)/(sC<sub>2</sub>)</span> を並列合成する。</p>
-              <div class="math-block math" style="font-size: 0.95em;">
-                <span>Z(s) = <span class="frac"><span>Z<sub>1</sub> Z<sub>2</sub></span><span>Z<sub>1</sub> + Z<sub>2</sub></span></span> = <span class="frac"><span><span class="frac"><span>1 + sR<sub>2</sub>C<sub>2</sub></span><span>s<sup>2</sup>C<sub>1</sub>C<sub>2</sub></span></span></span><span><span class="frac"><span>C<sub>2</sub> + C<sub>1</sub>(1 + sR<sub>2</sub>C<sub>2</sub>)</span><span>sC<sub>1</sub>C<sub>2</sub></span></span></span></span></span>
-              </div>
-              <p class="muted">分母・分子に <span class="math">s<sup>2</sup>C<sub>1</sub>C<sub>2</sub></span> を掛けて整理すると同一の式になる。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1-2. 確認ミニドリル -->
-        <div class="grid-2">
-          <div class="drill-box">
-            <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">応用練習 1-A（1次フィルタへの退化）</span>
-              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-a">解答を見る</button>
-            </div>
-            <p>
-              上図の破線枠内だけ（<span class="math">C<sub>1</sub></span> を外した <span class="math">C<sub>1</sub> = 0</span> の回路）の伝達関数 <span class="math">Z(s)</span> を求めよ。
-            </p>
-            <div id="drill-1-a" class="answer-box hidden-answer drill-answer">
-              <div class="label-tag text-success">解答</div>
-              <div class="math-block math">
-                <span>Z(s) = R<sub>2</sub> + <span class="frac"><span>1</span><span>sC<sub>2</sub></span></span> = <span class="frac"><span>1 + sR<sub>2</sub>C<sub>2</sub></span><span>sC<sub>2</sub></span></span></span>
-              </div>
-              <p class="muted">元の2次式の <span class="math">C<sub>1</sub> = 0</span> を代入しても一致する（検算にも使える！）。</p>
-            </div>
-          </div>
-
-          <div class="drill-box">
-            <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">応用練習 1-B（時定数・極と零点の整理）</span>
-              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-b">解答を見る</button>
-            </div>
-            <p>
-              求めた <span class="math">Z(s)</span> の分母を <span class="math">s(C<sub>1</sub> + C<sub>2</sub>)</span> でくくり、零点時定数 <span class="math">&tau;<sub>z</sub></span> と極時定数 <span class="math">&tau;<sub>p</sub></span> を表せ。
-            </p>
-            <div id="drill-1-b" class="answer-box hidden-answer drill-answer">
-              <div class="label-tag text-success">解答</div>
-              <div class="math-block math">
-                <span>Z(s) = <span class="frac"><span>1 + s&tau;<sub>z</sub></span><span>s(C<sub>1</sub> + C<sub>2</sub>)(1 + s&tau;<sub>p</sub>)</span></span>,&nbsp;&nbsp;&tau;<sub>z</sub> = R<sub>2</sub>C<sub>2</sub>,&nbsp;&nbsp;&tau;<sub>p</sub> = R<sub>2</sub><span class="frac"><span>C<sub>1</sub>C<sub>2</sub></span><span>C<sub>1</sub> + C<sub>2</sub></span></span></span>
-              </div>
-              <p class="muted"><span class="math">C<sub>1</sub></span> は高周波リップルを抑える極（<span class="math">&omega;<sub>p</sub> = 1/&tau;<sub>p</sub></span>）を追加する役割を持つ。</p>
-            </div>
-          </div>
-        </div>
+      <div class="callout-guide">
+        <strong class="text-primary">ゼロからの攻略ポイント：</strong>
+        大問1は<strong>1年次レベルの電気回路の基本問題</strong>（直並列の合成抵抗・オームの法則・分圧/分流・キルヒホッフ則・重ね合わせの理・複素インピーダンスと共振）が中心です。まずは <strong>1-1〜1-3</strong> を確実に解けるようにし、余力があれば末尾の <strong>1-5（補足：伝達関数）</strong> も確認しましょう。
       </div>
 
-      <!-- 1-2. 直流直並列回路（合成抵抗・分流・電圧） -->
+      <!-- 1-1. 直流直並列回路（合成抵抗・分流・電圧） -->
       <div class="stack">
         <div class="sub-head" style="margin-bottom: 0;">
-          <h3>1-2. 直流直並列回路の計算（合成抵抗・電流・電圧）</h3>
+          <h3>1-1. 直流直並列回路の計算（合成抵抗・電流・電圧）</h3>
           <button type="button" class="btn toggle-btn" data-target="ans-1-2">解答を見る</button>
         </div>
 
@@ -668,29 +572,29 @@
         </div>
 
         <div class="panel">
-          <strong class="text-primary">【問題】</strong>
+          <strong class="text-primary">【定番問題】</strong>
           上図の回路について、① a-b 間の合成抵抗 <span class="math">R</span>、② 各抵抗 <span class="math">R<sub>1</sub>〜R<sub>4</sub></span> を流れる電流 <span class="math">I<sub>1</sub>〜I<sub>4</sub></span> と各抵抗にかかる電圧 <span class="math">V<sub>1</sub>〜V<sub>4</sub></span> を求めよ。
         </div>
 
         <div id="ans-1-2" class="answer-box hidden-answer panel">
           <div class="label-tag text-success">解答・途中式</div>
-          <p><strong>① a-b 間の合成抵抗 <span class="math">R</span>：</strong><span class="math">R<sub>2</sub></span> と <span class="math">R<sub>3</sub></span> が並列、そこに <span class="math">R<sub>1</sub>, R<sub>4</sub></span> が直列。</p>
+          <p><strong>① a-b 間の合成抵抗 <span class="math">R</span>：</strong><span class="math">R<sub>2</sub></span> と <span class="math">R<sub>3</sub></span> が並列（和分の積）、そこに <span class="math">R<sub>1</sub>, R<sub>4</sub></span> が直列。</p>
           <div class="math-block math">
             <span>R = R<sub>1</sub> + <span class="frac"><span>R<sub>2</sub> R<sub>3</sub></span><span>R<sub>2</sub> + R<sub>3</sub></span></span> + R<sub>4</sub> = 5 + <span class="frac"><span>12 &times; 20</span><span>12 + 20</span></span> + 10 = 5 + 7.5 + 10 = <strong>22.5 &Omega;</strong></span>
           </div>
           <p style="margin-top: 8px;"><strong>② 各電流 <span class="math">I<sub>1</sub>〜I<sub>4</sub></span>（オームの法則・分流の法則）と各電圧 <span class="math">V<sub>1</sub>〜V<sub>4</sub></span>：</strong></p>
           <div class="grid-2" style="margin-top: 6px;">
             <div class="card" style="padding: 10px 12px; box-shadow: none;">
-              <div class="label-tag text-primary">電流</div>
+              <div class="label-tag text-primary">電流（分流は「相手側」の抵抗が分子！）</div>
               <ul style="margin: 0;">
                 <li><span class="math">I<sub>1</sub> = I<sub>4</sub> = E / R = 90 / 22.5 = <strong>4 A</strong></span></li>
                 <li><span class="math">I<sub>2</sub> = I<sub>1</sub> &middot; <span class="frac"><span>R<sub>3</sub></span><span>R<sub>2</sub>+R<sub>3</sub></span></span> = 4 &times; <span class="frac"><span>20</span><span>32</span></span> = <strong>2.5 A</strong></span></li>
                 <li><span class="math">I<sub>3</sub> = I<sub>1</sub> &middot; <span class="frac"><span>R<sub>2</sub></span><span>R<sub>2</sub>+R<sub>3</sub></span></span> = 4 &times; <span class="frac"><span>12</span><span>32</span></span> = <strong>1.5 A</strong></span></li>
               </ul>
-              <p class="muted" style="margin-top: 4px;">※検算：<span class="math">I<sub>2</sub> + I<sub>3</sub> = 2.5 + 1.5 = 4 A = I<sub>1</sub></span></p>
+              <p class="muted" style="margin-top: 4px;">※KCL検算：<span class="math">I<sub>2</sub> + I<sub>3</sub> = 2.5 + 1.5 = 4 A = I<sub>1</sub></span></p>
             </div>
             <div class="card" style="padding: 10px 12px; box-shadow: none;">
-              <div class="label-tag text-primary">電圧</div>
+              <div class="label-tag text-primary">電圧（<span class="math">V = R I</span>）</div>
               <ul style="margin: 0;">
                 <li><span class="math">V<sub>1</sub> = R<sub>1</sub> I<sub>1</sub> = 5 &times; 4 = <strong>20 V</strong></span></li>
                 <li><span class="math">V<sub>2</sub> = R<sub>2</sub> I<sub>2</sub> = 12 &times; 2.5 = <strong>30 V</strong></span></li>
@@ -698,6 +602,108 @@
                 <li><span class="math">V<sub>4</sub> = R<sub>4</sub> I<sub>4</sub> = 10 &times; 4 = <strong>40 V</strong></span></li>
               </ul>
               <p class="muted" style="margin-top: 4px;">※KVL検算：<span class="math">V<sub>1</sub> + V<sub>2</sub> + V<sub>4</sub> = 20 + 30 + 40 = 90 V = E</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-2. 1年次定番ミニドリル（重ね合わせの理・交流インピーダンス） -->
+      <div class="stack">
+        <h3>1-2. 1年次定番ミニドリル（重ね合わせの理・KCL・交流RLC直列）</h3>
+        <div class="grid-2">
+          <!-- 重ね合わせの理 / 節点解析 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 1-A（重ね合わせの理／KCL）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-1y-a">解答を見る</button>
+            </div>
+            <div class="svg-box" style="background: var(--card); margin-bottom: 8px; padding: 8px;">
+              <svg viewBox="0 0 360 150" width="330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2電源直流回路図">
+                <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- 左電源 E1=12V -->
+                  <line x1="48" y1="30" x2="48" y2="70"/>
+                  <line x1="34" y1="70" x2="62" y2="70" stroke-width="2.5"/>
+                  <line x1="41" y1="80" x2="55" y2="80" stroke-width="2.5"/>
+                  <line x1="48" y1="80" x2="48" y2="128"/>
+                  <!-- R1=6Ω -->
+                  <line x1="48" y1="30" x2="88" y2="30"/>
+                  <polyline points="88,30 94,22 102,38 110,22 118,38 126,22 132,30"/>
+                  <line x1="132" y1="30" x2="228" y2="30"/>
+                  <!-- R2=3Ω -->
+                  <polyline points="228,30 234,22 242,38 250,22 258,38 266,22 272,30"/>
+                  <line x1="272" y1="30" x2="312" y2="30"/>
+                  <!-- 右電源 E2=6V -->
+                  <line x1="312" y1="30" x2="312" y2="70"/>
+                  <line x1="298" y1="70" x2="326" y2="70" stroke-width="2.5"/>
+                  <line x1="305" y1="80" x2="319" y2="80" stroke-width="2.5"/>
+                  <line x1="312" y1="80" x2="312" y2="128"/>
+                  <!-- 中央 R3=2Ω -->
+                  <circle cx="180" cy="30" r="3" fill="currentColor"/>
+                  <line x1="180" y1="30" x2="180" y2="56"/>
+                  <polyline points="180,56 188,62 172,70 188,78 172,86 188,94 180,100"/>
+                  <line x1="180" y1="100" x2="180" y2="128"/>
+                  <circle cx="180" cy="128" r="3" fill="currentColor"/>
+                  <!-- 下GNDレール -->
+                  <line x1="48" y1="128" x2="312" y2="128"/>
+                </g>
+                <g stroke="#2563eb" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="168" y1="40" x2="168" y2="58"/><polyline points="164,53 168,58 172,53"/>
+                </g>
+                <g fill="currentColor" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">
+                  <text x="6" y="79">12V</text>
+                  <text x="328" y="79">6V</text>
+                  <text x="90" y="16">R<tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">=6&Omega;</tspan></text>
+                  <text x="230" y="16">R<tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2">=3&Omega;</tspan></text>
+                  <text x="193" y="83">R<tspan dy="2" font-size="8.5">3</tspan><tspan dy="-2">=2&Omega;</tspan></text>
+                  <text x="176" y="19" fill="#475569">A</text>
+                  <text x="150" y="54" fill="#2563eb">I<tspan dy="2" font-size="8.5">3</tspan></text>
+                </g>
+              </svg>
+            </div>
+            <p>
+              上図の2電源直流回路で、中央の抵抗 <span class="math">R<sub>3</sub> = 2 &Omega;</span> を下向きに流れる電流 <span class="math">I<sub>3</sub></span> を求めよ。
+            </p>
+            <div id="drill-1-1y-a" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式（2通りの定番解法）</div>
+              <p><strong>解法1（重ね合わせの理）：</strong>他方の電圧源を<strong>短絡（0 V）</strong>して足し合わせる。</p>
+              <ul class="muted" style="margin-bottom: 6px;">
+                <li><span class="math">E<sub>1</sub> = 12 V</span> のみ（<span class="math">E<sub>2</sub></span> 短絡）：<span class="math">R<sub>2</sub>//R<sub>3</sub> = 6/5 = 1.2 &Omega;</span>、総抵抗 <span class="math">7.2 &Omega;</span>、全電流 <span class="math">12/7.2 = 5/3 A</span> &rarr; 分流で <span class="math">I<sub>3</sub>' = (5/3) &times; 3/(3+2) = <strong>1 A</strong></span></li>
+                <li><span class="math">E<sub>2</sub> = 6 V</span> のみ（<span class="math">E<sub>1</sub></span> 短絡）：<span class="math">R<sub>1</sub>//R<sub>3</sub> = 12/8 = 1.5 &Omega;</span>、総抵抗 <span class="math">4.5 &Omega;</span>、全電流 <span class="math">6/4.5 = 4/3 A</span> &rarr; 分流で <span class="math">I<sub>3</sub>'' = (4/3) &times; 6/(6+2) = <strong>1 A</strong></span></li>
+              </ul>
+              <div class="math-block math">
+                <span>I<sub>3</sub> = I<sub>3</sub>' + I<sub>3</sub>'' = 1 + 1 = <strong>2 A</strong></span>
+              </div>
+              <p class="muted" style="margin-top: 6px;">
+                <strong>解法2（節点電位 V<sub>A</sub>・KCL 最速）：</strong>
+                <span class="math"><span class="frac"><span>V<sub>A</sub> &minus; 12</span><span>6</span></span> + <span class="frac"><span>V<sub>A</sub> &minus; 6</span><span>3</span></span> + <span class="frac"><span>V<sub>A</sub></span><span>2</span></span> = 0</span> の両辺に 6 を掛けると <span class="math">6V<sub>A</sub> = 24 &rArr; V<sub>A</sub> = 4 V</span>。よって <span class="math">I<sub>3</sub> = 4 / 2 = <strong>2 A</strong></span>。
+              </p>
+            </div>
+          </div>
+
+          <!-- 交流RLC直列インピーダンス -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 1-B（交流RLC直列・複素インピーダンス）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-1y-b">解答を見る</button>
+            </div>
+            <p>
+              抵抗 <span class="math">R = 30 &Omega;</span>、誘導リアクタンス <span class="math">X<sub>L</sub> = &omega;L = 60 &Omega;</span>、容量リアクタンス <span class="math">X<sub>C</sub> = 1/(&omega;C) = 20 &Omega;</span> を直列に接続し、実効値 <span class="math">V = 100 V</span> の交流電圧を加えた。<br>
+              ① 複素インピーダンス <span class="math">Z</span>、② 大きさ <span class="math">|Z|</span>、③ 流れる電流の実効値 <span class="math">I</span> を求めよ。
+            </p>
+            <div id="drill-1-1y-b" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">
+                コイルは <span class="math">+jX<sub>L</sub></span>、コンデンサは <span class="math">1/(j&omega;C) = &minus;jX<sub>C</sub></span>（<span class="math">1/j = &minus;j</span> に注意！）。
+              </p>
+              <div class="math-block math">
+                <span>① Z = R + j(X<sub>L</sub> &minus; X<sub>C</sub>) = 30 + j(60 &minus; 20) = <strong>30 + j40 &Omega;</strong></span>
+              </div>
+              <div class="math-block math">
+                <span>② |Z| = <span class="sqrt">&radic;<span class="sqrt-body">30<sup>2</sup> + 40<sup>2</sup></span></span> = <span class="sqrt">&radic;<span class="sqrt-body">2500</span></span> = <strong>50 &Omega;</strong>,&nbsp;&nbsp; ③ I = <span class="frac"><span>V</span><span>|Z|</span></span> = <span class="frac"><span>100</span><span>50</span></span> = <strong>2 A</strong></span>
+              </div>
+              <p class="muted" style="margin-top: 6px;">
+                ※ 直列共振条件は虚部ゼロ（<span class="math">X<sub>L</sub> = X<sub>C</sub></span>）のときで、<span class="math">f<sub>0</sub> = 1/(2&pi;&radic;(LC))</span>、インピーダンスは最小値 <span class="math">|Z| = R</span> になる。
+              </p>
             </div>
           </div>
         </div>
@@ -770,23 +776,158 @@
         </div>
       </div>
 
-      <!-- 1-4. その他の電気回路基礎確認 -->
+      <!-- 1-4. 1年次電気回路の必須公式チートシート -->
       <div class="grid-2">
         <div class="panel">
-          <h3>参考：直流回路の基本法則</h3>
+          <h3>1-4. 直流回路の基本法則チートシート</h3>
           <ul class="muted">
-            <li>オームの法則・キルヒホッフの法則（KCL / KVL）</li>
-            <li>重ね合わせの理（複数電源の回路解析）</li>
-            <li>テブナンの定理・ノートンの定理（等価回路化）</li>
+            <li><strong>直列・並列合成抵抗：</strong>直列 <span class="math">R<sub>1</sub>+R<sub>2</sub></span> ／ 並列 <span class="math">R<sub>1</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</span></li>
+            <li><strong>分圧・分流：</strong>直列分圧 <span class="math">V<sub>2</sub> = <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span>V</span> ／ 並列分流 <span class="math">I<sub>1</sub> = <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span>I</span></li>
+            <li><strong>キルヒホッフ則：</strong>KCL（節点の流入電流和＝流出電流和）、KVL（閉路の電圧降下和＝起電力和）</li>
+            <li><strong>重ね合わせの理・テブナン：</strong>電源を1つずつ残す（電圧源は短絡、電流源は開放）。テブナンは開放電圧 <span class="math">V<sub>th</sub></span> と内部抵抗 <span class="math">R<sub>th</sub></span></li>
           </ul>
         </div>
         <div class="panel">
-          <h3>参考：交流回路・フィルタ基礎</h3>
+          <h3>1-4. 交流回路・フィルタ基礎チートシート</h3>
           <ul class="muted">
-            <li>複素インピーダンス：<span class="math">Z<sub>L</sub> = j&omega;L</span>、<span class="math">Z<sub>C</sub> = 1 / (j&omega;C)</span>（ラプラス変換：<span class="math">j&omega; &rarr; s</span>）</li>
-            <li>RCローパス／ハイパスフィルタの伝達関数と周波数特性</li>
-            <li>カットオフ周波数 <span class="math">f<sub>c</sub> = 1 / (2&pi;RC)</span>（利得 <span class="math">&minus;3 dB</span>）</li>
+            <li><strong>複素インピーダンス：</strong><span class="math">Z<sub>R</sub> = R</span>、<span class="math">Z<sub>L</sub> = j&omega;L</span>、<span class="math">Z<sub>C</sub> = 1/(j&omega;C) = &minus;j/(&omega;C)</span>（ラプラスは <span class="math">j&omega; &rarr; s</span>）</li>
+            <li><strong>角周波数と周波数：</strong><span class="math">&omega; = 2&pi;f</span>、複素数の大きさ <span class="math">|a + jb| = &radic;(a<sup>2</sup> + b<sup>2</sup>)</span></li>
+            <li><strong>RCローパスフィルタ：</strong>カットオフ周波数 <span class="math">f<sub>c</sub> = 1/(2&pi;RC)</span>（利得 <span class="math">&minus;3 dB</span>、1/&radic;2 倍）、時定数 <span class="math">&tau; = RC</span></li>
           </ul>
+        </div>
+      </div>
+
+      <!-- 1-5. 【補足・応用】PLLループフィルタの伝達関数 -->
+      <div class="stack" style="padding-top: 8px; border-top: 1px dashed var(--border);">
+        <div class="sub-head" style="margin-bottom: 0;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h3>1-5. 【補足・応用】ループフィルタの伝達関数 <span class="math">Z(s) = V(s)/I(s)</span></h3>
+            <span class="badge badge-warn">ラプラス変換応用（余力があれば）</span>
+          </div>
+          <button type="button" class="btn toggle-btn" data-target="ans-1-1">解答を見る</button>
+        </div>
+
+        <!-- ループフィルタ SVG 回路図 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 520 215" width="470" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="チャージポンプ用2次パッシブループフィルタ回路図">
+            <!-- 破線枠（1次部） -->
+            <rect x="24" y="18" width="246" height="180" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" rx="6" fill="none"/>
+
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="40" y="34" width="110" height="62" rx="6" fill="var(--card)"/>
+              <line x1="150" y1="62" x2="435" y2="62"/>
+              <circle cx="215" cy="62" r="3" fill="currentColor"/>
+              <circle cx="330" cy="62" r="3" fill="currentColor"/>
+
+              <!-- 枝1：C2 と R2 の直列 -> GND -->
+              <line x1="215" y1="62" x2="215" y2="90"/>
+              <line x1="196" y1="90" x2="234" y2="90"/>
+              <line x1="196" y1="100" x2="234" y2="100"/>
+              <line x1="215" y1="100" x2="215" y2="120"/>
+              <polyline points="215,120 225,125 205,133 225,141 205,149 225,157 215,162"/>
+              <line x1="215" y1="162" x2="215" y2="176"/>
+              <line x1="201" y1="176" x2="229" y2="176"/>
+              <line x1="206" y1="181" x2="224" y2="181"/>
+              <line x1="211" y1="186" x2="219" y2="186"/>
+
+              <!-- 枝2：C1 -> GND -->
+              <line x1="330" y1="62" x2="330" y2="112"/>
+              <line x1="311" y1="112" x2="349" y2="112"/>
+              <line x1="311" y1="122" x2="349" y2="122"/>
+              <line x1="330" y1="122" x2="330" y2="176"/>
+              <line x1="316" y1="176" x2="344" y2="176"/>
+              <line x1="321" y1="181" x2="339" y2="181"/>
+              <line x1="326" y1="186" x2="334" y2="186"/>
+            </g>
+
+            <g stroke="#dc2626" stroke-width="2" stroke-linecap="round">
+              <line x1="168" y1="53" x2="196" y2="53"/>
+              <polyline points="189,48 196,53 189,58"/>
+            </g>
+
+            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+              <text x="64" y="54">Current</text>
+              <text x="66" y="70">Charge</text>
+              <text x="72" y="86">Pump</text>
+              <text x="174" y="43" fill="#dc2626">i(t)</text>
+              <text x="348" y="50" fill="#dc2626">V(t)</text>
+              <text x="410" y="52" font-size="12">To VCO</text>
+              <text x="168" y="100">C<tspan dy="3" font-size="9">2</tspan></text>
+              <text x="168" y="146">R<tspan dy="3" font-size="9">2</tspan></text>
+              <text x="357" y="122">C<tspan dy="3" font-size="9">1</tspan></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <strong class="text-primary">【補足問題】</strong>
+          上図のループフィルタの伝達関数 <span class="math">Z(s) = V(s) / I(s)</span> を計算せよ。ただし、VCO の入力インピーダンスは理想的に <span class="math">&infin;</span>（VCO 側へは電流が流れない）とする。
+        </div>
+
+        <div id="ans-1-1" class="answer-box hidden-answer panel">
+          <div class="label-tag text-success">解答</div>
+          <div class="math-block math">
+            <span>Z(s) = <span class="frac"><span>V(s)</span><span>I(s)</span></span> = <span class="frac"><span>1 + s R<sub>2</sub> C<sub>2</sub></span><span>s(C<sub>1</sub> + C<sub>2</sub>) + s<sup>2</sup> R<sub>2</sub> C<sub>1</sub> C<sub>2</sub></span></span></span>
+          </div>
+
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="card" style="padding: 12px 14px; box-shadow: none;">
+              <div class="label-tag text-primary">解法1：出力節点の電流則（KCL・最短）</div>
+              <p class="muted" style="margin-bottom: 6px;"><span class="math">C<sub>1</sub></span> の枝と <span class="math">C<sub>2</sub>, R<sub>2</sub></span> の直列枝が並列なので、出力節点で KCL を立てる。</p>
+              <div class="math-block math" style="font-size: 0.95em;">
+                <span>I(s) = sC<sub>1</sub> V(s) + <span class="frac"><span>V(s)</span><span>R<sub>2</sub> + <span class="frac"><span>1</span><span>sC<sub>2</sub></span></span></span></span></span>
+              </div>
+              <div class="math-block math" style="font-size: 0.95em;">
+                <span><span class="frac"><span>I(s)</span><span>V(s)</span></span> = sC<sub>1</sub> + <span class="frac"><span>sC<sub>2</sub></span><span>1 + sR<sub>2</sub>C<sub>2</sub></span></span> = <span class="frac"><span>s(C<sub>1</sub> + C<sub>2</sub>) + s<sup>2</sup>R<sub>2</sub>C<sub>1</sub>C<sub>2</sub></span><span>1 + sR<sub>2</sub>C<sub>2</sub></span></span></span>
+              </div>
+              <p class="muted">最後に逆数をとると <span class="math">Z(s) = V(s)/I(s)</span> が得られる。</p>
+            </div>
+
+            <div class="card" style="padding: 12px 14px; box-shadow: none;">
+              <div class="label-tag text-primary">解法2：並列インピーダンス合成</div>
+              <p class="muted" style="margin-bottom: 6px;">各枝のインピーダンス <span class="math">Z<sub>1</sub>(s) = 1/(sC<sub>1</sub>)</span>、<span class="math">Z<sub>2</sub>(s) = R<sub>2</sub> + 1/(sC<sub>2</sub>) = (1 + sR<sub>2</sub>C<sub>2</sub>)/(sC<sub>2</sub>)</span> を並列合成する。</p>
+              <div class="math-block math" style="font-size: 0.95em;">
+                <span>Z(s) = <span class="frac"><span>Z<sub>1</sub> Z<sub>2</sub></span><span>Z<sub>1</sub> + Z<sub>2</sub></span></span> = <span class="frac"><span><span class="frac"><span>1 + sR<sub>2</sub>C<sub>2</sub></span><span>s<sup>2</sup>C<sub>1</sub>C<sub>2</sub></span></span></span><span><span class="frac"><span>C<sub>2</sub> + C<sub>1</sub>(1 + sR<sub>2</sub>C<sub>2</sub>)</span><span>sC<sub>1</sub>C<sub>2</sub></span></span></span></span></span>
+              </div>
+              <p class="muted">分母・分子に <span class="math">s<sup>2</sup>C<sub>1</sub>C<sub>2</sub></span> を掛けて整理すると同一の式になる。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">補足練習 1-C（1次フィルタへの退化）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-a">解答を見る</button>
+            </div>
+            <p>
+              上図の破線枠内だけ（<span class="math">C<sub>1</sub> = 0</span> の回路）の伝達関数 <span class="math">Z(s)</span> を求めよ。
+            </p>
+            <div id="drill-1-a" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答</div>
+              <div class="math-block math">
+                <span>Z(s) = R<sub>2</sub> + <span class="frac"><span>1</span><span>sC<sub>2</sub></span></span> = <span class="frac"><span>1 + sR<sub>2</sub>C<sub>2</sub></span><span>sC<sub>2</sub></span></span></span>
+              </div>
+              <p class="muted">元の2次式の <span class="math">C<sub>1</sub> = 0</span> を代入しても一致する（検算にも使える）。</p>
+            </div>
+          </div>
+
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">補足練習 1-D（時定数・極と零点の整理）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-1-b">解答を見る</button>
+            </div>
+            <p>
+              求めた <span class="math">Z(s)</span> の分母を <span class="math">s(C<sub>1</sub> + C<sub>2</sub>)</span> でくくり、零点時定数 <span class="math">&tau;<sub>z</sub></span> と極時定数 <span class="math">&tau;<sub>p</sub></span> を表せ。
+            </p>
+            <div id="drill-1-b" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答</div>
+              <div class="math-block math">
+                <span>Z(s) = <span class="frac"><span>1 + s&tau;<sub>z</sub></span><span>s(C<sub>1</sub> + C<sub>2</sub>)(1 + s&tau;<sub>p</sub>)</span></span>,&nbsp;&nbsp;&tau;<sub>z</sub> = R<sub>2</sub>C<sub>2</sub>,&nbsp;&nbsp;&tau;<sub>p</sub> = R<sub>2</sub><span class="frac"><span>C<sub>1</sub>C<sub>2</sub></span><span>C<sub>1</sub> + C<sub>2</sub></span></span></span>
+              </div>
+              <p class="muted"><span class="math">C<sub>1</sub></span> は高周波リップルを抑える極（<span class="math">&omega;<sub>p</sub> = 1/&tau;<sub>p</sub></span>）を追加する役割を持つ。</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -798,15 +939,26 @@
       <div class="sec-head" style="margin-bottom: 0;">
         <div class="sec-title">
           <span class="sec-num">2</span>
-          <h2>オペアンプ（差動増幅回路・スルーレート・CMRR）</h2>
+          <h2>オペアンプ（差動増幅回路の V<sub>out</sub>・スルーレート・CMRR）</h2>
         </div>
-        <span class="badge">最重要・回路図あり</span>
+        <span class="badge">最重要・V<sub>out</sub> 導出＆数値演習</span>
+      </div>
+
+      <!-- ゼロからの前提知識（理想オペアンプ） -->
+      <div class="callout-guide">
+        <strong class="text-primary">ゼロから覚える「理想オペアンプ」2大ルール（これだけで V<sub>out</sub> が解ける！）：</strong>
+        理想オペアンプは「①差動利得 &infin;、②同相利得 0、③入力電流 0、④入力インピーダンス &infin;、⑤出力インピーダンス 0」の5特性をもち、出力を <span class="math">&minus;</span> 端子に戻す<strong>負帰還</strong>をかけると常に次の2つが成り立つ。<br>
+        <strong>ルール1：</strong>入力端子に電流は流れ込まない（<span class="math">I<sub>+</sub> = I<sub>&minus;</sub> = 0</span>） ／
+        <strong>ルール2：</strong><strong>バーチャルショート（仮想短絡）</strong>により <span class="math">V<sub>+</sub> = V<sub>&minus;</sub></span>。<br>
+        <span class="muted">
+          ※ 講義の基本回路式：非反転増幅 <span class="math">V<sub>O</sub> = (1 + R<sub>2</sub>/R<sub>1</sub>)V<sub>in</sub></span> ／ 反転増幅 <span class="math">V<sub>O</sub> = &minus;(R<sub>2</sub>/R<sub>1</sub>)V<sub>in</sub></span> ／ ボルテージフォロア <span class="math">V<sub>O</sub> = V<sub>in</sub></span> ／ 直流加減算回路（全抵抗 <span class="math">R</span> 同一）<span class="math">V<sub>O</sub> = V<sub>1</sub> + V<sub>2</sub> &minus; V<sub>3</sub> &minus; V<sub>4</sub></span>。
+        </span>
       </div>
 
       <!-- 2-1. 差動増幅回路 -->
       <div class="stack">
         <div class="sub-head" style="margin-bottom: 0;">
-          <h3>2-1. 差動増幅回路（減算回路）</h3>
+          <h3>2-1. 差動増幅回路（減算回路）の <span class="math">V<sub>out</sub></span></h3>
           <button type="button" class="btn toggle-btn" data-target="ans-2-1">解答を隠す</button>
         </div>
 
@@ -862,7 +1014,7 @@
 
         <div class="panel">
           <strong class="text-primary">【想定問題】</strong>
-          理想オペアンプとして、出力電圧 <span class="math">V<sub>out</sub></span> を <span class="math">V<sub>1</sub>, V<sub>2</sub>, R<sub>1</sub>〜R<sub>4</sub></span> で表せ。また、<span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> のときの <span class="math">V<sub>out</sub></span> を求めよ。
+          理想オペアンプとして、出力電圧 <span class="math">V<sub>out</sub></span> を <span class="math">V<sub>1</sub>, V<sub>2</sub>, R<sub>1</sub>〜R<sub>4</sub></span> で表せ。また、<span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span>（平衡条件）のときの <span class="math">V<sub>out</sub></span> を求めよ。
         </div>
 
         <div id="ans-2-1" class="answer-box panel">
@@ -882,29 +1034,32 @@
             <span>(V<sub>2</sub> &minus; V<sub>1</sub>)</span>
           </div>
 
-          <div class="label-tag text-primary" style="margin-top: 12px;">導出ステップ</div>
+          <div class="label-tag text-primary" style="margin-top: 12px;">本番で V<sub>out</sub> を確実に導く3ステップ（暗記いらず！）</div>
           <ol>
             <li>
-              <strong>非反転入力端子の電位 <span class="math">V<sub>+</sub></span></strong>：入力電流 <span class="math">I<sub>+</sub> = 0</span> より <span class="math">R<sub>3</sub>, R<sub>4</sub></span> の分圧。
+              <strong>ステップ1：下側（+端子）の電位 <span class="math">V<sub>+</sub></span> を分圧で出す</strong>（<span class="math">I<sub>+</sub> = 0</span> なので単なる <span class="math">R<sub>3</sub>, R<sub>4</sub></span> の直列分圧）。
               <div class="math" style="margin: 4px 0 4px 8px;">V<sub>+</sub> = <span class="frac"><span>R<sub>4</sub></span><span>R<sub>3</sub> + R<sub>4</sub></span></span> V<sub>2</sub></div>
             </li>
             <li>
-              <strong>反転入力端子での電流の式（KCL）</strong>：<span class="math">I<sub>&minus;</sub> = 0</span> より <span class="math">R<sub>1</sub></span> と <span class="math">R<sub>2</sub></span> の電流が等しい。
+              <strong>ステップ2：バーチャルショート <span class="math">V<sub>&minus;</sub> = V<sub>+</sub></span> を使う</strong>。
+            </li>
+            <li>
+              <strong>ステップ3：上側（&minus;端子）で「左の電流 ＝ 右の電流」を立てて <span class="math">V<sub>out</sub></span> について解く</strong>（<span class="math">I<sub>&minus;</sub> = 0</span> より <span class="math">R<sub>1</sub></span> と <span class="math">R<sub>2</sub></span> の電流が等しい）。
               <div class="math" style="margin: 4px 0 4px 8px;"><span class="frac"><span>V<sub>1</sub> &minus; V<sub>&minus;</sub></span><span>R<sub>1</sub></span></span> = <span class="frac"><span>V<sub>&minus;</sub> &minus; V<sub>out</sub></span><span>R<sub>2</sub></span></span> &rArr; V<sub>out</sub> = (1 + <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>)V<sub>&minus;</sub> &minus; <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>V<sub>1</sub></div>
             </li>
             <li>
-              <strong>仮想短絡（イマジナリーショート）</strong>：<span class="math">V<sub>&minus;</sub> = V<sub>+</sub></span> を代入して一般式を得る。
-            </li>
-            <li>
-              <strong>平衡条件の代入</strong>：<span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> のとき <span class="math">1 + R<sub>2</sub>/R<sub>1</sub> = (R<sub>3</sub> + R<sub>4</sub>)/R<sub>3</sub></span> となり、<span class="math">V<sub>2</sub></span> の係数も <span class="math">R<sub>4</sub>/R<sub>3</sub> = R<sub>2</sub>/R<sub>1</sub></span> に揃う。
+              <strong>平衡条件の整理：</strong><span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> のとき <span class="math">1 + R<sub>2</sub>/R<sub>1</sub> = 1 + R<sub>4</sub>/R<sub>3</sub> = (R<sub>3</sub> + R<sub>4</sub>)/R<sub>3</sub></span> となり、<span class="math">V<sub>2</sub></span> の係数も <span class="math">R<sub>4</sub>/R<sub>3</sub> = R<sub>2</sub>/R<sub>1</sub></span> に揃う。
             </li>
           </ol>
+          <p class="muted" style="margin-top: 6px;">
+            ※ <strong>符号チェックのコツ：</strong><span class="math">+</span> 端子につながる <span class="math">V<sub>2</sub></span> が <strong>プラス側</strong>、<span class="math">&minus;</span> 端子につながる <span class="math">V<sub>1</sub></span> が <strong>マイナス側</strong>。もし試験で <span class="math">V<sub>1</sub>, V<sub>2</sub></span> の位置が上下逆でも、この原則で符号ミスを防げます！
+          </p>
         </div>
 
         <!-- インタラクティブ検算シミュレータ -->
         <div class="panel sim-panel">
           <div class="sub-head" style="margin-bottom: 4px;">
-            <span class="label-tag text-primary" style="margin-bottom: 0;">ミニ検算シミュレータ（差動増幅回路）</span>
+            <span class="label-tag text-primary" style="margin-bottom: 0;">ミニ検算シミュレータ（差動増幅回路：下の練習問題もこれで検算可能）</span>
             <button id="resetSimBtn" type="button" class="btn" style="padding: 4px 10px;">平衡条件にリセット</button>
           </div>
           <div class="sim-grid">
@@ -933,18 +1088,21 @@
             <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="ans-2-2">解答を隠す</button>
           </div>
           <p class="muted" style="margin-bottom: 10px;">
-            【想定問題】スルーレートとは何か。また振幅 <span class="math">V<sub>p</sub></span> の正弦波を歪みなく出力できる最大周波数 <span class="math">f<sub>max</sub></span> を求めよ。
+            【想定問題】スルーレートとは何か（評価法・原因含む）。また振幅 <span class="math">V<sub>p</sub></span> の正弦波を歪みなく出力できる最大周波数 <span class="math">f<sub>max</sub></span> を求めよ。
           </p>
           <div id="ans-2-2" class="answer-box">
-            <p><strong>定義：</strong>出力電圧が<strong>単位時間あたりに変化できる最大速度</strong>（単位：<code>V/&mu;s</code> など）。</p>
+            <p><strong>定義：</strong>出力電圧が<strong>単位時間あたりに変化できる最大速度</strong>（単位：<code>V/&mu;s</code>）。</p>
             <div class="math-block math">
               <span>SR = <span class="frac"><span>dV<sub>out</sub></span><span>dt</span></span>|<sub>max</sub></span>
               <span style="margin: 0 6px;">&rArr;</span>
               <span>f<sub>max</sub> = <span class="frac"><span>SR</span><span>2&pi;V<sub>p</sub></span></span></span>
             </div>
-            <p class="muted">
-              ※ <span class="math">V<sub>out</sub>(t) = V<sub>p</sub> sin(2&pi;ft)</span> の最大傾きは <span class="math">2&pi;fV<sub>p</sub></span>。これを超えると正弦波が<strong>三角波状に歪む</strong>。
-            </p>
+            <ul class="muted">
+              <li><strong>波形歪み：</strong>正弦波 <span class="math">V<sub>p</sub> sin(2&pi;ft)</span> の最大傾き <span class="math">2&pi;fV<sub>p</sub></span> が SR を超えると<strong>三角波状に歪む</strong>。</li>
+              <li><strong>評価法・注意点（講義要点）：</strong>一般にステップ応答の <strong>10%〜90%</strong> の立上がり／立下りで評価し、<strong>立上がりと立下りで値が異なることが多い</strong>（例：LM358 は <span class="math">0.5 V &rarr; 3.0 V</span> に <span class="math">5 &mu;s</span> で約 <strong>0.5 V/&mu;s</strong>）。</li>
+              <li><strong>物理的原因：</strong>出力段の<strong>電流源モデル <span class="math">I</span></strong> と<strong>容量モデル <span class="math">C</span></strong> の充放電（<span class="math">dV/dt = I/C</span> で傾き一定）。</li>
+              <li><strong>小信号パルス応答の補足：</strong>容量負荷（例：50 pF）があると、<strong>オーバーシュート・アンダーシュート・リンギング</strong>が発生する。</li>
+            </ul>
           </div>
         </div>
 
@@ -957,25 +1115,73 @@
             【想定問題】CMRR（Common-Mode Rejection Ratio）の定義式と意味、および差動増幅回路での注意点を述べよ。
           </p>
           <div id="ans-2-3" class="answer-box">
-            <p><strong>定義：</strong>差動利得 <span class="math">A<sub>d</sub></span> と同相利得 <span class="math">A<sub>c</sub></span> の比。値が<strong>大きいほどノイズに強く優秀</strong>（理想は &infin;）。</p>
+            <p><strong>定義：</strong>差動利得 <span class="math">A<sub>d</sub></span> と同相利得 <span class="math">A<sub>c</sub></span> の比。値が<strong>大きいほど同相ノイズを打ち消せて優秀</strong>（理想は &infin;）。</p>
             <div class="math-block math">
-              <span>CMRR [dB] = 20 log<sub>10</sub> |<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>|</span>
+              <span>CMRR = <span class="frac"><span>A<sub>d</sub> [-]</span><span>A<sub>c</sub> [-]</span></span></span>
+              <span style="margin: 0 4px;">／</span>
+              <span>CMRR [dB] = 20 log<sub>10</sub> |<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>| = A<sub>d</sub> [dB] &minus; A<sub>c</sub> [dB]</span>
             </div>
-            <p class="muted">
-              ※ 差動増幅回路で抵抗比 <span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> がズレると同相信号が漏れ出し、回路全体の CMRR が低下する。
-            </p>
+            <ul class="muted">
+              <li><strong>差動増幅回路での注意：</strong>抵抗比 <span class="math">R<sub>2</sub>/R<sub>1</sub> = R<sub>4</sub>/R<sub>3</sub></span> がズレると同相信号が漏れ出し、回路全体の CMRR が低下する（LM358A は Min 65 dB / Typ 85 dB）。</li>
+              <li><strong>講義関連用語メモ：</strong>
+                <strong>PSRR</strong>（電源電圧変動除去比：<span class="math">20 log(電源電圧変動/出力電圧振幅)</span>）、
+                <strong>Rail-to-Rail</strong>（電源〜GND付近まで入出力可能。LM358 は GND 側のみで電源側は <span class="math">V<sup>+</sup>&minus;1.5〜2 V</span> で頭打ち、LMC6482 は入出力 Rail-to-Rail）、
+                <strong>位相補償／位相余裕</strong>（負帰還で位相が 180&deg; 回った時に利得 &ge; 0 dB だと正帰還になり発振）。
+              </li>
+            </ul>
           </div>
         </div>
       </div>
 
       <!-- 2-4. 数値計算ミニドリル -->
       <div class="stack">
-        <h3>2-4. 数値計算ミニドリル（スルーレート・CMRR）</h3>
+        <h3>2-4. 数値計算ミニドリル（V<sub>out</sub> 計算・スルーレート・CMRR）</h3>
         <div class="grid-2">
+          <!-- Vout計算問題（平衡） -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-A（差動増幅 V<sub>out</sub>：平衡条件）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-v1">解答を見る</button>
+            </div>
+            <p>
+              2-1 の差動増幅回路で、<span class="math">R<sub>1</sub> = R<sub>3</sub> = 10 k&Omega;</span>、<span class="math">R<sub>2</sub> = R<sub>4</sub> = 30 k&Omega;</span>、<span class="math">V<sub>1</sub> = 1.0 V</span>、<span class="math">V<sub>2</sub> = 2.5 V</span> のとき、出力電圧 <span class="math">V<sub>out</sub></span> を求めよ。
+            </p>
+            <div id="drill-2-v1" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;">まず抵抗比を確認：<span class="math">R<sub>2</sub>/R<sub>1</sub> = 30/10 = 3</span>、<span class="math">R<sub>4</sub>/R<sub>3</sub> = 30/10 = 3</span> で平衡条件が成立！</p>
+              <div class="math-block math">
+                <span>V<sub>out</sub> = <span class="frac"><span>R<sub>2</sub></span><span>R<sub>1</sub></span></span>(V<sub>2</sub> &minus; V<sub>1</sub>) = 3 &times; (2.5 &minus; 1.0) = <strong>4.5 V</strong></span>
+              </div>
+              <p class="muted">※ 3ステップ検算：<span class="math">V<sub>+</sub> = V<sub>&minus;</sub> = (30/40)&times;2.5 = 1.875 V</span> &rarr; <span class="math">(1.0 &minus; 1.875)/10 = (1.875 &minus; V<sub>out</sub>)/30 &rArr; V<sub>out</sub> = 4.5 V</span>。</p>
+            </div>
+          </div>
+
+          <!-- Vout計算問題（不平衡） -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-B（差動増幅 V<sub>out</sub>：不平衡トラップ対策）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-v2">解答を見る</button>
+            </div>
+            <p>
+              2-1 の回路で <span class="math">R<sub>1</sub> = 10 k&Omega;</span>、<span class="math">R<sub>2</sub> = 20 k&Omega;</span>、<span class="math">R<sub>3</sub> = 10 k&Omega;</span>、<span class="math">R<sub>4</sub> = 10 k&Omega;</span>、<span class="math">V<sub>1</sub> = 1.0 V</span>、<span class="math">V<sub>2</sub> = 4.0 V</span> のときの <span class="math">V<sub>out</sub></span> を求めよ。
+            </p>
+            <div id="drill-2-v2" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p class="muted" style="margin-bottom: 6px;"><span class="math">R<sub>2</sub>/R<sub>1</sub> = 2 &ne; R<sub>4</sub>/R<sub>3</sub> = 1</span> なので簡易式は使えない！ 3ステップでそのまま解く。</p>
+              <ol class="muted" style="margin: 0 0 6px;">
+                <li><span class="math">V<sub>+</sub> = <span class="frac"><span>R<sub>4</sub></span><span>R<sub>3</sub>+R<sub>4</sub></span></span>V<sub>2</sub> = <span class="frac"><span>10</span><span>20</span></span> &times; 4.0 = 2.0 V</span> &rArr; 仮想短絡で <span class="math">V<sub>&minus;</sub> = 2.0 V</span></li>
+                <li><span class="math"><span class="frac"><span>1.0 &minus; 2.0</span><span>10</span></span> = <span class="frac"><span>2.0 &minus; V<sub>out</sub></span><span>20</span></span> &rArr; &minus;2.0 = 2.0 &minus; V<sub>out</sub></span></li>
+              </ol>
+              <div class="math-block math">
+                <span>V<sub>out</sub> = <strong>4.0 V</strong></span>
+              </div>
+            </div>
+          </div>
+
           <!-- スルーレート計算問題 -->
           <div class="drill-box">
             <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-A（スルーレート）</span>
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-C（スルーレート）</span>
               <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-a">解答を見る</button>
             </div>
             <p>
@@ -987,26 +1193,26 @@
               <div class="math-block math">
                 <span>f<sub>max</sub> = <span class="frac"><span>SR</span><span>2&pi;V<sub>p</sub></span></span> = <span class="frac"><span>10 &times; 10<sup>6</sup></span><span>2 &times; 3.14 &times; 5</span></span> = <span class="frac"><span>10 &times; 10<sup>6</sup></span><span>31.4</span></span> &approx; <strong>318 kHz</strong></span>
               </div>
+              <p class="muted" style="margin-top: 4px;">※ 波形グラフから SR を読み取る問題なら <span class="math">SR = &Delta;V / &Delta;t</span>（例：<span class="math">(3.0 &minus; 0.5) V / 5 &mu;s = 0.5 V/&mu;s</span>）。</p>
             </div>
           </div>
 
           <!-- CMRR計算問題 -->
           <div class="drill-box">
             <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-B（CMRR）</span>
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 2-D（CMRR）</span>
               <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-2-b">解答を見る</button>
             </div>
             <p>
-              差動利得 <span class="math">A<sub>d</sub> = 1000</span>、同相利得 <span class="math">A<sub>c</sub> = 0.01</span> の差動増幅回路について、<span class="math">CMRR [dB]</span> を求めよ。
+              差動利得 <span class="math">A<sub>d</sub> = 1000</span>（60 dB）、同相利得 <span class="math">A<sub>c</sub> = 0.01</span>（&minus;40 dB）の差動増幅回路について、<span class="math">CMRR [dB]</span> を求めよ。
             </p>
             <div id="drill-2-b" class="answer-box hidden-answer drill-answer">
               <div class="label-tag text-success">解答・途中式</div>
-              <p class="muted" style="margin-bottom: 6px;">まず利得の比を求め、<span class="math">20 log<sub>10</sub></span> に代入する。</p>
+              <p class="muted" style="margin-bottom: 6px;">真数比で計算しても、dB の引き算で計算しても一致する。</p>
               <div class="math-block math">
-                <span>|<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>| = <span class="frac"><span>1000</span><span>0.01</span></span> = 10<sup>5</sup></span>
-                <span style="margin: 0 6px;">&rArr;</span>
-                <span>CMRR = 20 log<sub>10</sub>(10<sup>5</sup>) = 20 &times; 5 = <strong>100 dB</strong></span>
+                <span>|<span class="frac"><span>A<sub>d</sub></span><span>A<sub>c</sub></span></span>| = <span class="frac"><span>1000</span><span>0.01</span></span> = 10<sup>5</sup> &rArr; CMRR = 20 log<sub>10</sub>(10<sup>5</sup>) = <strong>100 dB</strong></span>
               </div>
+              <p class="muted">※ dB 差の式（講義スライド表記）：<span class="math">60 dB &minus; (&minus;40 dB) = <strong>100 dB</strong></span></p>
             </div>
           </div>
         </div>
@@ -1020,7 +1226,7 @@
       <div class="sec-head">
         <div class="sec-title">
           <span class="sec-num">3</span>
-          <h2>ADコンバータ（各種比較・サンプリングレート）</h2>
+          <h2>ADコンバータ（4方式の比較・変換速度とサンプリングレート）</h2>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="muted" style="font-size: 12px;">赤枠クリックで個別表示</span>
@@ -1029,55 +1235,186 @@
       </div>
 
       <div id="ans-3" class="stack">
+        <!-- ゼロからの攻略ポイント：変換速度ランキング -->
+        <div class="callout-guide">
+          <strong class="text-primary">最重要！まずは「変換速度（サンプリングレート）」の速い順を丸暗記：</strong>
+          授業で扱うADCは <strong>フラッシュ・パイプライン・逐次比較（SAR）・&Delta;&Sigma;</strong> の4方式です（二重積分型は講義範囲外）。変換速度の単位は <strong><code>[S/s]</code> または <code>[sps]</code></strong>（1秒あたりのサンプル数）。
+          <div class="speed-flow">
+            <span class="speed-pill" style="border-color: #fca5a5;">1位 フラッシュ型 <small>〜1000+ MS/s</small></span>
+            <span>&gt;</span>
+            <span class="speed-pill" style="border-color: #93c5fd;">2位 パイプライン型 <small>1〜100+ MS/s</small></span>
+            <span>&gt;</span>
+            <span class="speed-pill" style="border-color: #5eead4;">3位 逐次比較（SAR）型 <small>〜1 MS/s未満</small></span>
+            <span>&gt;</span>
+            <span class="speed-pill" style="border-color: #c4b5fd;">4位 &Delta;&Sigma;型 <small>低速・超高分解能</small></span>
+          </div>
+        </div>
+
+        <!-- 講義スライド準拠 2次元マップ SVG -->
         <div>
-          <h3 style="margin-bottom: 10px;">3-1. 主なADコンバータ方式の比較</h3>
+          <h3 style="margin-bottom: 8px;">3-1. 分解能 [bit] vs 変換速度 [MS/s] 位置関係マップ（授業スライド準拠）</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 600 282" width="580" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADコンバータ4方式の分解能と変換速度の2次元マップ">
+              <!-- グリッド線 -->
+              <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="75" y1="30" x2="565" y2="30"/>
+                <line x1="75" y1="64" x2="565" y2="64"/>
+                <line x1="75" y1="98" x2="565" y2="98"/>
+                <line x1="75" y1="132" x2="565" y2="132"/>
+                <line x1="75" y1="166" x2="565" y2="166"/>
+                <line x1="75" y1="200" x2="565" y2="200"/>
+                <line x1="125" y1="24" x2="125" y2="234"/>
+                <line x1="225" y1="24" x2="225" y2="234"/>
+                <line x1="325" y1="24" x2="325" y2="234"/>
+                <line x1="425" y1="24" x2="425" y2="234"/>
+                <line x1="525" y1="24" x2="525" y2="234"/>
+              </g>
+
+              <!-- 軸 -->
+              <g stroke="#334155" stroke-width="2" stroke-linecap="round">
+                <line x1="75" y1="234" x2="570" y2="234"/>
+                <line x1="75" y1="234" x2="75" y2="20"/>
+              </g>
+
+              <!-- 4方式の領域ボックス -->
+              <!-- ΔΣ型: 12〜24 bit, 0.05〜20 MS/s -->
+              <rect x="95" y="30" width="260" height="102" rx="10" fill="#f3e8ff" fill-opacity="0.78" stroke="#7c3aed" stroke-width="2"/>
+              <!-- パイプライン型: 7〜14 bit, 1〜200 MS/s -->
+              <rect x="225" y="115" width="230" height="59" rx="10" fill="#dbeafe" fill-opacity="0.82" stroke="#2563eb" stroke-width="2"/>
+              <!-- 逐次比較 (SAR) 型: 1〜11.5 bit, 0.035〜0.8 MS/s -->
+              <rect x="82" y="136" width="133" height="86" rx="10" fill="#ccfbf1" fill-opacity="0.85" stroke="#0d9488" stroke-width="2"/>
+              <!-- フラッシュ型: 1〜6.5 bit, 1〜1500+ MS/s -->
+              <rect x="225" y="179" width="322" height="47" rx="10" fill="#fee2e2" fill-opacity="0.85" stroke="#dc2626" stroke-width="2"/>
+
+              <!-- 領域ラベル -->
+              <g font-family="system-ui, sans-serif" text-anchor="middle">
+                <text x="225" y="60" fill="#5b21b6" font-size="14" font-weight="700">&Delta;&Sigma;型 ADC</text>
+                <text x="225" y="79" fill="#6d28d9" font-size="11.5" font-weight="600">低速・高分解能（12〜24+ bit）</text>
+                <text x="225" y="96" fill="#7c3aed" font-size="10.5">※実効レートは低速（内部クロックは高速）</text>
+
+                <text x="340" y="143" fill="#1d4ed8" font-size="13.5" font-weight="700">パイプライン型 ADC</text>
+                <text x="340" y="161" fill="#1e40af" font-size="11" font-weight="600">高速＋高分解能を両立（1〜100+ MS/s）</text>
+
+                <text x="148" y="167" fill="#0f766e" font-size="12.5" font-weight="700">逐次比較型</text>
+                <text x="148" y="185" fill="#0f766e" font-size="12" font-weight="700">（SAR型）</text>
+                <text x="148" y="204" fill="#115e59" font-size="10.5">100 kS/s 中心</text>
+
+                <text x="386" y="200" fill="#b91c1c" font-size="13.5" font-weight="700">フラッシュ型 ADC</text>
+                <text x="386" y="217" fill="#991b1b" font-size="11" font-weight="600">超高速・低分解能（1〜1000+ MS/s / 〜8 bit未満）</text>
+              </g>
+
+              <!-- 目盛り・軸タイトル -->
+              <g fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="600">
+                <text x="67" y="34" text-anchor="end">24</text>
+                <text x="67" y="68" text-anchor="end">20</text>
+                <text x="67" y="102" text-anchor="end">16</text>
+                <text x="67" y="136" text-anchor="end">12</text>
+                <text x="67" y="170" text-anchor="end">8</text>
+                <text x="67" y="204" text-anchor="end">4</text>
+                <text x="67" y="237" text-anchor="end">0</text>
+                <text x="20" y="130" transform="rotate(-90 20 130)" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">分解能 [bit]（高いほど精密）&rarr;</text>
+
+                <text x="125" y="250" text-anchor="middle">0.1</text>
+                <text x="225" y="250" text-anchor="middle">1</text>
+                <text x="325" y="250" text-anchor="middle">10</text>
+                <text x="425" y="250" text-anchor="middle">100</text>
+                <text x="525" y="250" text-anchor="middle">1000</text>
+                <text x="325" y="272" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">変換速度（サンプリングレート） [MS/s]（対数軸・右ほど高速）&rarr;</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3-2. 4方式の比較表（赤シート対応） -->
+        <div>
+          <h3 style="margin-bottom: 10px;">3-2. 主なADコンバータ4方式の比較（速度順・赤シート暗記対応）</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>方式</th>
-                  <th>変換速度</th>
+                  <th>変換速度（目安）</th>
                   <th>分解能</th>
-                  <th>回路規模</th>
-                  <th>原理・特徴・主な用途</th>
+                  <th>動作原理・長所／短所・代表例</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="nowrap"><strong>フラッシュ型</strong><br><span class="muted">（並列比較型）</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">超高速</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">低い</span><br><span class="muted">(〜8 bit)</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">非常に大</span></td>
-                  <td><span class="math">n</span> bit に <span class="cloze" tabindex="0"><span class="math">2<sup>n</sup> &minus; 1</span> 個のコンパレータ</span> を使い <span class="cloze" tabindex="0">1クロック</span> で変換。高分解能化すると規模・消費電力が急増。</td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">超高速</span><br><span class="muted"><span class="cloze" tabindex="0">約 1〜1000+ MS/s</span></span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">低い</span><br><span class="muted">(<span class="cloze" tabindex="0">〜8 bit未満</span>)</span></td>
+                  <td>
+                    抵抗ラダーと <span class="cloze" tabindex="0"><span class="math">2<sup>n</sup> &minus; 1</span> 個のコンパレータ</span> で一括比較 &rarr; <span class="cloze" tabindex="0">温度計コード</span> &rarr; デコーダ（＋エラー訂正）で2進数出力（例：MAX1151）。<br>
+                    <strong>短所：</strong>高分解能化すると比較器数・回路規模が指数的に急増。派生に上位・下位を2段階で変換する <strong>ハーフフラッシュ型</strong>（ADC0820）がある。
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>パイプライン型</strong><br><span class="muted">（Pipeline）</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">高速</span><br><span class="muted"><span class="cloze" tabindex="0">約 1〜100+ MS/s</span></span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高</span><br><span class="muted">(<span class="cloze" tabindex="0">約 7〜14 bit</span>)</span></td>
+                  <td>
+                    各段で「S/H &rarr; 1 bit AD変換 &rarr; 1 bit DA変換 &rarr; 入力との差分を <span class="cloze" tabindex="0">2倍増幅</span> して次段へ」を多段直列で繰り返し、ラッチでタイミングを揃えて出力（例：10 bit AD9200）。<br>
+                    <strong>長所：</strong><span class="cloze" tabindex="0">高速と高分解能を両立</span>。<strong>短所：</strong>入力から出力まで <span class="cloze" tabindex="0">複数クロック分の遅延（レイテンシー）</span> が発生（10 bit構成なら10クロック相当）。
+                  </td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>逐次比較型</strong><br><span class="muted">（SAR型）</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高速</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高</span><br><span class="muted">(8〜16 bit)</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">小〜中</span></td>
-                  <td>内部DACとコンパレータで上位ビット（MSB）から <span class="cloze" tabindex="0">二分探索</span> で1 bitずつ決定。バランスが良く <span class="cloze" tabindex="0">マイコン内蔵ADC</span> の主流。</td>
-                </tr>
-                <tr>
-                  <td class="nowrap"><strong>二重積分型</strong><br><span class="muted">（デュアルスロープ）</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">遅い</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">高い</span><br><span class="muted">(16 bit〜)</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">小</span></td>
-                  <td>入力を一定時間積分し、基準電圧で逆積分して0に戻る時間を計測。<span class="cloze" tabindex="0">電源ノイズ（50/60 Hz）に強い</span>。<span class="cloze" tabindex="0">デジタルマルチメータ</span> 等。</td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中速</span><br><span class="muted"><span class="cloze" tabindex="0">約 0.03〜0.8 MS/s</span></span><br><span class="muted">(100 kS/s 中心)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">中〜高</span><br><span class="muted">(<span class="cloze" tabindex="0">約 4〜12 bit</span>)</span></td>
+                  <td>
+                    S/H で保持した電圧に対し、内部DACで最上位ビット（MSB）から順に「1」を試して比較する <span class="cloze" tabindex="0">二分探索</span> で下位ビット（LSB）まで決定（例：12 bit MCP3208）。<br>
+                    <strong>特徴：</strong>比較的高精度・高速でバランスが良く、<span class="cloze" tabindex="0">マイコン内蔵ADC</span> などで広く使われる。
+                  </td>
                 </tr>
                 <tr>
                   <td class="nowrap"><strong>&Delta;&Sigma;型</strong><br><span class="muted">（デルタシグマ型）</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">低〜中速</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">非常に高い</span><br><span class="muted">(16〜24 bit)</span></td>
-                  <td class="nowrap"><span class="cloze" tabindex="0">中</span></td>
-                  <td><span class="cloze" tabindex="0">オーバーサンプリング</span> ＋ <span class="cloze" tabindex="0">ノイズシェーピング</span> で量子化雑音を高域へ追い出しデジタルフィルタで除去。<span class="cloze" tabindex="0">オーディオ・精密計測</span> 用。</td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">低速</span><br><span class="muted">(<span class="cloze" tabindex="0">内部クロックは高速</span>)</span></td>
+                  <td class="nowrap"><span class="cloze" tabindex="0">非常に高い</span><br><span class="muted">(<span class="cloze" tabindex="0">12〜24 bit以上</span>)</span></td>
+                  <td>
+                    &Delta;&Sigma;モジュレータ（1 bit DAC＋差分増幅＋積分器＋比較器＋ラッチ）が入力電圧に応じた密度の1 bitパルス列を出力（高いほど "1" が増え、0 V で 1 と 0 が半々）&rarr; <span class="cloze" tabindex="0">ローパス＆デシメーションフィルタ</span> でデジタル値を算出。高精度・低速。
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="panel">
-          <h3 style="margin-bottom: 10px;">3-2. サンプリングレートと標本化定理</h3>
+        <!-- 3-3. サンプリングレート・ADCの基本処理と誤差 -->
+        <div class="panel stack">
+          <h3>3-3. サンプリングレート・ADCの基本動作と性能指標</h3>
+
+          <!-- 上段：講義スライドの要点 -->
+          <div class="grid-3">
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-primary">AD変換の3ステップと単位</div>
+              <div style="font-size: 13.5px; font-weight: 700; margin: 4px 0;">
+                <span class="cloze" tabindex="0">標本化</span> &rarr; <span class="cloze" tabindex="0">量子化</span> &rarr; <span class="cloze" tabindex="0">符号化</span>
+              </div>
+              <p class="muted">
+                時間と電圧を離散化（量子化で <span class="cloze" tabindex="0">量子化雑音</span> が発生）。変換速度（サンプリングレート）の単位は <span class="cloze" tabindex="0">[S/s]・[sps]</span>（1秒あたりの変換回数）。
+              </p>
+            </div>
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-primary">ADCの基本構成と T/H 回路</div>
+              <div style="font-size: 13.5px; font-weight: 700; margin: 4px 0;">
+                前段に <span class="cloze" tabindex="0">T/H（S/H）回路</span>
+              </div>
+              <p class="muted">
+                高速信号は変換中に電圧が動くため、<strong>トラック＆ホールド（サンプル＆ホールド）回路</strong>で一定電圧に保持してから参照電圧と比較し、パラレルまたはシリアル（SPI / I<sup>2</sup>C）で出力する。
+              </p>
+            </div>
+            <div class="card" style="padding: 14px; box-shadow: none;">
+              <div class="label-tag text-warning">静的誤差（DNL・INL）</div>
+              <div style="font-size: 13px; font-weight: 700; margin: 4px 0;">
+                DNL = 実際のステップ幅 &minus; 1 LSB
+              </div>
+              <p class="muted">
+                DNL が &plusmn;1 LSB 超で <span class="cloze" tabindex="0">ミッシングコード</span>（出ないコード）、&minus;1 LSB 超で <span class="cloze" tabindex="0">非単調増加性</span>。INL はステップ中央と理想直線の差（1 LSB 以下が望ましい）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 下段：標本化定理（一般重要事項） -->
           <div class="grid-3">
             <div class="card" style="padding: 14px; box-shadow: none;">
               <div class="label-tag text-primary">標本化定理（シャノン＝ナイキスト）</div>
@@ -1102,6 +1439,41 @@
             </div>
           </div>
         </div>
+
+        <!-- 3-4. 大問3 確認ミニドリル -->
+        <div class="grid-2">
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 3-A（方式比較・変換速度の即答）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-3-a">解答を見る</button>
+            </div>
+            <p>
+              ① 4つのADC方式を<strong>変換速度（サンプリングレート）が速い順</strong>に並べよ。<br>
+              ② 「高速と高分解能を両立できる」方式名と、その代表的な短所を1つ答えよ。
+            </p>
+            <div id="drill-3-a" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答</div>
+              <p>① <strong>フラッシュ型 &gt; パイプライン型 &gt; 逐次比較（SAR）型 &gt; &Delta;&Sigma;型</strong></p>
+              <p style="margin-top: 4px;">② 方式名：<strong>パイプライン型ADC</strong> ／ 短所：<strong>アナログ入力からデジタル出力までに複数クロック分の遅延（レイテンシー）が発生する</strong>。</p>
+            </div>
+          </div>
+
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 3-B（サンプリングレート計算）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-3-b">解答を見る</button>
+            </div>
+            <p>
+              ① 最高周波数 <span class="math">f<sub>max</sub> = 20 kHz</span> の音声信号をエイリアシングなくサンプリングするには、サンプリングレート <span class="math">f<sub>s</sub></span> は最低いくつより大きくする必要があるか。<br>
+              ② 変換速度 <span class="math">f<sub>SAMPLE</sub> = 100 ksps</span> の SAR 型 ADC で、クロック周波数が <span class="math">f<sub>CLK</sub> = 20 &times; f<sub>SAMPLE</sub></span> のとき、<span class="math">f<sub>CLK</sub></span> は何 MHz か。
+            </p>
+            <div id="drill-3-b" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答</div>
+              <p>① 標本化定理 <span class="math">f<sub>s</sub> &gt; 2 f<sub>max</sub> = 2 &times; 20 kHz = <strong>40 kHz（40 kS/s）より大きい</strong></span>（CD は余裕をもって 44.1 kHz）。</p>
+              <p style="margin-top: 4px;">② <span class="math">f<sub>CLK</sub> = 20 &times; 100 &times; 10<sup>3</sup> = 2.0 &times; 10<sup>6</sup> Hz = <strong>2.0 MHz</strong></span>。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1112,9 +1484,14 @@
       <div class="sec-head" style="margin-bottom: 0;">
         <div class="sec-title">
           <span class="sec-num">4</span>
-          <h2>ハートレー・コルピッツの発振回路</h2>
+          <h2>ハートレー・コルピッツの発振回路（最難関・完全攻略）</h2>
         </div>
         <button type="button" class="btn toggle-btn" data-target="ans-4">解答を隠す</button>
+      </div>
+
+      <div class="callout-guide">
+        <strong class="text-primary">「大問4は難しい」をゼロから突破する3ステップ：</strong>
+        大問4が難しく感じる理由は、<strong>① 回路図の区別</strong>だけでなく <strong>② トランジスタ等価回路からの発振条件・発振周波数の厳密導出（複素行列式と実部・虚部分離）</strong> まで問われやすいためです。まずは <strong>4-1</strong> で2つの違いを掴み、次に <strong>4-2</strong> の導出手順を1行ずつ追いましょう！
       </div>
 
       <div class="panel">
@@ -1122,11 +1499,12 @@
         ループ利得 <span class="math">A&beta; = 1</span>（振幅条件 <span class="math">|A&beta;| &ge; 1</span>、位相条件 <span class="math">&ang;A&beta; = 0&deg;</span> または <span class="math">360&deg;</span> の整数倍）。どちらも高周波向けの <strong>LC3点接続形正弦波発振回路</strong>。
       </div>
 
+      <!-- 4-1. 2方式の比較 -->
       <div id="ans-4" class="answer-box grid-2">
         <!-- ハートレー -->
         <div class="panel stack">
           <div class="sub-head" style="margin-bottom: 0;">
-            <h3>ハートレー発振回路（Hartley）</h3>
+            <h3>4-1. ハートレー発振回路（Hartley）</h3>
             <span class="badge">L分割型（Lが2個）</span>
           </div>
 
@@ -1164,10 +1542,10 @@
               <span>2&pi;<span class="sqrt">&radic;<span class="sqrt-body">(L<sub>1</sub> + L<sub>2</sub>)C</span></span></span>
             </span>
           </div>
-          <p class="muted">※ 相互インダクタンス <span class="math">M</span> を考慮する場合は <span class="math">L<sub>1</sub> + L<sub>2</sub> + 2M</span>。</p>
+          <p class="muted">※ 和動結合の相互インダクタンス <span class="math">M</span> を考慮する場合は <span class="math">L<sub>1</sub> + L<sub>2</sub> + 2M</span>。</p>
           <ul>
             <li><strong>構成：</strong>コイル2個（またはタップ付きコイル）＋ コンデンサ1個</li>
-            <li><strong>帰還率・最小増幅率：</strong><span class="math">&beta; = L<sub>2</sub> / L<sub>1</sub></span>（帰還側 / 出力側）、発振条件より最小増幅率は <span class="math">|A| &ge; L<sub>1</sub> / L<sub>2</sub></span></li>
+            <li><strong>発振維持条件（BJT：B–E側 <span class="math">L<sub>1</sub></span>, C–E側 <span class="math">L<sub>2</sub></span>）：</strong><span class="math">h<sub>fe</sub> &ge; L<sub>1</sub> / L<sub>2</sub></span>（<span class="math">M</span> あり：<span class="math">(L<sub>1</sub>+M)/(L<sub>2</sub>+M)</span>）<br><span class="muted">※ 電圧増幅モデル（出力側 <span class="math">L<sub>1</sub></span>, 帰還側 <span class="math">L<sub>2</sub></span>）なら <span class="math">&beta; = L<sub>2</sub>/L<sub>1</sub>, |A| &ge; L<sub>1</sub>/L<sub>2</sub></span></span></li>
             <li><strong>覚え方（見分け方）：</strong>Hart<strong>l</strong>ey（ハート<strong>レ</strong>ー）の <strong>L</strong> ＝ コイル <strong>L が2個（L分割型）</strong>。コイルにタップがある方。</li>
             <li><strong>長所：</strong>コンデンサ（バリコン）1個で発振周波数を容易に可変できる</li>
             <li><strong>短所：</strong>コイルのタップや相互インダクタンスの影響で高周波安定度にやや難</li>
@@ -1177,7 +1555,7 @@
         <!-- コルピッツ -->
         <div class="panel stack">
           <div class="sub-head" style="margin-bottom: 0;">
-            <h3>コルピッツ発振回路（Colpitts）</h3>
+            <h3>4-1. コルピッツ発振回路（Colpitts）</h3>
             <span class="badge badge-teal">C分割型（Cが2個）</span>
           </div>
 
@@ -1224,31 +1602,255 @@
           <p class="muted">※ <span class="math">C<sub>1</sub></span> と <span class="math">C<sub>2</sub></span> は直列接続なので合成容量は「和分の積」。</p>
           <ul>
             <li><strong>構成：</strong>コンデンサ2個 ＋ コイル1個</li>
-            <li><strong>帰還率・最小増幅率：</strong>リアクタンス比より <span class="math">&beta; = X<sub>C2</sub> / X<sub>C1</sub> = C<sub>1</sub> / C<sub>2</sub></span>（容量は逆比）、最小増幅率は <span class="math">|A| &ge; C<sub>2</sub> / C<sub>1</sub></span></li>
+            <li><strong>発振維持条件（BJT：B–E側 <span class="math">C<sub>1</sub></span>, C–E側 <span class="math">C<sub>2</sub></span>）：</strong><span class="math">h<sub>fe</sub> &ge; X<sub>1</sub>/X<sub>2</sub> = C<sub>2</sub> / C<sub>1</sub></span>（リアクタンス <span class="math">&minus;1/(&omega;C)</span> は容量の逆数なので比が反転！）</li>
             <li><strong>覚え方（見分け方）：</strong><strong>C</strong>olpitts の頭文字 <strong>C</strong> ＝ コンデンサ <strong>C が2個（C分割型）</strong>！</li>
             <li><strong>長所：</strong>コイルが1個で製作しやすく、<strong>高周波での周波数安定度が優れる</strong></li>
-            <li><strong>応用：</strong>コイル部を水晶振動子に置き換えた<strong>水晶発振回路</strong>に広く使われる</li>
+            <li><strong>応用：</strong>コイル部を水晶振動子に置き換えた<strong>水晶発振回路（ピアース発振回路）</strong>に広く使われる</li>
           </ul>
         </div>
       </div>
 
-      <!-- 4-2. 数値計算ミニドリル -->
+      <!-- 4-2. 3点接続形発振回路の厳密導出（難所完全攻略） -->
       <div class="stack">
-        <h3>4-2. 数値計算ミニドリル（発振周波数 f<sub>0</sub>）</h3>
-        <div class="grid-2">
+        <div class="sub-head" style="margin-bottom: 0;">
+          <h3>4-2. 3点接続形LC発振回路の厳密導出（<span class="math">Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>3</sub></span> モデル）</h3>
+          <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="ans-4-deriv">解答を隠す</button>
+        </div>
+
+        <div id="ans-4-deriv" class="answer-box stack">
+          <!-- 3点接続形 & 等価回路 SVG -->
+          <div class="svg-box">
+            <svg viewBox="0 0 640 228" width="620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3点接続形発振回路とBJT小信号等価回路">
+              <!-- 左：3点接続形基本回路 -->
+              <text x="155" y="18" text-anchor="middle" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">① 3点接続形の基本形（交流分）</text>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 上辺 Z3 (B-C) -->
+                <line x1="65" y1="46" x2="122" y2="46"/>
+                <rect x="122" y="34" width="66" height="24" rx="4" fill="var(--card)"/>
+                <line x1="188" y1="46" x2="245" y2="46"/>
+                <!-- 左縦 Z1 (B-E) -->
+                <line x1="65" y1="46" x2="65" y2="112"/>
+                <rect x="53" y="112" width="24" height="50" rx="4" fill="var(--card)"/>
+                <line x1="65" y1="162" x2="65" y2="192"/>
+                <!-- 右縦 Z2 (C-E) -->
+                <line x1="245" y1="46" x2="245" y2="112"/>
+                <rect x="233" y="112" width="24" height="50" rx="4" fill="var(--card)"/>
+                <line x1="245" y1="162" x2="245" y2="192"/>
+                <!-- 底辺 E (GND) -->
+                <line x1="65" y1="192" x2="245" y2="192"/>
+                <line x1="155" y1="192" x2="155" y2="204"/>
+                <line x1="141" y1="204" x2="169" y2="204"/>
+                <line x1="146" y1="209" x2="164" y2="209"/>
+                <line x1="151" y1="214" x2="159" y2="214"/>
+                <!-- BJT本体 -->
+                <circle cx="65" cy="96" r="3" fill="currentColor"/>
+                <line x1="65" y1="96" x2="136" y2="120"/>
+                <line x1="136" y1="100" x2="136" y2="140" stroke-width="3"/>
+                <line x1="136" y1="112" x2="164" y2="94"/>
+                <line x1="164" y1="94" x2="164" y2="46"/>
+                <circle cx="164" cy="46" r="3" fill="currentColor"/>
+                <line x1="136" y1="128" x2="164" y2="146"/>
+                <polyline points="154,144 162,145 159,138"/>
+                <line x1="164" y1="146" x2="164" y2="192"/>
+                <circle cx="164" cy="192" r="3" fill="currentColor"/>
+              </g>
+              <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12" font-weight="700">
+                <text x="155" y="50" text-anchor="middle">Z<tspan dy="3" font-size="9">3</tspan></text>
+                <text x="38" y="141" text-anchor="middle">Z<tspan dy="3" font-size="9">1</tspan></text>
+                <text x="272" y="141" text-anchor="middle">Z<tspan dy="3" font-size="9">2</tspan></text>
+                <text x="80" y="92" fill="#2563eb">B</text>
+                <text x="174" y="88" fill="#2563eb">C</text>
+                <text x="174" y="176" fill="#2563eb">E</text>
+                <text x="28" y="160" fill="#64748b" font-size="10">入力側</text>
+                <text x="276" y="160" fill="#64748b" font-size="10" text-anchor="middle">出力側</text>
+                <text x="155" y="30" fill="#64748b" font-size="10" text-anchor="middle">帰還側 (C-B)</text>
+              </g>
+
+              <!-- 変換矢印 -->
+              <g stroke="#2563eb" stroke-width="2.2" stroke-linecap="round">
+                <line x1="296" y1="118" x2="328" y2="118"/>
+                <polyline points="321,112 328,118 321,124"/>
+              </g>
+              <text x="312" y="106" text-anchor="middle" fill="#2563eb" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">等価回路</text>
+
+              <!-- 右：小信号等価回路 (hie, hfe) -->
+              <text x="485" y="18" text-anchor="middle" fill="#1e293b" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">② 小信号等価回路（h<tspan dy="2" font-size="9">ie</tspan><tspan dy="-2">, h</tspan><tspan dy="2" font-size="9">fe</tspan><tspan dy="-2"> モデル）</tspan></text>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 上辺 Z3 -->
+                <line x1="360" y1="46" x2="452" y2="46"/>
+                <rect x="452" y="34" width="66" height="24" rx="4" fill="var(--card)"/>
+                <line x1="518" y1="46" x2="606" y2="46"/>
+                <!-- 左縦 Z1 -->
+                <line x1="360" y1="46" x2="360" y2="112"/>
+                <rect x="348" y="112" width="24" height="50" rx="4" fill="var(--card)"/>
+                <line x1="360" y1="162" x2="360" y2="192"/>
+                <!-- 入力抵抗 hie (B-E) -->
+                <circle cx="422" cy="46" r="3" fill="currentColor"/>
+                <line x1="422" y1="46" x2="422" y2="112"/>
+                <polyline points="422,112 430,117 414,125 430,133 414,141 430,149 422,154"/>
+                <line x1="422" y1="154" x2="422" y2="192"/>
+                <circle cx="422" cy="192" r="3" fill="currentColor"/>
+                <!-- 従属電流源 hfe*ib (C-E) -->
+                <circle cx="542" cy="46" r="3" fill="currentColor"/>
+                <line x1="542" y1="46" x2="542" y2="108"/>
+                <circle cx="542" cy="128" r="20" fill="var(--card)"/>
+                <line x1="542" y1="115" x2="542" y2="140"/>
+                <polyline points="537,134 542,140 547,134"/>
+                <line x1="542" y1="148" x2="542" y2="192"/>
+                <circle cx="542" cy="192" r="3" fill="currentColor"/>
+                <!-- 右縦 Z2 -->
+                <line x1="606" y1="46" x2="606" y2="112"/>
+                <rect x="594" y="112" width="24" height="50" rx="4" fill="var(--card)"/>
+                <line x1="606" y1="162" x2="606" y2="192"/>
+                <!-- 底辺 E (GND) -->
+                <line x1="360" y1="192" x2="606" y2="192"/>
+                <line x1="483" y1="192" x2="483" y2="204"/>
+                <line x1="469" y1="204" x2="497" y2="204"/>
+                <line x1="474" y1="209" x2="492" y2="209"/>
+                <line x1="479" y1="214" x2="487" y2="214"/>
+              </g>
+              <!-- ib 矢印 -->
+              <g stroke="#dc2626" stroke-width="1.8" stroke-linecap="round">
+                <line x1="412" y1="74" x2="412" y2="96"/>
+                <polyline points="408,90 412,96 416,90"/>
+              </g>
+              <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12" font-weight="700">
+                <text x="485" y="50" text-anchor="middle">Z<tspan dy="3" font-size="9">3</tspan></text>
+                <text x="360" y="141" text-anchor="middle">Z<tspan dy="3" font-size="9">1</tspan></text>
+                <text x="606" y="141" text-anchor="middle">Z<tspan dy="3" font-size="9">2</tspan></text>
+                <text x="444" y="137">h<tspan dy="3" font-size="9">ie</tspan></text>
+                <text x="497" y="132" text-anchor="middle">h<tspan dy="3" font-size="9">fe</tspan><tspan dy="-3">i</tspan><tspan dy="3" font-size="9">b</tspan></text>
+                <text x="401" y="88" fill="#dc2626" text-anchor="end">i<tspan dy="2" font-size="9">b</tspan></text>
+                <text x="422" y="37" fill="#2563eb" text-anchor="middle">v<tspan dy="2" font-size="9">b</tspan> (B)</text>
+                <text x="542" y="37" fill="#2563eb" text-anchor="middle">v<tspan dy="2" font-size="9">c</tspan> (C)</text>
+                <text x="515" y="212" fill="#2563eb" font-size="11">E (v<tspan dy="2" font-size="8.5">e</tspan><tspan dy="-2">=0)</tspan></text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="panel">
+            <div class="label-tag text-primary">導出の全5ステップ（BJT：h<sub>ie</sub>, h<sub>fe</sub> モデル、h<sub>re</sub> = h<sub>oe</sub> = 0）</div>
+            <p class="muted" style="margin-bottom: 8px;">
+              ※ 実回路を交流等価回路に直すルール：<strong>直流電源 ＝ GND短絡</strong>、<strong>結合／バイパスコンデンサ ＝ 短絡</strong>、<strong>高周波チョークコイル（RFC）＝ 開放</strong>。エミッタを基準（<span class="math">v<sub>e</sub> = 0</span>）として <span class="math">i<sub>b</sub> = v<sub>b</sub> / h<sub>ie</sub></span> とおく。
+            </p>
+            <ol>
+              <li>
+                <strong>節点 B・節点 C でキルヒホッフの電流則（KCL）を立てる：</strong>
+                <div class="math-block math" style="font-size: 0.96em;">
+                  <span>(B) &nbsp; (<span class="frac"><span>1</span><span>h<sub>ie</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>) v<sub>b</sub> &minus; <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span> v<sub>c</sub> = 0</span>
+                  <span style="margin: 0 10px;">／</span>
+                  <span>(C) &nbsp; (<span class="frac"><span>h<sub>fe</sub></span><span>h<sub>ie</sub></span></span> &minus; <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>) v<sub>b</sub> + (<span class="frac"><span>1</span><span>Z<sub>2</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>) v<sub>c</sub> = 0</span>
+                </div>
+              </li>
+              <li>
+                <strong>発振する条件（<span class="math">v<sub>b</sub>, v<sub>c</sub></span> がゼロ以外の解をもつ条件 &rArr; 係数行列式 <span class="math">&Delta; = 0</span>）：</strong>
+                <div class="math-block math" style="font-size: 0.96em;">
+                  <span>(<span class="frac"><span>1</span><span>h<sub>ie</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>)(<span class="frac"><span>1</span><span>Z<sub>2</sub></span></span> + <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>) + <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>(<span class="frac"><span>h<sub>fe</sub></span><span>h<sub>ie</sub></span></span> &minus; <span class="frac"><span>1</span><span>Z<sub>3</sub></span></span>) = 0</span>
+                </div>
+                <p class="muted">展開すると <span class="math">1/Z<sub>3</sub><sup>2</sup></span> がちょうど相殺！ 両辺に <span class="math">h<sub>ie</sub> Z<sub>1</sub> Z<sub>2</sub> Z<sub>3</sub></span> を掛けて整理すると：</p>
+                <div class="math-block math" style="font-size: 0.98em;">
+                  <span>Z<sub>1</sub> Z<sub>3</sub> + (1 + h<sub>fe</sub>) Z<sub>1</sub> Z<sub>2</sub> + h<sub>ie</sub>(Z<sub>1</sub> + Z<sub>2</sub> + Z<sub>3</sub>) = 0</span>
+                </div>
+              </li>
+              <li>
+                <strong>純リアクタンス <span class="math">Z<sub>1</sub> = jX<sub>1</sub>, Z<sub>2</sub> = jX<sub>2</sub>, Z<sub>3</sub> = jX<sub>3</sub></span> を代入（<span class="math">j<sup>2</sup> = &minus;1</span> に注意）：</strong>
+                <div class="math-block math" style="font-size: 0.98em;">
+                  <span>&minus;[X<sub>1</sub> X<sub>3</sub> + (1 + h<sub>fe</sub>) X<sub>1</sub> X<sub>2</sub>] + j h<sub>ie</sub>(X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub>) = 0</span>
+                </div>
+              </li>
+              <li>
+                <strong>虚数部 ＝ 0（発振周波数・位相条件）：</strong>
+                <div class="math-block math">
+                  <span><strong>X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub> = 0</strong> &nbsp; &rArr; &nbsp; X<sub>3</sub> = &minus;(X<sub>1</sub> + X<sub>2</sub>)</span>
+                </div>
+              </li>
+              <li>
+                <strong>実数部 ＝ 0（発振維持・振幅条件）：</strong>
+                <span class="math">X<sub>1</sub> &ne; 0</span> で割り、<span class="math">X<sub>3</sub> = &minus;(X<sub>1</sub> + X<sub>2</sub>)</span> を代入すると <span class="math">&minus;X<sub>1</sub> &minus; X<sub>2</sub> + (1 + h<sub>fe</sub>)X<sub>2</sub> = 0</span> &rArr; <span class="math">&minus;X<sub>1</sub> + h<sub>fe</sub> X<sub>2</sub> = 0</span>。
+                <div class="math-block math">
+                  <span><strong>h<sub>fe</sub> &ge; <span class="frac"><span>X<sub>1</sub></span><span>X<sub>2</sub></span></span></strong> &nbsp;&nbsp;（発振開始・維持条件）</span>
+                </div>
+              </li>
+            </ol>
+
+            <div class="callout-guide" style="margin-top: 10px;">
+              <strong class="text-primary">なぜハートレーとコルピッツの2種類しかないのか？（リアクタンス種別の証明）：</strong><br>
+              ① <span class="math">h<sub>fe</sub> &gt; 0</span> より <span class="math">X<sub>1</sub> / X<sub>2</sub> &gt; 0</span> &rArr; <strong><span class="math">X<sub>1</sub></span> と <span class="math">X<sub>2</sub></span> は必ず同符号（同じ種類の素子：両方L または 両方C）</strong>！<br>
+              ② <span class="math">X<sub>3</sub> = &minus;(X<sub>1</sub> + X<sub>2</sub>)</span> より &rArr; <strong><span class="math">X<sub>3</sub></span> は必ず異符号（逆の種類の素子）</strong>！<br>
+              したがって、<strong>「両方L＋C1個（ハートレー）」</strong>か<strong>「両方C＋L1個（コルピッツ）」</strong>の2通りに決まる。
+            </div>
+          </div>
+
+          <!-- まとめ比較表＆BJT/FET逆転注意 -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>方式</th>
+                  <th>X<sub>1</sub> (B–E / G–S)</th>
+                  <th>X<sub>2</sub> (C–E / D–S)</th>
+                  <th>X<sub>3</sub> (C–B / D–G)</th>
+                  <th>発振周波数 f<sub>0</sub></th>
+                  <th>BJT発振条件 (h<sub>oe</sub>=0)</th>
+                  <th>FET発振条件 (g<sub>m</sub>, r<sub>d</sub>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><strong>コルピッツ</strong></td>
+                  <td class="nowrap"><span class="math">&minus;1/(&omega;C<sub>1</sub>)</span></td>
+                  <td class="nowrap"><span class="math">&minus;1/(&omega;C<sub>2</sub>)</span></td>
+                  <td class="nowrap"><span class="math">&omega;L</span></td>
+                  <td class="nowrap"><span class="math">1 / [2&pi;&radic;(L&middot;C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>))]</span></td>
+                  <td class="nowrap"><strong class="text-primary"><span class="math">h<sub>fe</sub> &ge; C<sub>2</sub> / C<sub>1</sub></span></strong></td>
+                  <td class="nowrap"><span class="math">g<sub>m</sub> r<sub>d</sub> &ge; C<sub>1</sub> / C<sub>2</sub></span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>ハートレー (M=0)</strong></td>
+                  <td class="nowrap"><span class="math">&omega;L<sub>1</sub></span></td>
+                  <td class="nowrap"><span class="math">&omega;L<sub>2</sub></span></td>
+                  <td class="nowrap"><span class="math">&minus;1/(&omega;C)</span></td>
+                  <td class="nowrap"><span class="math">1 / [2&pi;&radic;((L<sub>1</sub>+L<sub>2</sub>)C)]</span></td>
+                  <td class="nowrap"><strong class="text-primary"><span class="math">h<sub>fe</sub> &ge; L<sub>1</sub> / L<sub>2</sub></span></strong></td>
+                  <td class="nowrap"><span class="math">g<sub>m</sub> r<sub>d</sub> &ge; L<sub>2</sub> / L<sub>1</sub></span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>ハートレー (和動M)</strong></td>
+                  <td class="nowrap"><span class="math">L<sub>1</sub>, M</span></td>
+                  <td class="nowrap"><span class="math">L<sub>2</sub>, M</span></td>
+                  <td class="nowrap"><span class="math">&minus;1/(&omega;C)</span></td>
+                  <td class="nowrap"><span class="math">1 / [2&pi;&radic;((L<sub>1</sub>+L<sub>2</sub>+2M)C)]</span></td>
+                  <td class="nowrap"><strong class="text-primary"><span class="math">h<sub>fe</sub> &ge; (L<sub>1</sub>+M)/(L<sub>2</sub>+M)</span></strong></td>
+                  <td class="nowrap"><span class="math">g<sub>m</sub> r<sub>d</sub> &ge; (L<sub>2</sub>+M)/(L<sub>1</sub>+M)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-warn">
+            <strong class="text-warning">最大のひっかけ注意（BJT と FET で分母分子が逆転！）：</strong>
+            同じ素子配置（<span class="math">X<sub>1</sub></span> が入力側、<span class="math">X<sub>2</sub></span> が出力側）でも、<strong>BJT（電流制御：<span class="math">h<sub>ie</sub>, h<sub>fe</sub></span>）は <span class="math">h<sub>fe</sub> &ge; X<sub>1</sub>/X<sub>2</sub></span></strong>、<strong>FET（電圧制御：<span class="math">g<sub>m</sub>, r<sub>d</sub></span>、入力抵抗 &infin;）は <span class="math">g<sub>m</sub> r<sub>d</sub> &ge; X<sub>2</sub>/X<sub>1</sub></span></strong> と分母・分子が逆になります（さらにコンデンサは <span class="math">X = &minus;1/(&omega;C)</span> で逆比になるためもう1回反転！）。丸暗記せず、問題図の「入力側・出力側の記号」と「使う素子モデル」を必ず確認しましょう。
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-3. 数値計算ミニドリル -->
+      <div class="stack">
+        <h3>4-3. 数値計算ミニドリル（発振周波数 f<sub>0</sub>・発振維持条件）</h3>
+        <div class="grid-3">
           <!-- ハートレー計算問題 -->
           <div class="drill-box">
             <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-A（ハートレー）</span>
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-A（ハートレー f<sub>0</sub>）</span>
               <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-4-a">解答を見る</button>
             </div>
             <p>
-              <span class="math">L<sub>1</sub> = 20 &mu;H</span>、<span class="math">L<sub>2</sub> = 80 &mu;H</span>（相互インダクタンス <span class="math">M = 0</span>）、<span class="math">C = 100 pF</span> のハートレー発振回路の発振周波数 <span class="math">f<sub>0</sub></span> を求めよ。
+              <span class="math">L<sub>1</sub> = 20 &mu;H</span>、<span class="math">L<sub>2</sub> = 80 &mu;H</span>（<span class="math">M = 0</span>）、<span class="math">C = 100 pF</span> のハートレー発振回路の発振周波数 <span class="math">f<sub>0</sub></span> を求めよ。
             </p>
             <div id="drill-4-a" class="answer-box hidden-answer drill-answer">
               <div class="label-tag text-success">解答・途中式</div>
               <p class="muted" style="margin-bottom: 6px;">
-                合成インダクタンス：<span class="math">L = L<sub>1</sub> + L<sub>2</sub> = 100 &mu;H = 10<sup>&minus;4</sup> H</span>、<span class="math">C = 100 pF = 10<sup>&minus;10</sup> F</span>
+                合成インダクタンス：<span class="math">L = L<sub>1</sub> + L<sub>2</sub> = 100 &mu;H = 10<sup>&minus;4</sup> H</span>、<span class="math">C = 10<sup>&minus;10</sup> F</span>
               </p>
               <div class="math-block math">
                 <span>f<sub>0</sub> = <span class="frac"><span>1</span><span>2&pi;<span class="sqrt">&radic;<span class="sqrt-body">10<sup>&minus;4</sup> &times; 10<sup>&minus;10</sup></span></span></span></span> = <span class="frac"><span>1</span><span>2&pi; &times; 10<sup>&minus;7</sup></span></span> &approx; <strong>1.59 MHz</strong></span>
@@ -1259,7 +1861,7 @@
           <!-- コルピッツ計算問題 -->
           <div class="drill-box">
             <div class="sub-head" style="margin-bottom: 6px;">
-              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-B（コルピッツ）</span>
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-B（コルピッツ f<sub>0</sub>）</span>
               <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-4-b">解答を見る</button>
             </div>
             <p>
@@ -1268,23 +1870,43 @@
             <div id="drill-4-b" class="answer-box hidden-answer drill-answer">
               <div class="label-tag text-success">解答・途中式</div>
               <p class="muted" style="margin-bottom: 6px;">
-                直列合成容量：<span class="math">C<sub>合成</sub> = (100 &times; 100) / (100 + 100) = 50 pF = 50 &times; 10<sup>&minus;12</sup> F</span>
+                直列合成容量：<span class="math">C<sub>合成</sub> = (100 &times; 100) / (100 + 100) = 50 pF</span>
               </p>
               <div class="math-block math">
-                <span><span class="sqrt">&radic;<span class="sqrt-body">L C<sub>合成</sub></span></span> = <span class="sqrt">&radic;<span class="sqrt-body">(50 &times; 10<sup>&minus;6</sup>)(50 &times; 10<sup>&minus;12</sup>)</span></span> = 5 &times; 10<sup>&minus;8</sup> s</span>
+                <span><span class="sqrt">&radic;<span class="sqrt-body">L C<sub>合成</sub></span></span> = <span class="sqrt">&radic;<span class="sqrt-body">(50&times;10<sup>&minus;6</sup>)(50&times;10<sup>&minus;12</sup>)</span></span> = 5 &times; 10<sup>&minus;8</sup> s</span>
               </div>
               <div class="math-block math">
                 <span>f<sub>0</sub> = <span class="frac"><span>1</span><span>2&pi; &times; 5 &times; 10<sup>&minus;8</sup></span></span> = <span class="frac"><span>10<sup>7</sup></span><span>&pi;</span></span> &approx; <strong>3.18 MHz</strong></span>
               </div>
             </div>
           </div>
+
+          <!-- 発振維持条件 & Mあり計算問題 -->
+          <div class="drill-box">
+            <div class="sub-head" style="margin-bottom: 6px;">
+              <span class="label-tag text-primary" style="margin-bottom: 0;">練習問題 4-C（最小 h<sub>fe</sub>・和動結合 M）</span>
+              <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="drill-4-c">解答を見る</button>
+            </div>
+            <p>
+              ① BJTコルピッツ（B–E間 <span class="math">C<sub>1</sub> = 100 pF</span>, C–E間 <span class="math">C<sub>2</sub> = 500 pF</span>）の発振に必要な最小 <span class="math">h<sub>fe</sub></span> を求めよ。<br>
+              ② BJTハートレー（<span class="math">L<sub>1</sub> = 20 &mu;H, L<sub>2</sub> = 80 &mu;H</span>、和動結合 <span class="math">M = 10 &mu;H</span>）の合成インダクタンスと最小 <span class="math">h<sub>fe</sub></span> を求めよ。
+            </p>
+            <div id="drill-4-c" class="answer-box hidden-answer drill-answer">
+              <div class="label-tag text-success">解答・途中式</div>
+              <p>① コルピッツ：<span class="math">h<sub>fe</sub> &ge; <span class="frac"><span>C<sub>2</sub></span><span>C<sub>1</sub></span></span> = <span class="frac"><span>500</span><span>100</span></span> = <strong>5</strong></span></p>
+              <p style="margin-top: 6px;">② ハートレー（和動結合 <span class="math">M</span>）：<br>
+                <span class="math">L<sub>合成</sub> = L<sub>1</sub> + L<sub>2</sub> + 2M = 20 + 80 + 20 = <strong>120 &mu;H</strong></span><br>
+                <span class="math">h<sub>fe</sub> &ge; <span class="frac"><span>L<sub>1</sub> + M</span><span>L<sub>2</sub> + M</span></span> = <span class="frac"><span>30</span><span>90</span></span> = <strong>1/3（&approx; 0.33）</strong></span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 4-3. 記述問題対策（文章で説明する練習） -->
+      <!-- 4-4. 記述問題対策（文章で説明する練習） -->
       <div class="stack">
         <div class="sub-head" style="margin-bottom: 0;">
-          <h3>4-3. 記述問題対策：回路を文章で説明する練習</h3>
+          <h3>4-4. 記述問題対策：回路を文章で説明する練習</h3>
           <button type="button" class="btn toggle-btn" style="padding: 4px 10px;" data-target="ans-4-3">解答を隠す</button>
         </div>
 
@@ -1300,14 +1922,14 @@
             <div class="panel">
               <div class="label-tag text-primary">② ハートレー発振回路の記述用説明文</div>
               <p>
-                共振回路に<strong>2個のコイル（<span class="math">L<sub>1</sub>, L<sub>2</sub></span>、または中間タップ付きコイル）と1個のコンデンサ（<span class="math">C</span>）</strong>を用いる <strong>L分割型</strong> の LC 発振回路である。コイルの中間タップを基準電位（接地）とし、出力側コイルと帰還側コイルのインダクタンス比で帰還率（<span class="math">&beta; = L<sub>2</sub>/L<sub>1</sub></span>）を決める。発振周波数は <span class="math">f<sub>0</sub> = 1/(2&pi;&radic;((L<sub>1</sub>+L<sub>2</sub>)C))</span> となり、コンデンサ1個（バリコン）で周波数を容易に可変できる長所がある一方、コイルのタップ構造や相互インダクタンスの影響を受けやすく高周波安定度はやや劣る。
+                共振回路に<strong>2個のコイル（<span class="math">L<sub>1</sub>, L<sub>2</sub></span>、または中間タップ付きコイル）と1個のコンデンサ（<span class="math">C</span>）</strong>を用いる <strong>L分割型</strong> の LC 発振回路である。コイルの中間タップを基準電位（接地）とし、2個のコイルのインダクタンス比で帰還量・発振条件を決める。発振周波数は <span class="math">f<sub>0</sub> = 1/(2&pi;&radic;((L<sub>1</sub>+L<sub>2</sub>)C))</span> となり、コンデンサ1個（バリコン）で周波数を容易に可変できる長所がある一方、コイルのタップ構造や相互インダクタンスの影響を受けやすく高周波安定度はやや劣る。
               </p>
             </div>
 
             <div class="panel">
               <div class="label-tag text-primary">③ コルピッツ発振回路の記述用説明文</div>
               <p>
-                共振回路に<strong>2個のコンデンサ（<span class="math">C<sub>1</sub>, C<sub>2</sub></span>）と1個のコイル（<span class="math">L</span>）</strong>を用いる <strong>C分割型</strong> の LC 発振回路である。直列接続された2個のコンデンサの接続点を基準電位として帰還電圧を分割し、帰還率は容量の逆比（<span class="math">&beta; = C<sub>1</sub>/C<sub>2</sub></span>）、発振周波数は直列合成容量 <span class="math">C<sub>合成</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>)</span> を用いて <span class="math">f<sub>0</sub> = 1/(2&pi;&radic;(LC<sub>合成</sub>))</span> で決まる。コイルが1個で済むため製作しやすく、高周波でも周波数安定度に優れることから、水晶発振回路のベースにも広く使われる。
+                共振回路に<strong>2個のコンデンサ（<span class="math">C<sub>1</sub>, C<sub>2</sub></span>）と1個のコイル（<span class="math">L</span>）</strong>を用いる <strong>C分割型</strong> の LC 発振回路である。直列接続された2個のコンデンサの接続点を基準電位として帰還電圧を分割し、発振周波数は直列合成容量 <span class="math">C<sub>合成</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>)</span> を用いて <span class="math">f<sub>0</sub> = 1/(2&pi;&radic;(LC<sub>合成</sub>))</span> で決まる。コイルが1個で済むため製作しやすく、高周波でも周波数安定度に優れることから、水晶発振回路のベースにも広く使われる。
               </p>
             </div>
           </div>
@@ -1317,6 +1939,37 @@
             <p>
               「どちらも LC 並列共振回路を用いた正帰還型の高周波正弦波発振回路だが、帰還電圧の分割方法が異なる。ハートレーはコイル2個・コンデンサ1個の L 分割型で周波数可変が容易であり、コルピッツはコンデンサ2個・コイル1個の C 分割型で高周波の周波数安定度に優れる。」
             </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-5. 講義スライド補足（VCO・水晶発振器・PLL） -->
+      <div class="panel">
+        <div class="label-tag text-primary">4-5. 補足：発振回路スライドの関連要点（VCO比較・水晶発振器・PLL）</div>
+        <div class="grid-2">
+          <div>
+            <p style="font-weight: 700; margin-bottom: 6px;">VCO（電圧制御発振器）：LC型 vs リング型</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>比較項目</th><th>LC型 VCO</th><th>リング型 VCO</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>周波数レンジ</td><td>狭い</td><td>広い</td></tr>
+                  <tr><td>VCOゲイン</td><td>低い</td><td>高い</td></tr>
+                  <tr><td>位相雑音</td><td><strong>良い</strong></td><td>悪い</td></tr>
+                  <tr><td>回路面積</td><td>大（インダクタ）</td><td><strong>小</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="muted">
+            <p style="font-weight: 700; color: var(--text); margin-bottom: 6px;">水晶発振器・PLL・評価指標メモ</p>
+            <ul style="margin: 0;">
+              <li><strong>水晶発振器：</strong>水晶振動子に発振回路（CMOS ピアース型＝コルピッツの変形）を組み合わせて動作。ATカット型の周波数と厚み：<span class="math">f<sub>0</sub> [MHz] = 1.67 / t [mm]</span>。</li>
+              <li><strong>PLL（位相同期回路）：</strong>VCO に負帰還をかけて高精度化。<span class="math">f<sub>out</sub> = (N/R) f<sub>in</sub></span>。ステップ応答は2次以上の伝達関数となり<strong>リンギング</strong>が発生。</li>
+              <li><strong>精度評価：</strong>時間領域＝<strong>ジッタ</strong>（周期の揺らぎ）、周波数領域＝<strong>位相雑音</strong>（単位 <code>dBc/Hz</code>）。</li>
+            </ul>
           </div>
         </div>
       </div>
