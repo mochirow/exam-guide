@@ -190,6 +190,51 @@
       color: var(--primary);
     }
 
+    .completed-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .completed-section .section-title {
+      color: var(--muted);
+    }
+
+    .subject-card.is-completed {
+      opacity: 0.62;
+      background: var(--subtle);
+      box-shadow: none;
+      filter: saturate(0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
+    }
+
+    .subject-card.is-completed:hover {
+      opacity: 0.92;
+      filter: saturate(0.85);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .subject-card.is-completed .subject-icon {
+      background: var(--divider);
+      color: var(--muted);
+    }
+
+    .subject-card.is-completed .card-footer {
+      color: var(--muted);
+    }
+
+    .done-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--divider);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
     footer {
       text-align: center;
       font-size: 12px;
@@ -283,71 +328,25 @@
           </div>
         </a>
 
-        <!-- 科目カード：通信工学 -->
-        <a class="subject-card" href="communication-engineering.html">
+        <!-- 科目カード：アルゴリズム（本番AI作問予想クイズ） -->
+        <a class="subject-card" href="algorithm-ai-exam-quiz.html">
           <div>
             <div class="card-top">
               <div>
-                <h2 class="subject-name">通信工学（持ち込み用まとめ）</h2>
-                <p class="subject-desc">有線伝送（6章）・アンテナ（7章）・電波伝搬（8章）・無線伝送＆雑音（9章）の重要公式・比較表・課題応用パターンをA4印刷対応で凝縮。</p>
+                <h2 class="subject-name">アルゴリズム（本番AI作問予想クイズ）</h2>
+                <p class="subject-desc">本番のAI作問傾向を分析し、講義資料6章から2語セット・コード出力・引数やデフォルト挙動の落とし穴・重要概念を厳選した4択予想問題（全50問）。</p>
               </div>
-              <span class="subject-icon" aria-hidden="true">📡</span>
+              <span class="subject-icon" aria-hidden="true">🤖</span>
             </div>
             <div class="tag-list">
-              <span class="tag">第6〜9章</span>
-              <span class="tag">A4持ち込み印刷</span>
-              <span class="tag">応用解法</span>
-              <span class="tag">早見表・SVG図</span>
+              <span class="tag">AI作問予想</span>
+              <span class="tag">4択50問</span>
+              <span class="tag">落とし穴対策</span>
+              <span class="tag">進捗保存</span>
             </div>
           </div>
           <div class="card-footer">
-            <span>まとめシートを開く</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
-
-        <!-- 科目カード：通信工学（課題1〜6 完全解答まとめ） -->
-        <a class="subject-card" href="communication-assignments.html">
-          <div>
-            <div class="card-top">
-              <div>
-                <h2 class="subject-name">通信工学（課題1〜6 完全解答まとめ）</h2>
-                <p class="subject-desc">有線伝送路・表皮深さ・撚り線・光中継器・アンテナ利得・放射指向性・デジタル移相器設計の模範解答とSVG図解（A4印刷対応）。</p>
-              </div>
-              <span class="subject-icon" aria-hidden="true">📝</span>
-            </div>
-            <div class="tag-list">
-              <span class="tag">課題1〜6</span>
-              <span class="tag">模範解答・途中式</span>
-              <span class="tag">SVG図解</span>
-              <span class="tag">A4印刷対応</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span>解答まとめを開く</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
-
-        <!-- 科目カード：第二外国語（中国語） -->
-        <a class="subject-card" href="chinese.html">
-          <div>
-            <div class="card-top">
-              <div>
-                <h2 class="subject-name">第二外国語（中国語）</h2>
-                <p class="subject-desc">第11課リスニング（ピンイン3択・2〜3文字書き取り8語）＋第12〜16課の会話・閲読中日訳、文法ポイント、適語補充・日中訳の予想ドリルを完全収録。</p>
-              </div>
-              <span class="subject-icon" aria-hidden="true">🀄</span>
-            </div>
-            <div class="tag-list">
-              <span class="tag">第11〜16課</span>
-              <span class="tag">音声リスニング</span>
-              <span class="tag">赤シート対応</span>
-              <span class="tag">予想ミニテスト</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span>対策ページを開く</span>
+            <span>クイズを開く</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
@@ -377,6 +376,84 @@
 
         <!-- 新しい科目を追加するときは、上の <a class="subject-card"> ブロックをコピーして追加 -->
       </div>
+
+      <section class="completed-section" aria-label="試験終了済みの科目">
+        <div class="section-title">
+          <span>試験終了済みの科目</span>
+          <span class="count-pill" id="completedCount">0 科目</span>
+        </div>
+
+        <div class="subject-grid" id="completedGrid">
+          <!-- 科目カード：通信工学 -->
+          <a class="subject-card is-completed" href="communication-engineering.html">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h2 class="subject-name">通信工学（持ち込み用まとめ）<span class="done-tag">終了</span></h2>
+                  <p class="subject-desc">有線伝送（6章）・アンテナ（7章）・電波伝搬（8章）・無線伝送＆雑音（9章）の重要公式・比較表・課題応用パターンをA4印刷対応で凝縮。</p>
+                </div>
+                <span class="subject-icon" aria-hidden="true">📡</span>
+              </div>
+              <div class="tag-list">
+                <span class="tag">第6〜9章</span>
+                <span class="tag">A4持ち込み印刷</span>
+                <span class="tag">応用解法</span>
+                <span class="tag">早見表・SVG図</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>まとめシートを開く</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- 科目カード：通信工学（課題1〜6 完全解答まとめ） -->
+          <a class="subject-card is-completed" href="communication-assignments.html">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h2 class="subject-name">通信工学（課題1〜6 完全解答まとめ）<span class="done-tag">終了</span></h2>
+                  <p class="subject-desc">有線伝送路・表皮深さ・撚り線・光中継器・アンテナ利得・放射指向性・デジタル移相器設計の模範解答とSVG図解（A4印刷対応）。</p>
+                </div>
+                <span class="subject-icon" aria-hidden="true">📝</span>
+              </div>
+              <div class="tag-list">
+                <span class="tag">課題1〜6</span>
+                <span class="tag">模範解答・途中式</span>
+                <span class="tag">SVG図解</span>
+                <span class="tag">A4印刷対応</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>解答まとめを開く</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <!-- 科目カード：第二外国語（中国語） -->
+          <a class="subject-card is-completed" href="chinese.html">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h2 class="subject-name">第二外国語（中国語）<span class="done-tag">終了</span></h2>
+                  <p class="subject-desc">第11課リスニング（ピンイン3択・2〜3文字書き取り8語）＋第12〜16課の会話・閲読中日訳、文法ポイント、適語補充・日中訳の予想ドリルを完全収録。</p>
+                </div>
+                <span class="subject-icon" aria-hidden="true">🀄</span>
+              </div>
+              <div class="tag-list">
+                <span class="tag">第11〜16課</span>
+                <span class="tag">音声リスニング</span>
+                <span class="tag">赤シート対応</span>
+                <span class="tag">予想ミニテスト</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>対策ページを開く</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -388,6 +465,8 @@
   <script>
     const count = document.querySelectorAll('#subjectGrid .subject-card').length;
     document.getElementById('subjectCount').textContent = `${count} 科目`;
+    const completedCount = document.querySelectorAll('#completedGrid .subject-card').length;
+    document.getElementById('completedCount').textContent = `${completedCount} 科目`;
   </script>
 </body>
 </html>
